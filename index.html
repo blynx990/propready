@@ -62,7 +62,7 @@ nav a:hover{color:var(--ink)}
 </style>
 <header><div class="wrap">
 <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffd600"/><stop offset="1" stop-color="#e2a400"/></linearGradient></defs><path d="M16 2l11 14-11 14L5 16z" fill="url(#lg)"/><path d="M16 2l11 14H5z" fill="#fff" opacity=".25"/></svg><span>Prop<span class="gold">Ready</span></span></a>
-<nav><a href="#tools" data-i="nav_tools">Tools</a><a href="#firm" data-i="nav_firm">Prop firm</a><a href="#broker" data-i="nav_ex">Broker</a><a href="#faq" data-i="nav_faq">FAQ</a></nav>
+<nav><a href="#tools" data-i="nav_tools">Tools</a><a href="#firm" data-i="nav_firm">Prop firm</a><a href="#broker" data-i="nav_ex">Broker</a><a href="#guides" data-i="nav_g">Guides</a><a href="#faq" data-i="nav_faq">FAQ</a></nav>
 <div class="langs" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="es">ES</button></div>
 </div></header>
 
@@ -261,6 +261,24 @@ nav a:hover{color:var(--ink)}
 </div></div></section>
 
 <style>
+.gcard{display:grid;gap:clamp(18px,4vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center;text-decoration:none;color:inherit;transition:transform .3s}
+.gcard:hover{transform:translateY(-4px)}
+.gcard h3{font-size:clamp(22px,3vw,30px)}
+.gmeta{display:inline-block;font-size:13px;color:#ffe680;border:1px solid rgba(255,214,0,.35);border-radius:999px;padding:5px 12px;margin-bottom:16px}
+.gmore{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--lav)}
+.glist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.glist li{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 16px;color:var(--mute);font-size:15px}
+</style>
+<section class="band" id="guides"><div class="wrap rv">
+<span class="kicker" data-i="k_g">Learn</span>
+<h2 data-i="g_t">Guides</h2>
+<a class="glass gcard" id="gLink" href="guides/prop-challenge-risk-plan.html">
+<div><span class="gmeta" data-i="g_read">8 min read</span><h3 data-i="g1_t">How to pass a prop firm challenge: a risk plan that survives the rules</h3><p data-i="g1_p">Size risk from the daily and max loss limits, survive losing streaks and plan the trades your target needs.</p><span class="gmore" data-i="g_more">Read the guide →</span></div>
+<ul class="glist" id="g1l"></ul>
+</a>
+</div></section>
+
+<style>
 .faqw{max-width:820px}
 details{border:1px solid var(--line);border-radius:18px;padding:4px 22px;margin-bottom:12px;background:rgba(255,255,255,.025);transition:background .2s}
 details[open]{background:rgba(255,255,255,.05)}
@@ -314,6 +332,10 @@ Object.assign(T.es,{nav_ex:"Broker",ex_t:"¿Operas con tu propio capital? Abre u
 Object.assign(T.en,{badge:"Free · No sign-up · EN / FR / ES",hero_cta2:"See the offers",st1:"pro tools",st2:"languages",st3:"free",k_rr:"Plan the trade",k_sim:"Before you pay for a challenge"});
 Object.assign(T.fr,{badge:"Gratuit · Sans inscription · EN / FR / ES",hero_cta2:"Voir les offres",st1:"outils pro",st2:"langues",st3:"gratuit",k_rr:"Planifiez le trade",k_sim:"Avant de payer un challenge"});
 Object.assign(T.es,{badge:"Gratis · Sin registro · EN / FR / ES",hero_cta2:"Ver las ofertas",st1:"herramientas pro",st2:"idiomas",st3:"gratis",k_rr:"Planifica la operación",k_sim:"Antes de pagar un challenge"});
+Object.assign(T.en,{nav_g:"Guides",k_g:"Learn",g_t:"Guides",g_read:"8 min read",g1_t:"How to pass a prop firm challenge: a risk plan that survives the rules",g1_p:"Size risk from the daily and max loss limits, survive losing streaks and plan the trades your target needs.",g_more:"Read the guide →",g1l:["The two limits that end most challenges","Sizing risk for losing streaks","A checklist before every session"]});
+Object.assign(T.fr,{nav_g:"Guides",k_g:"Apprendre",g_t:"Guides",g_read:"8 min de lecture",g1_t:"Réussir un challenge de prop firm : un plan de risque qui respecte les règles",g1_p:"Dosez le risque selon les limites de perte, encaissez les séries perdantes et planifiez les trades nécessaires.",g_more:"Lire le guide →",g1l:["Les deux limites qui mettent fin aux challenges","Doser le risque pour les séries de pertes","Une checklist avant chaque séance"]});
+Object.assign(T.es,{nav_g:"Guías",k_g:"Aprende",g_t:"Guías",g_read:"8 min de lectura",g1_t:"Cómo aprobar un challenge de prop firm: un plan de riesgo que respeta las reglas",g1_p:"Ajusta el riesgo a los límites de pérdida, aguanta las rachas perdedoras y planifica las operaciones que necesitas.",g_more:"Leer la guía →",g1l:["Los dos límites que terminan con los challenges","Ajustar el riesgo a las rachas perdedoras","Una checklist antes de cada sesión"]});
+const GL={en:'guides/prop-challenge-risk-plan.html',fr:'guides/plan-de-risque-challenge.html',es:'guides/plan-de-riesgo-challenge.html'};
 const AFF='https://fundednext.com/?fpr=BLYNX';
 const EXL={en:'https://one.toexness.com/a/bckvt7upxd',fr:'https://one.toexness.com/intl/fr/a/bckvt7upxd',es:'https://one.toexness.com/intl/es/a/bckvt7upxd'};
 const PROMO_END=new Date(2026,11,31,23,59,59);
@@ -384,6 +406,8 @@ function setLang(l){
   $('exl').innerHTML=T[l].ex.map(x=>`<li>${x}</li>`).join('');
   $('exPromo').href=`https://www.exnesspromo.com/${l}/trading_confidence?partner_id=bckvt7upxd`;
   $('exMain').href=EXL[l]||EXL.en;
+  $('gLink').href=GL[l];
+  $('g1l').innerHTML=T[l].g1l.map(x=>`<li>${x}</li>`).join('');
   $('exFx').href=`https://www.exnesspromo.com/${l}/fx-spreads/?partner_id=bckvt7upxd`;
 }
 if(new Date()>PROMO_END)$('promo').remove();
