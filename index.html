@@ -1,201 +1,544 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Elite Finance Academy — Know the market. Master the business.</title>
-<meta name="claude:search" content="Luxurious black and champagne-gold home page of a premium financial education academy with two divisions (prop firm and broker), six academies, a six-part module method, a lesson player preview, sales methods, three certificate levels, a 100 USDT lifetime access pricing card and an FAQ, in French and English.">
-<meta name="efa-title" content="t_home">
-<meta name="description" content="Académie professionnelle premium : Prop Firm et Broker, six académies, 45 modules, vidéos, études de cas et certifications. Accès à vie 100 USDT.">
-<meta name="theme-color" content="#090909">
-<meta property="og:title" content="The Elite Finance Academy — Know the market. Master the business.">
-<meta property="og:description" content="Académie professionnelle premium : Prop Firm et Broker, six académies, 45 modules, vidéos, études de cas et certifications. Accès à vie 100 USDT.">
-<meta property="og:image" content="https://blynx990.github.io/propready/assets/img/og.jpg">
+<title>PropReady · Free calculators for prop firm traders | The Elite Finance Academy</title>
+<meta name="claude:search" content="PropReady, the free tools section of The Elite Finance Academy site, in English, French and Spanish. Prop firm traders work out lot size from their risk, check a trade's reward-to-risk ratio and run a simulator that estimates how often they would pass a funded challenge. Black pages with champagne-gold hairlines and serif headings, plus offers from a prop firm and a broker with copyable promo and partner codes.">
+<meta name="description" content="Free calculators for prop firm traders: lot size, risk/reward and a challenge simulator. In English, French and Spanish. FundedNext promo code BLYNX.">
+<meta property="og:title" content="PropReady – Free calculators for prop firm traders">
+<meta property="og:description" content="Lot size, risk/reward and challenge odds in seconds. EN / FR / ES.">
+<meta property="og:image" content="https://blynx990.github.io/propready/img/og.jpg">
 <meta property="og:url" content="https://blynx990.github.io/propready/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://blynx990.github.io/propready/">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090909'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='none' stroke='%23C9A45C' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/efa.css">
-<script src="assets/js/early.js"></script>
+<style>
+:root{color-scheme:dark;--black:#090909;--black-2:#0e0e0d;--graphite:#242424;--graphite-2:#1a1a19;--gold:#C9A45C;--gold-l:#E6CF9A;--gold-d:#9C7A3C;--goldg:linear-gradient(135deg,#F1DFB2 0%,#C9A45C 48%,#9C7A3C 100%);--ivory:#F4F0E8;--ivory-2:rgba(244,240,232,.78);--mute:rgba(244,240,232,.6);--line:rgba(244,240,232,.10);--line-2:rgba(244,240,232,.16);--line-gold:rgba(201,164,92,.38);--err:#E39A8E;--serif:"Cormorant Garamond","Cardo",Georgia,"Times New Roman",serif;--sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--r:4px;--r2:6px;--pad:clamp(20px,4.5vw,56px)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--ivory);font:16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 700px at 78% -12%,rgba(201,164,92,.13),transparent 62%),radial-gradient(900px 700px at -12% 38%,rgba(201,164,92,.06),transparent 60%),var(--black)}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.005em;margin:0 0 .5em;color:var(--ivory)}
+h1{font-size:clamp(42px,6.4vw,80px)}h2{font-size:clamp(34px,4.4vw,56px)}h3{font-size:clamp(24px,2.4vw,30px);line-height:1.15}
+p{max-width:64ch;color:var(--ivory-2)}
+a{color:var(--gold-l);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--ivory)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.glass{position:relative;background:linear-gradient(180deg,rgba(244,240,232,.04),rgba(244,240,232,.012)),var(--black-2);border:1px solid var(--line);border-radius:var(--r2);box-shadow:0 50px 100px -60px rgba(0,0,0,.9);padding:clamp(22px,3.4vw,38px)}
+.glass::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.6;pointer-events:none}
+input,select,button{font:inherit;font-size:16px}
+label{display:grid;gap:8px;align-content:end}
+label>span{font:600 11px/1.45 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+input,select{min-height:52px;padding:10px 14px;border:1px solid var(--line-2);border-radius:var(--r);background:rgba(244,240,232,.03);color:var(--ivory);width:100%;font:500 16px/1.3 var(--sans);letter-spacing:0;text-transform:none;transition:border-color .3s,background .3s}
+select{appearance:none;-webkit-appearance:none;padding-right:38px;background:rgba(244,240,232,.03) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23C9A45C' stroke-width='1.3'/%3E%3C/svg%3E") right 14px center/11px no-repeat}
+select option{background:#0e0e0d;color:#F4F0E8}
+input:hover,select:hover{border-color:rgba(244,240,232,.26)}
+input:focus,select:focus{outline:0;border-color:var(--gold);background-color:rgba(201,164,92,.05)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+input:focus-visible,select:focus-visible{outline:0}
+.btn{min-height:50px;padding:0 26px;border:1px solid transparent;border-radius:var(--r);background:var(--goldg);color:#090909;font:600 12.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-align:center;position:relative;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease,background-color .35s,border-color .35s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s ease;pointer-events:none}
+.btn:hover{color:#090909;transform:translateY(-1px);box-shadow:0 18px 40px -18px rgba(201,164,92,.7)}
+.btn:hover::after{transform:translateX(120%)}
+.ghost{background:transparent;color:var(--ivory);border-color:var(--line-gold)}
+.ghost::after{display:none}
+.ghost:hover{color:var(--ivory);border-color:var(--gold);box-shadow:none;background:rgba(201,164,92,.06)}
+.grid{display:grid;gap:18px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.big{font:500 clamp(32px,4.4vw,46px)/1.05 var(--serif);letter-spacing:0;color:var(--ivory);white-space:nowrap}
+.gold{background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.note{font-size:13px;color:var(--mute)}
+.hide{display:none!important}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(9,9,9,.78);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;min-height:80px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:16px;margin-inline-end:auto}
+.logo{display:flex;align-items:center;min-height:44px;text-decoration:none}
+.logo img{display:block;height:40px;width:auto}
+.sub{display:flex;flex-direction:column;justify-content:center;min-height:36px;padding-left:16px;border-left:1px solid var(--line-gold);font:600 10px/1.45 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);text-decoration:none;white-space:nowrap}
+.sub b{font-weight:600;color:var(--ivory)}
+.sub:hover{color:var(--ivory)}
+nav{display:flex;gap:4px 22px}
+nav a{flex:none;position:relative;color:var(--ivory-2);text-decoration:none;font:500 11.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:16px 0;white-space:nowrap;transition:color .3s}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .4s ease}
+nav a:hover{color:var(--ivory)}
+nav a:hover::after{transform:scaleX(1)}
+.langs{display:flex;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
+.langs button{min-height:40px;min-width:44px;border:0;background:transparent;color:var(--mute);font:600 12px/1 var(--sans);letter-spacing:.12em;cursor:pointer;transition:color .3s}
+.langs button:hover{color:var(--ivory)}
+.langs button[aria-pressed=true]{background:var(--goldg);color:#090909}
+.hbtn{min-height:42px;padding:0 18px;font-size:11.5px}
+@media(max-width:1279px){nav{order:3;width:100%;border-top:1px solid var(--line)}header .wrap{padding-block:8px 0}}
+@media(max-width:640px){
+  html{scroll-padding-top:120px}
+  header .wrap{gap:4px 12px;min-height:0;padding-block:10px 0}
+  .brand{flex-direction:column;align-items:flex-start;gap:2px}
+  .brand{flex:1 1 0}
+  .langs{flex:none}
+  .sub{display:block;min-height:0;padding:0;border:0;font-size:9px;letter-spacing:.1em;white-space:normal}
+  .sub b{color:var(--gold-l)}
+  .sub span::before{content:" · "}
+  .hbtn{display:none}
+  nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:22px;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  nav::-webkit-scrollbar{display:none}
+  nav a{padding:14px 0;font-size:11px}
+}
+
+/* hero */
+.hero{position:relative;padding-block:clamp(44px,8vw,104px) clamp(40px,6vw,80px);display:grid;gap:clamp(36px,5vw,72px);grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));align-items:center}
+.hero .rv>p{font-size:clamp(17px,1.6vw,19px);line-height:1.65}
+.pill{display:inline-flex;align-items:center;gap:14px;font:600 11px/1.5 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
+.pill i{flex:none;width:34px;height:1px;background:var(--gold)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin-top:44px;border-top:1px solid var(--line)}
+.stats>div{flex:1 1 90px;padding:20px 20px 0 0}
+.stats b{display:block;font:400 clamp(34px,3.6vw,44px)/1 var(--serif);color:var(--ivory)}
+.stats span{font:600 10.5px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.calc{position:relative}
+.calc::before{content:"";position:absolute;inset:-30px;z-index:-1;background:radial-gradient(closest-side,rgba(201,164,92,.16),transparent);filter:blur(12px)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.chead h3{margin:0}
+.tag{display:inline-flex;align-items:center;gap:8px;font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-l);border:1px solid var(--line-gold);border-radius:999px;padding:7px 11px}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px;padding:20px;border-radius:var(--r);background:rgba(0,0,0,.38);border:1px solid var(--line)}
+.out>div+div{padding-left:16px;border-left:1px solid var(--line)}
+.out span{display:block;font:600 10.5px/1.45 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.fxl{display:inline-flex;align-items:center;min-height:44px;color:var(--gold-l);font-weight:500;font-size:14px;text-decoration:underline;text-decoration-color:var(--line-gold)}
+.fxl:hover{color:var(--ivory)}
+#ps .note{margin:16px 0 4px}
+
+/* bands */
+.band{padding-block:clamp(56px,9vw,120px)}
+.two{display:grid;gap:clamp(28px,5vw,64px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center}
+.err{color:var(--err);font-weight:500}
+#rrv{color:var(--ivory)}
+.kicker{display:inline-flex;align-items:center;gap:14px;font:600 11px/1.5 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.kicker::before{content:"";flex:none;width:34px;height:1px;background:var(--gold)}
+
+/* academy offer */
+#course .shell{position:relative;border-radius:var(--r2);padding:clamp(24px,4.5vw,60px);display:grid;gap:clamp(26px,4vw,56px);grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:center;background:radial-gradient(560px 340px at 100% 0%,rgba(201,164,92,.16),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);border:1px solid var(--line-gold);box-shadow:0 70px 140px -70px rgba(201,164,92,.45)}
+#course .shell h2{margin-bottom:.35em}
+#course .mark{display:block;width:64px;height:64px;margin-bottom:22px}
+#course .kicker{display:flex}
+#course .ctas{margin-top:22px}
+.cprice{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:10px 0 14px}
+.cprice .gold{font:400 clamp(52px,6vw,76px)/1 var(--serif)}
+.cprice small{font:600 11px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-l)}
+.cl,.fut ul,#broker ul{list-style:none;padding:0;margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.cl li,.fut li,#broker li{display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line);color:var(--ivory-2);font-weight:500;line-height:1.5}
+.cl li::before,.fut li::before,#broker li::before{content:"";flex:none;width:9px;height:9px;margin-top:.45em;transform:rotate(45deg);border:1px solid var(--gold)}
+.fut ul,#broker ul{margin-bottom:22px}
+
+/* sticky bar */
+.pbar{position:fixed;left:50%;bottom:14px;z-index:30;transform:translate(-50%,160%);transition:transform .4s ease;display:flex;align-items:center;gap:14px;width:min(580px,calc(100% - 24px));padding:10px 10px 10px 20px;border-radius:var(--r2);background:rgba(14,14,13,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line-gold);box-shadow:0 24px 60px -12px rgba(0,0,0,.85);text-decoration:none;color:var(--ivory)}
+.pbar:hover{color:var(--ivory)}
+.pbar.on{transform:translate(-50%,0)}
+.pbar div{flex:1;line-height:1.25}
+.pbar b{font:500 18px/1.2 var(--serif)}
+.pbar b .gold{font-weight:600}
+.pbar small{display:block;color:var(--mute);font-size:12px;margin-top:3px}
+.pbar .btn{min-height:42px;padding:0 18px;font-size:11.5px}
+.tg{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--gold-l);font-weight:600;text-decoration:none;font-size:14px}
+.tg:hover{color:var(--ivory)}
+
+/* simulator */
+.bars{display:grid;gap:16px;margin-top:26px}
+.row{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.6em;gap:14px;align-items:center;font-size:14px;color:var(--ivory-2)}
+.track{height:8px;background:rgba(244,240,232,.07);border-radius:2px;overflow:hidden}
+.fill{height:100%;border-radius:2px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.row b{text-align:end;font:500 21px/1 var(--serif);color:var(--ivory)}
+#med{margin-top:18px;font-size:14px;color:var(--mute)}
+#run{margin-top:24px}
+
+/* prop firm */
+#firm .shell{position:relative;border-radius:var(--r2);padding:clamp(24px,4.5vw,60px);background:radial-gradient(700px 400px at 90% 0%,rgba(201,164,92,.10),transparent 70%),linear-gradient(180deg,#121211,#0a0a09);border:1px solid var(--line);box-shadow:0 70px 140px -70px rgba(0,0,0,.9)}
+#firm .shell::before,#broker .shell::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.fnlogo{width:min(200px,55%);height:auto;display:block;margin-bottom:28px}
+.promo{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:center;margin-block:34px}
+.promo img,.feat img,.fut img{width:100%;height:auto;border-radius:var(--r);display:block;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.prices{display:grid;gap:10px;margin-bottom:22px}
+.price{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:14px;align-items:center;background:rgba(244,240,232,.025);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.price b{font:500 28px/1 var(--serif);color:var(--gold-l)}
+.price small{display:block;color:var(--mute);font-size:13px}
+.price s{display:block;text-align:end;color:var(--mute);font-size:13px}
+.price strong{font:600 19px/1.25 var(--serif);color:var(--ivory)}
+.price>div:last-child strong{display:block;text-align:end;font-size:22px}
+.offer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-block:22px}
+.code{display:flex;align-items:center;gap:14px;border:1px dashed var(--line-gold);border-radius:var(--r);padding:5px 5px 5px 16px;background:rgba(0,0,0,.3);max-width:100%}
+.code span{font:600 10.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.code strong{font:600 19px/1 var(--sans);letter-spacing:.14em;color:var(--gold-l)}
+.code button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:3px;background:var(--ivory);color:#090909;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.code button:hover{background:var(--gold-l)}
+.feat{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:20px;scrollbar-width:none}
+.feat::-webkit-scrollbar{display:none}
+.feat a{flex:0 0 min(76%,280px);scroll-snap-align:start;transition:transform .4s}
+.feat a:hover{transform:translateY(-3px)}
+.fnav{display:flex;gap:8px;margin-block:14px 8px}
+.fnav button{width:46px;height:46px;border:1px solid var(--line-gold);border-radius:var(--r);background:transparent;color:var(--gold-l);font-size:20px;line-height:1;cursor:pointer;transition:background .3s,border-color .3s}
+.fnav button:hover{border-color:var(--gold);background:rgba(201,164,92,.08)}
+.fut{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center;margin-top:40px;padding-top:40px;border-top:1px solid var(--line)}
+
+/* broker */
+#broker .shell{position:relative;border-radius:var(--r2);padding:clamp(24px,4.5vw,60px);background:radial-gradient(600px 380px at 0% 0%,rgba(201,164,92,.12),transparent 70%),linear-gradient(180deg,#121211,#0a0a09);border:1px solid var(--line-gold);box-shadow:0 70px 140px -70px rgba(201,164,92,.35);display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:center}
+.exmark{font:600 30px/1 var(--sans);letter-spacing:-.03em;color:var(--gold-l);margin-bottom:22px;display:block}
+.excode{width:fit-content;margin-bottom:18px}
+.excode strong{font-size:17px;letter-spacing:.06em}
+.exlink{display:flex;width:fit-content;align-items:center;min-height:44px;margin:10px 0 0;color:var(--gold-l);font-weight:500;font-size:14px;text-decoration:underline;text-decoration-color:var(--line-gold)}
+.exlink:hover{color:var(--ivory)}
+.code strong{flex:none}
+.excode{flex-wrap:wrap;padding:12px 6px 6px 16px;gap:6px 14px}
+.excode span{flex:1 0 100%}
+.excode strong{flex:1 1 auto}
+@media(max-width:520px){.code{padding-left:14px;gap:10px}.price{grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;padding:12px 14px}.price b{font-size:24px}.price strong{font-size:17px}.price>div:last-child strong{font-size:19px}}
+
+/* guides */
+.gcard{display:grid;gap:clamp(20px,4vw,48px);grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center;text-decoration:none;color:inherit;transition:transform .5s,border-color .5s}
+.gcard:hover{transform:translateY(-3px);border-color:var(--line-gold);color:inherit}
+.gcard h3{font-size:clamp(26px,3vw,34px)}
+.gmeta{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-l);border:1px solid var(--line-gold);border-radius:999px;padding:7px 12px;margin-bottom:18px}
+.gmore{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-l)}
+.glist{list-style:none;padding:0;margin:0;display:grid;border-top:1px solid var(--line)}
+.glist li{display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line);color:var(--ivory-2);font-size:15px}
+.glist li::before{content:"";flex:none;width:9px;height:9px;margin-top:.5em;transform:rotate(45deg);border:1px solid var(--gold)}
+
+/* faq */
+.faqw{max-width:880px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{font:500 clamp(20px,2vw,24px)/1.3 var(--serif);color:var(--ivory);cursor:pointer;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--gold),var(--gold)) center/14px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) center/1px 14px no-repeat;transition:transform .4s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding-bottom:24px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding-block:64px 120px;background:linear-gradient(180deg,transparent,rgba(201,164,92,.03))}
+footer p{font-size:13px;max-width:90ch;color:var(--mute)}
+footer .logo{display:inline-flex;margin-bottom:18px}
+footer .logo img{height:48px}
+footer .copy{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);color:var(--mute);max-width:none}
+@media(max-width:640px){.calc::before{inset:-20px -10px}}
+@media(max-width:520px){.glass{padding:20px 18px}.out{padding:16px 14px;gap:12px}.out>div+div{padding-left:12px}.pbar{padding-left:16px}.pbar b{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header class="hdr"><div class="wrap">
-<a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="The Elite Finance Academy" width="580" height="200"></a>
-<nav class="nav" id="nav">
-<a href="academies.html"><span data-i="nav_acad">Académies</span></a>
-<a href="index.html#method"><span data-i="nav_method">Méthode</span></a>
-<a href="index.html#access"><span data-i="nav_access">Accès</span></a>
-<a href="calculators/"><span data-i="nav_tools">Outils gratuits</span></a>
-<a href="index.html#faq"><span data-i="nav_faq">FAQ</span></a>
-<a class="only-m" href="index.html#pay"><span data-i="nav_pay">Payer 100 USDT</span></a>
-</nav>
-<div class="hdr-actions">
-<div class="lang" role="group" aria-label="Language"><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div>
-<a class="btn btn-sm hide-m" href="index.html#pay"><span data-i="nav_pay">Payer 100 USDT</span></a>
-<button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-i-al="menu"><span></span></button>
-</div></div></header>
-<main id="main">
 
-<section class="hero"><div class="wrap">
+<header><div class="wrap">
+<div class="brand"><a class="logo" href="https://elite-finance-academy.elitefinance.workers.dev/" aria-label="The Elite Finance Academy"><img src="assets/img/logo.svg" alt="The Elite Finance Academy" width="116" height="40"></a><a class="sub" href="#top"><b>PropReady</b><span data-i="sub">Free tools</span></a></div>
+<nav><a href="#tools" data-i="nav_tools">Tools</a><a href="#firm" data-i="nav_firm">Prop firm</a><a href="#broker" data-i="nav_ex">Broker</a><a href="https://elite-finance-academy.elitefinance.workers.dev/register.html" data-i="nav_form">Academy</a><a href="#guides" data-i="nav_g">Guides</a><a href="#faq" data-i="nav_faq">FAQ</a></nav>
+<div class="langs" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="es">ES</button></div>
+<a class="btn hbtn" href="https://elite-finance-academy.elitefinance.workers.dev/register.html" data-i="h_btn">Academy</a>
+</div></header>
+
+<main id="top">
+<section class="wrap hero">
+<div class="rv">
+<div class="pill"><i></i><span data-i="badge">Free · No sign-up · EN / FR / ES</span></div>
+<h1 data-i="hero_t">Know your lot size before you click buy.</h1>
+<p data-i="hero_p">Free calculators for prop firm traders: position size, risk/reward and challenge odds. No sign-up.</p>
+<div class="ctas"><a class="btn" href="#sim" data-i="hero_cta">Test your challenge odds</a><a class="btn ghost" href="#firm" data-i="hero_cta2">See the offers</a></div>
+<div class="stats"><div><b>3</b><span data-i="st1">pro tools</span></div><div><b>3</b><span data-i="st2">languages</span></div><div><b class="gold">100%</b><span data-i="st3">free</span></div></div>
+</div>
+<div class="calc rv" id="ps">
+<div class="glass">
+<div class="chead"><h3 data-i="ps_title">Position size</h3><span class="tag">Live</span></div>
+<div class="grid">
+<label><span data-i="l_acc">Account size ($)</span><input id="acc" type="number" inputmode="decimal" value="50000" min="0"></label>
+<label><span data-i="l_risk">Risk per trade (%)</span><input id="risk" type="number" inputmode="decimal" value="1" step="0.1" min="0"></label>
+<label><span data-i="l_inst">Instrument</span><select id="inst"><option value="fx" data-i="o_fx">Forex pair quoted in USD</option><option value="xau" data-i="o_xau">Gold (XAU/USD)</option><option value="btc" data-i="o_btc">Bitcoin (BTC/USD)</option><option value="cus" data-i="o_cus">Custom contract</option></select></label>
+<label><span id="stopL" data-i="l_stop_p">Stop loss (pips)</span><input id="stop" type="number" inputmode="decimal" value="20" min="0"></label>
+<label id="ctrW" class="hide"><span data-i="l_contract">Contract size (units per lot)</span><input id="ctr" type="number" inputmode="decimal" value="100" min="0"></label>
+</div>
+<div class="out">
+<div><span data-i="r_risk">Amount at risk</span><div class="big" id="riskAmt"></div></div>
+<div><span data-i="r_lots">Lot size</span><div class="big gold" id="lots"></div></div>
+</div>
+<p class="note" data-i="ps_note">Check your broker's contract specs; they vary.</p>
+<a class="fxl" id="exFx" href="https://www.exnesspromo.com/en/fx-spreads/?partner_id=bckvt7upxd" rel="sponsored noopener" target="_blank" data-i="ex_fx">Trading your own account? Compare Exness forex spreads</a>
+</div>
+</div>
+</section>
+
+<section class="band" id="course" style="padding-top:clamp(8px,2vw,20px)"><div class="wrap"><div class="shell rv">
 <div>
-<div class="eyebrow rv">Premium Financial Education &amp; Sales Excellence</div>
-<h1 class="rv d1"><span data-ih="h_t">Comprendre le marché.<br><em class="g">Maîtriser le business.</em></span></h1>
-<p class="lead rv d2" data-i="h_p">Une académie professionnelle en deux divisions, Prop Firm et Broker, pour former depuis zéro des profils capables de comprendre l'industrie, d'en maîtriser les mécanismes et d'y travailler à un niveau professionnel.</p>
-<div class="ctas rv d3"><a class="btn" href="#pay"><span data-i="h_cta">Rejoindre l'académie</span></a><a class="btn btn-ghost" href="academies.html"><span data-i="h_cta2">Découvrir les académies</span></a></div>
-<p class="small hero-sym rv d3" data-i="h_sym">All Access à vie · 100 USDT, un tarif volontairement symbolique.</p>
-<div class="facts rv d3"><div><b>2</b><span data-i="f_div">Divisions</span></div><div><b>6</b><span data-i="f_acad">Académies</span></div><div><b>45</b><span data-i="f_mod">Modules prévus</span></div><div><b>3</b><span data-i="f_lang2">Langues · FR / EN</span></div></div>
+<img class="mark" src="assets/img/logo-mark.svg" alt="" width="60" height="60">
+<span class="kicker" data-i="c_k">The Elite Finance Academy</span>
+<h2 data-i="c_t">Passez au niveau pro avec l'Academy.</h2>
+<p data-i="c_p">Prop Firm et Broker : 6 académies, 45 modules, et le Challenge Blueprint offert pour réussir votre challenge.</p>
+<div class="cprice"><span class="gold">100 USDT</span><small data-i="c_once">paiement unique · accès à vie</small></div>
+<p class="note" data-i="c_sym">Un tarif symbolique : on est tous passés par là, notre but est d'aider les traders.</p>
+<div class="ctas"><a class="btn" id="cPay" href="https://elite-finance-academy.elitefinance.workers.dev/register.html" data-i="c_cta">Payer maintenant</a><a class="btn ghost" id="cProg" href="https://elite-finance-academy.elitefinance.workers.dev/academies.html" data-i="c_cta2">Voir le programme</a></div>
 </div>
-<div class="crest rv d2" aria-hidden="true"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="spin"><span class="orb"></span></div><img class="mark" src="assets/img/logo-mark.svg" alt=""><svg class="chart" viewBox="0 0 600 200" fill="none" aria-hidden="true" preserveAspectRatio="none"><path d="M0 170 C60 160 80 120 130 130 S220 150 260 110 340 60 390 80 470 40 520 30 580 20 600 14" stroke="url(#hc)" stroke-width="1.6"/><defs><linearGradient id="hc" x1="0" x2="1"><stop offset="0" stop-color="#C9A45C" stop-opacity="0"/><stop offset=".3" stop-color="#C9A45C"/><stop offset="1" stop-color="#F1DFB2"/></linearGradient></defs></svg></div>
-</div></section>
+<ul class="cl" id="cl"></ul>
+</div></div></section>
 
-<section class="section access" id="access"><div class="wrap"><div class="price-wrap">
-<div><div class="eyebrow rv"><span data-i="pr_e">Accès</span></div><h2 class="rv d1" data-ih="pr_h">Un paiement.<br>Toute l'<em class="g">académie</em>.</h2><p class="lead rv d2" data-i="pr_p">Les deux divisions, les six académies et tous les contenus inclus, publiés au fil de la production, pour un paiement unique en USDT ou USDC sur le réseau Ethereum.</p>
-<div class="sym rv d2"><h4 data-i="pr_sym_t">Un tarif volontairement symbolique</h4><p data-i="pr_sym">Nous sommes tous passés par là : notre mission est d'aider les traders, pas de faire du chiffre.</p></div>
-<p class="small rv" data-i="pr_n">Le paiement est vérifié automatiquement sur la blockchain : montant, réseau et transaction.</p></div>
-<div class="price-card rv d2"><span class="tag on">All Access</span><div class="amount"><b>100</b><span>USDT</span></div><p class="mute" data-i="pr_life">Lifetime Academy Access · paiement unique</p><ul class="list"><li><span data-i="pf1">6 académies spécialisées</span></li><li><span data-i="pf2">45 modules professionnels prévus</span></li><li><span data-i="pf3">Français et anglais</span></li><li><span data-i="pf4">Vidéos et illustrations pédagogiques</span></li><li><span data-i="pf5">Exercices et examens</span></li><li><span data-i="pf7">Le Challenge Blueprint (PDF) offert</span></li><li><span data-i="pf6">Accès permanent aux contenus inclus</span></li></ul><a class="btn" href="#pay"><span data-i="pr_cta">Débloquer l’académie</span></a></div>
+<section class="band" id="tools"><div class="wrap two">
+<div class="rv">
+<span class="kicker" data-i="k_rr">Plan the trade</span>
+<h2 data-i="rr_title">Risk / reward</h2>
+<p data-i="rr_p">Enter a trade plan to see what it pays for what it risks, and the win rate you need just to break even.</p>
 </div>
-<div class="paybox rv" id="pay">
-<div class="paybox-hd"><div class="eyebrow"><span data-i="pay_e">Paiement</span></div><h2 data-i="pay_t">Rejoindre l'académie en 3 étapes</h2><p data-i="pay_p">Un paiement direct en crypto, sans intermédiaire. Dès qu'il est confirmé, vous recevez votre accès par e-mail.</p></div>
-<div class="paysteps">
-<div class="pstep"><span class="num">01</span><h3 data-i="s1_t">Envoyez 100 USDT</h3><p data-i="s1_p">Ou 100 USDC, ou l'équivalent en ETH, à cette adresse, sur le réseau Ethereum (ERC20).</p>
-<img class="qr" src="assets/img/qr-erc20.png" alt="QR code · Ethereum (ERC20)" width="600" height="600">
-<div class="copy"><code id="addr">0x35a3392ad4a48fc233bb0e35eb75ed0c060806ad</code><button class="btn btn-sm btn-ghost" id="cpAddr" type="button"><span data-i="copy">Copier</span></button></div>
-<p class="pwarn" data-i="warn">Uniquement sur le réseau Ethereum (ERC20). Un envoi sur un autre réseau (TRC20, BEP20, Bitcoin…) ne peut pas être récupéré.</p></div>
-<div class="pstep"><span class="num">02</span><h3 data-i="s2_t">Envoyez votre preuve</h3><p data-i="s2_p">Écrivez-nous avec l'identifiant de transaction (hash) ou une capture d'écran, et la langue souhaitée.</p>
-<a class="btn" id="mailBtn" href="mailto:elite.financial.academy.blynx@gmail.com"><span data-i="mail">Envoyer la preuve par e-mail</span></a><p class="pmail">elite.financial.academy.blynx@gmail.com</p></div>
-<div class="pstep"><span class="num">03</span><h3 data-i="s3_t">Recevez votre accès</h3><p data-i="s3_p">Dès la confirmation, vous recevez le Challenge Blueprint en PDF et votre accès All Access. Chaque nouveau module vous est envoyé dès sa publication.</p></div>
+<div class="glass rv">
+<div class="grid">
+<label><span data-i="l_dir">Direction</span><select id="dir"><option value="l" data-i="o_long">Buy</option><option value="s" data-i="o_short">Sell</option></select></label>
+<label><span data-i="l_entry">Entry</span><input id="en" type="number" inputmode="decimal" value="2650" step="any"></label>
+<label><span data-i="l_sl">Stop loss</span><input id="sl" type="number" inputmode="decimal" value="2640" step="any"></label>
+<label><span data-i="l_tp">Take profit</span><input id="tp" type="number" inputmode="decimal" value="2680" step="any"></label>
 </div>
-<p class="small" data-i="fees">Les frais de réseau sont à la charge de l'expéditeur. Une question avant de payer ? Écrivez-nous à la même adresse.</p>
+<div class="out" id="rrOut">
+<div><span data-i="r_rr">Reward-to-risk</span><div class="big" id="rrv"></div></div>
+<div><span data-i="r_be">Win rate needed to break even</span><div class="big" id="bev"></div></div>
 </div>
-</div></section>
-
-<div class="marquee" aria-hidden="true"><div class="track"><span>Prop Firm</span><span>Risk Management</span><span>Market Structure</span><span>Order Flow</span><span>Compliance</span><span>KYC · AML</span><span>Consultative Selling</span><span>Leadership</span><span>Execution</span><span>Drawdown</span><span>Prop Firm</span><span>Risk Management</span><span>Market Structure</span><span>Order Flow</span><span>Compliance</span><span>KYC · AML</span><span>Consultative Selling</span><span>Leadership</span><span>Execution</span><span>Drawdown</span></div></div>
-
-<section class="section" id="divisions"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow rv"><span data-i="dv_e">Deux divisions</span></div><h2 class="rv d1" data-ih="dv_t">Une vision complète<br>de l'industrie.</h2></div><p class="lead rv d2" data-i="dv_p">Le trading, la gestion du risque, les opérations et la vente : chaque division couvre la technique et le business, pour comprendre l'industrie de l'intérieur.</p></div>
-<div class="division">
-<div class="rv"><span class="num">DIVISION 01</span><h3 class="h-div">Prop Firm</h3><p data-i="dv1_p">Trading, évaluation, gestion du risque, fonctionnement des prop firms et développement commercial.</p>
-<div class="acad"><a href="academies.html#a1"><span class="num">01</span><b><span data-i="ac_t01">Fondamentaux & industrie</span></b><small>6 <span data-i="ac_mods">modules</span></small></a><a href="academies.html#a2"><span class="num">02</span><b><span data-i="ac_t02">Trading & gestion du risque</span></b><small>8 <span data-i="ac_mods">modules</span></small></a><a href="academies.html#a3"><span class="num">03</span><b><span data-i="ac_t03">Vente & développement</span></b><small>8 <span data-i="ac_mods">modules</span></small></a></div></div>
-<div class="art rv d2"><svg viewBox="0 0 560 380" fill="none" aria-hidden="true">
-<g stroke="rgba(244,240,232,.08)"><path d="M0 60h560M0 130h560M0 200h560M0 270h560M0 340h560"/></g>
-<path d="M0 300h560" stroke="#E39A8E" stroke-width="1" stroke-dasharray="6 6" opacity=".7"/>
-<path d="M0 90h560" stroke="#C9A45C" stroke-width="1" stroke-dasharray="6 6" opacity=".8"/>
-<g stroke="#C9A45C" stroke-width="1.2">
-<path d="M40 250v50M80 230v50M120 240v60M160 205v55M200 215v50M240 180v55M280 190v45M320 160v50M360 150v60M400 130v50M440 120v45M480 100v45M520 95v40"/></g>
-<g fill="#C9A45C"><rect x="34" y="262" width="12" height="26"/><rect x="74" y="240" width="12" height="28"/><rect x="154" y="215" width="12" height="30"/><rect x="234" y="190" width="12" height="32"/><rect x="314" y="170" width="12" height="28"/><rect x="394" y="140" width="12" height="28"/><rect x="474" y="108" width="12" height="26"/><rect x="514" y="102" width="12" height="22"/></g>
-<g fill="none" stroke="#C9A45C" stroke-width="1.2"><rect x="114" y="252" width="12" height="30"/><rect x="194" y="225" width="12" height="26"/><rect x="274" y="198" width="12" height="24"/><rect x="354" y="160" width="12" height="36"/><rect x="434" y="128" width="12" height="26"/></g>
-<path d="M20 275C120 250 180 220 260 200S420 140 540 100" stroke="#F1DFB2" stroke-width="1.5"/>
-<circle cx="540" cy="100" r="4" fill="#F1DFB2"/>
-</svg></div>
-</div>
-<div class="division">
-<div class="art rv"><svg viewBox="0 0 560 380" fill="none" aria-hidden="true">
-<g stroke="rgba(201,164,92,.35)" stroke-width="1"><path d="M110 190H250M310 190H450"/><path d="M110 190L250 100M110 190L250 280M310 100L450 190M310 280L450 190" stroke-dasharray="4 5"/></g>
-<g stroke="#C9A45C" stroke-width="1.2"><circle cx="80" cy="190" r="32"/><rect x="246" y="146" width="68" height="88" rx="2"/><circle cx="480" cy="190" r="32"/><circle cx="280" cy="92" r="16"/><circle cx="280" cy="288" r="16"/></g>
-<g stroke="#F1DFB2" stroke-width="1"><path d="M262 166h36M262 180h36M262 194h36M262 208h24"/></g>
-<g fill="#C9A45C"><circle cx="80" cy="190" r="5"/><circle cx="480" cy="190" r="5"/></g>
-<g stroke="rgba(244,240,232,.25)"><path d="M60 250h40M460 250h40M58 262h44M458 262h44"/></g>
-<circle cx="180" cy="190" r="3" fill="#F1DFB2"><animate attributeName="cx" values="110;250" dur="3s" repeatCount="indefinite"/></circle>
-<circle cx="380" cy="190" r="3" fill="#F1DFB2"><animate attributeName="cx" values="310;450" dur="3s" begin="1.5s" repeatCount="indefinite"/></circle>
-</svg></div>
-<div class="rv d2"><span class="num">DIVISION 02</span><h3 class="h-div">Broker</h3><p data-i="dv2_p">Marchés financiers, infrastructures de brokerage, produits, réglementation, acquisition et gestion commerciale.</p>
-<div class="acad"><a href="academies.html#a4"><span class="num">04</span><b><span data-i="ac_t04">Brokerage & marchés</span></b><small>8 <span data-i="ac_mods">modules</span></small></a><a href="academies.html#a5"><span class="num">05</span><b><span data-i="ac_t05">Opérations & conformité</span></b><small>7 <span data-i="ac_mods">modules</span></small></a><a href="academies.html#a6"><span class="num">06</span><b><span data-i="ac_t06">Vente broker & clientèle</span></b><small>8 <span data-i="ac_mods">modules</span></small></a></div></div>
+<p class="err hide" id="rrErr" data-i="rr_err">Stop and target must be on opposite sides of entry.</p>
 </div>
 </div></section>
 
-<section class="section" id="academies"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow rv"><span data-i="ac_e">Six académies</span></div><h2 class="rv d1" data-ih="ac_h">Du premier concept<br>au niveau <em class="g">professionnel</em>.</h2></div><p class="lead rv d2" data-i="ac_p">Chaque académie est un parcours complet, organisé en modules courts et exigeants.</p></div>
-<div class="grid g3"><a class="card academy-card rv d0" href="academies.html#a1">
-<div class="meta"><span class="num">01</span><span class="tag" data-i="ac_div_prop">Division 01 · Prop Firm</span></div>
-<h3><span data-i="ac_t01">Fondamentaux & industrie</span></h3><p data-i="ac_d01">Business model, challenges, financement, règles et payouts.</p>
-<span class="small">6 <span data-i="ac_mods">modules</span></span></a><a class="card academy-card rv d1" href="academies.html#a2">
-<div class="meta"><span class="num">02</span><span class="tag" data-i="ac_div_prop">Division 01 · Prop Firm</span></div>
-<h3><span data-i="ac_t02">Trading & gestion du risque</span></h3><p data-i="ac_d02">Structure de marché, stratégies, position sizing, psychologie.</p>
-<span class="small">8 <span data-i="ac_mods">modules</span></span></a><a class="card academy-card rv d2" href="academies.html#a3">
-<div class="meta"><span class="num">03</span><span class="tag" data-i="ac_div_prop">Division 01 · Prop Firm</span></div>
-<h3><span data-i="ac_t03">Vente & développement</span></h3><p data-i="ac_d03">Profil trader, discovery, objections, closing, rétention.</p>
-<span class="small">8 <span data-i="ac_mods">modules</span></span></a><a class="card academy-card rv d0" href="academies.html#a4">
-<div class="meta"><span class="num">04</span><span class="tag" data-i="ac_div_broker">Division 02 · Broker</span></div>
-<h3><span data-i="ac_t04">Brokerage & marchés</span></h3><p data-i="ac_d04">Produits, spreads, levier, marge, modèles d’exécution.</p>
-<span class="small">8 <span data-i="ac_mods">modules</span></span></a><a class="card academy-card rv d1" href="academies.html#a5">
-<div class="meta"><span class="num">05</span><span class="tag" data-i="ac_div_broker">Division 02 · Broker</span></div>
-<h3><span data-i="ac_t05">Opérations & conformité</span></h3><p data-i="ac_d05">Comptes, KYC/AML, paiements, plateformes, réglementation.</p>
-<span class="small">7 <span data-i="ac_mods">modules</span></span></a><a class="card academy-card rv d2" href="academies.html#a6">
-<div class="meta"><span class="num">06</span><span class="tag" data-i="ac_div_broker">Division 02 · Broker</span></div>
-<h3><span data-i="ac_t06">Vente broker & clientèle</span></h3><p data-i="ac_d06">Besoins client, closing éthique, account management, KPI.</p>
-<span class="small">8 <span data-i="ac_mods">modules</span></span></a></div>
-</div></section>
-
-<section class="section" id="method"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow rv"><span data-i="me_e">La méthode</span></div><h2 class="rv d1" data-ih="me_h">Chaque module est<br>une <em class="g">expérience</em>.</h2></div><p class="lead rv d2" data-i="me_p">Pas de simples diapositives : une structure pédagogique en six temps, identique pour chaque module, pour comprendre, pratiquer et valider.</p></div>
-<div class="steps"><div class="step rv d0"><svg viewBox="0 0 48 48" fill="none" stroke="#C9A45C" stroke-width="1.2"><rect x="4" y="10" width="40" height="28" rx="2"/><path d="M20 18l10 6-10 6z"/><path d="M4 42h40"/></svg><span class="num">01</span><h3 data-i="s1t">Leçon vidéo</h3><p data-i="s1d">3 à 6 minutes pour saisir le concept, animées sur un compte de trading fictif.</p></div><div class="step rv d1"><svg viewBox="0 0 48 48" fill="none" stroke="#C9A45C" stroke-width="1.2"><path d="M12 4h18l8 8v32H12z"/><path d="M30 4v8h8M18 22h14M18 28h14M18 34h9"/></svg><span class="num">02</span><h3 data-i="s2t">Explication technique</h3><p data-i="s2d">Définitions, calculs et exemples chiffrés, sans raccourci.</p></div><div class="step rv d2"><svg viewBox="0 0 48 48" fill="none" stroke="#C9A45C" stroke-width="1.2"><path d="M4 44h40M10 36V24M18 36V14M26 36V20M34 36V8"/><path d="M8 22l10-8 8 6 10-12" stroke-dasharray="2 3"/></svg><span class="num">03</span><h3 data-i="s3t">Étude de cas visuelle</h3><p data-i="s3d">Un scénario réel illustré pas à pas, du premier trade au résultat.</p></div><div class="step rv d0"><svg viewBox="0 0 48 48" fill="none" stroke="#C9A45C" stroke-width="1.2"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="2" fill="#C9A45C"/><path d="M24 2v8M24 38v8M2 24h8M38 24h8"/></svg><span class="num">04</span><h3 data-i="s4t">Simulation réelle</h3><p data-i="s4d">Vous prenez la décision, comme en situation : la correction suit.</p></div><div class="step rv d1"><svg viewBox="0 0 48 48" fill="none" stroke="#C9A45C" stroke-width="1.2"><rect x="6" y="6" width="36" height="36" rx="2"/><path d="M14 24l7 7 13-14"/></svg><span class="num">05</span><h3 data-i="s5t">Évaluation</h3><p data-i="s5d">Un quiz de 5 à 10 questions, chaque réponse expliquée.</p></div><div class="step rv d2"><svg viewBox="0 0 48 48" fill="none" stroke="#C9A45C" stroke-width="1.2"><path d="M24 12c-6-4-14-4-20-2v30c6-2 14-2 20 2 6-4 14-4 20-2V10c-6-2-14-2-20 2z"/><path d="M24 12v30"/></svg><span class="num">06</span><h3 data-i="s6t">Vocabulaire professionnel</h3><p data-i="s6d">Le glossaire bilingue des termes à maîtriser.</p></div></div>
-</div></section>
-
-<section class="section" id="preview"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow rv"><span data-i="pv_e">Aperçu</span></div><h2 class="rv d1" data-ih="pv_h">Une leçon,<br>vue de l’intérieur.</h2></div><p class="lead rv d2" data-i="pv_p">Exemple de module : comprendre le drawdown, avec un compte fictif de 100 000 et ses limites de perte.</p></div>
-<div class="player rv">
-<div class="player-top"><span><i></i>Prop Firm · Trading &amp; Risk · Module 07</span><span>04:12</span></div>
-<div class="player-body"><div><div class="screen"><svg viewBox="0 0 640 360" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
-<g stroke="rgba(244,240,232,.06)"><path d="M40 60h560M40 120h560M40 180h560M40 240h560"/></g>
-<path d="M40 248h560" stroke="#E39A8E" stroke-dasharray="5 6" opacity=".8"/>
-<path d="M40 268h560" stroke="#E39A8E" stroke-dasharray="2 6" opacity=".5"/>
-<path class="eq" d="M40 120 L100 112 L150 130 L200 150 L250 176 L300 168 L350 198 L400 214 L450 204 L500 226 L550 218 L600 210" stroke="#F1DFB2" stroke-width="2" stroke-dasharray="900" stroke-dashoffset="900"><animate attributeName="stroke-dashoffset" values="900;0;0" keyTimes="0;.7;1" dur="9s" repeatCount="indefinite"/></path>
-<g font-family="Manrope,Inter,sans-serif" font-size="11" letter-spacing="1.5" fill="rgba(244,240,232,.55)"><text x="44" y="242">DAILY LOSS LIMIT</text><text x="44" y="284">MAX LOSS LIMIT</text><text x="44" y="52">EQUITY · 100 000</text></g>
-<circle r="5" fill="#C9A45C"><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear" path="M40 120 L100 112 L150 130 L200 150 L250 176 L300 168 L350 198 L400 214 L450 204 L500 226 L550 218 L600 210"/></circle>
-</svg><div class="cap" id="cap"><span data-i="pv_c1">L'equity baisse : à quelle distance êtes-vous de la limite journalière ?</span></div></div><div class="bar"><i></i></div></div>
-<ol class="chapters"><li class="on"><b>00:00</b><span data-i="pv_ch1">Equity et balance</span></li><li><b>01:05</b><span data-i="pv_ch2">Daily drawdown</span></li><li><b>02:10</b><span data-i="pv_ch3">Drawdown statique ou suiveur</span></li><li><b>03:20</b><span data-i="pv_ch4">Cas : compte de 100 000</span></li></ol></div>
+<section class="band" id="sim"><div class="wrap two">
+<div class="glass rv">
+<div class="grid">
+<label><span data-i="l_target">Profit target (%)</span><input id="tg" type="number" inputmode="decimal" value="8" step="0.5" min="0"></label>
+<label><span data-i="l_daily">Max daily loss (%)</span><input id="dl" type="number" inputmode="decimal" value="5" step="0.5" min="0"></label>
+<label><span data-i="l_total">Max total loss (%)</span><input id="tl" type="number" inputmode="decimal" value="10" step="0.5" min="0"></label>
+<label><span data-i="l_risk">Risk per trade (%)</span><input id="sr" type="number" inputmode="decimal" value="1" step="0.1" min="0"></label>
+<label><span data-i="l_win">Win rate (%)</span><input id="wr" type="number" inputmode="decimal" value="45" min="0" max="100"></label>
+<label><span data-i="l_avgr">Average reward (R)</span><input id="ar" type="number" inputmode="decimal" value="2" step="0.1" min="0"></label>
+<label><span data-i="l_tpd">Trades per day</span><input id="td" type="number" inputmode="numeric" value="2" min="1" step="1"></label>
 </div>
-<p class="small rv"><span data-i="pv_n">Illustration de l’interface des leçons. Les vidéos des modules sont produites au fil de la publication du catalogue.</span></p>
-<div class="ctas rv"><a class="link" href="lesson.html?demo=1"><span data-i="pv_demo">Ouvrir une leçon de démonstration</span></a></div>
-</div></section>
-
-<section class="section methods" id="sales"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow rv"><span data-i="sa_e">Excellence commerciale</span></div><h2 class="rv d1" data-ih="sa_h">La vente, enseignée<br>comme un <em class="g">métier</em>.</h2></div><p class="lead rv d2" data-i="sa_p">Des méthodes reconnues, appliquées à des scénarios réels : le trader qui hésite, le prospect qui a déjà échoué, le client qui compare, le client mécontent.</p></div>
-<div class="grid g2"><div class="scroll rv"><table class="tbl"><thead><tr><th><span data-i="sa_th1">Méthode</span></th><th><span data-i="sa_th2">Application</span></th></tr></thead><tbody><tr><td>SPIN Selling</td><td><span data-i="m1">Découverte approfondie des besoins</span></td></tr><tr><td>Consultative Selling</td><td><span data-i="m2">Une vente fondée sur le conseil</span></td></tr><tr><td>Challenger Sale</td><td><span data-i="m3">Éduquer et remettre en question avec tact</span></td></tr><tr><td>Value-Based Selling</td><td><span data-i="m4">Démontrer la valeur, pas la promesse</span></td></tr><tr><td>Objection Handling</td><td><span data-i="m5">Traiter les objections avec méthode</span></td></tr><tr><td>Behavioral Psychology</td><td><span data-i="m6">Comprendre comment on décide</span></td></tr><tr><td>Negotiation Frameworks</td><td><span data-i="m7">Négocier avec un cadre clair</span></td></tr><tr><td>CRM Management</td><td><span data-i="m8">Suivre et développer un portefeuille</span></td></tr></tbody></table></div>
-<div class="rv d2"><blockquote class="quote"><span data-i="sa_q">« Savoir vendre sans promettre de gains, sans dissimuler les risques et sans exercer de pression abusive. »</span></blockquote><p class="small" data-i="sa_qn">La règle pédagogique de l’académie.</p></div></div>
-</div></section>
-
-<section class="section" id="certificates"><div class="wrap">
-<div class="section-head center"><div><div class="eyebrow rv"><span data-i="ce_e">Certification</span></div><h2 class="rv d1" data-ih="ce_h">Trois niveaux,<br>une exigence.</h2></div></div>
-<div class="grid g3"><div class="card cert rv d0"><svg class="seal" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="46" stroke="#C9A45C" stroke-width="1"/><circle cx="48" cy="48" r="40" stroke="#C9A45C" stroke-width=".6" stroke-dasharray="2 3"/><path d="M48 22l6 14 15 1-12 9 4 15-13-8-13 8 4-15-12-9 15-1z" stroke="#C9A45C" stroke-width="1"/><text x="48" y="80" text-anchor="middle" fill="#C9A45C" font-family="Georgia,serif" font-size="11" letter-spacing="2">I</text></svg><small>Level I</small><h3>Foundation Certificate</h3><p data-i="c1">Maîtrise des fondamentaux et du vocabulaire professionnel.</p></div><div class="card cert rv d1"><svg class="seal" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="46" stroke="#C9A45C" stroke-width="1"/><circle cx="48" cy="48" r="40" stroke="#C9A45C" stroke-width=".6" stroke-dasharray="2 3"/><path d="M48 22l6 14 15 1-12 9 4 15-13-8-13 8 4-15-12-9 15-1z" stroke="#C9A45C" stroke-width="1"/><text x="48" y="80" text-anchor="middle" fill="#C9A45C" font-family="Georgia,serif" font-size="11" letter-spacing="2">II</text></svg><small>Level II</small><h3>Professional Certificate</h3><p data-i="c2">Cas pratiques, simulations et validation technique.</p></div><div class="card cert rv d2"><svg class="seal" viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="46" stroke="#C9A45C" stroke-width="1"/><circle cx="48" cy="48" r="40" stroke="#C9A45C" stroke-width=".6" stroke-dasharray="2 3"/><path d="M48 22l6 14 15 1-12 9 4 15-13-8-13 8 4-15-12-9 15-1z" stroke="#C9A45C" stroke-width="1"/><text x="48" y="80" text-anchor="middle" fill="#C9A45C" font-family="Georgia,serif" font-size="11" letter-spacing="2">III</text></svg><small>Level III</small><h3>Elite Specialist Certificate</h3><p data-i="c3">Projet final, simulation professionnelle et examen avancé.</p></div></div>
-<p class="small center rv"><span data-i="ce_n">Chaque division délivre sa propre certification. Les certificats sont des attestations privées de formation et ne remplacent aucune licence réglementaire.</span></p>
-</div></section>
-
-
-<section class="section tools" id="tools"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow rv"><span data-i="pt_e">PropReady · Outils gratuits</span></div><h2 class="rv d1" data-ih="pt_h">Les outils du trader,<br><em class="g">offerts</em>.</h2></div><p class="lead rv d2" data-i="pt_p">Avant même de rejoindre l'académie : calculez votre taille de lot, votre ratio et vos chances de réussir un challenge. Gratuit, sans inscription.</p></div>
-<div class="grid g3">
-<a class="card tool rv d0" href="calculators/#ps"><span class="num">01</span><h3 data-i="t1_t">Taille de position</h3><p data-i="t1_d"></p></a>
-<a class="card tool rv d1" href="calculators/#tools"><span class="num">02</span><h3 data-i="t2_t">Risque / rendement</h3><p data-i="t2_d"></p></a>
-<a class="card tool rv d2" href="calculators/#sim"><span class="num">03</span><h3 data-i="t3_t">Simulateur de challenge</h3><p data-i="t3_d"></p></a>
+<button class="btn" id="run" data-i="b_run">Run simulation</button>
+<div class="bars" id="bars"></div>
+<div id="med"></div>
 </div>
-<div class="ctas rv" style="margin-top:28px"><a class="btn btn-ghost" href="calculators/"><span data-i="pt_cta">Ouvrir les outils</span></a><a class="link" href="calculators/#guides"><span data-i="pt_guides">Lire les guides</span></a></div>
-<div class="partners rv">
-<div class="partner"><h4 data-i="fn_t">FundedNext</h4><p><span data-i="fn_p">Prêt pour un challenge ? Code promo au paiement :</span> <b class="code">BLYNX</b></p><a class="link" href="https://fundednext.com/?fpr=BLYNX" rel="sponsored noopener" target="_blank"><span data-i="fn_b">Aller sur FundedNext</span></a></div>
-<div class="partner"><h4 data-i="ex_t">Exness</h4><p data-i="ex_p">Pour trader votre propre capital, sur MT4, MT5 et Exness Terminal.</p><a class="link" href="https://one.toexness.com/a/bckvt7upxd" rel="sponsored noopener" target="_blank"><span data-i="ex_b">Ouvrir un compte</span></a></div>
+<div class="rv">
+<span class="kicker" data-i="k_sim">Before you pay for a challenge</span>
+<h2 data-i="sim_title">Challenge simulator</h2>
+<p data-i="sim_p">Run 2,000 simulated challenges with your stats and see how often you pass.</p>
+<p class="note" data-i="sim_note">A model, not a promise: real results depend on discipline, spreads and each firm's rules.</p>
 </div>
-<p class="small rv" data-i="aff">Liens affiliés : nous pouvons toucher une commission, sans surcoût pour vous.</p>
 </div></section>
 
-<section class="section faq" id="faq"><div class="wrap narrow">
-<div class="eyebrow rv">FAQ</div><h2 class="rv d1" data-i="fq_h">Questions fréquentes</h2>
-<div class="rv d2"><details><summary data-i="q1">À qui s'adresse l'académie ?</summary><p data-i="q1a">Aux personnes qui veulent comprendre réellement l’industrie des prop firms et des brokers : traders en devenir, profils commerciaux, futurs managers. Le parcours part de zéro et monte jusqu’à un niveau professionnel.</p></details><details><summary data-i="q2">Faut-il des connaissances préalables ?</summary><p data-i="q2a">Non. Chaque académie commence par les bases et chaque module se termine par une évaluation pour valider vos acquis avant d’aller plus loin.</p></details><details><summary data-i="q3">Comment se passe le paiement ?</summary><p data-i="q3a">Après la création de votre compte, une facture de 100 USDT s’affiche, avec quelques centimes qui identifient votre paiement. Vous payez en USDT ou USDC sur le réseau Ethereum (ERC20), vous collez l’identifiant de transaction, et le système vérifie automatiquement le paiement sur la blockchain avant d’ouvrir votre accès.</p></details><details><summary data-i="q4">Que signifie « accès à vie » ?</summary><p data-i="q4a">Un paiement unique vous donne un accès permanent aux deux divisions et à tous les contenus inclus dans l’académie, y compris les modules publiés au fil de la production.</p></details><details><summary data-i="q8">Pourquoi un prix aussi accessible ?</summary><p data-i="q8a">Parce que nous sommes tous passés par là : les règles mal comprises, les erreurs coûteuses, les débuts sans repères. Le tarif est volontairement symbolique : notre mission est d'aider les traders et les futurs professionnels à progresser, pas de faire du chiffre.</p></details><details><summary data-i="q5">Les modules sont-ils tous disponibles ?</summary><p data-i="q5a">L’académie est en cours de production : le catalogue indique clairement les modules disponibles et ceux à venir. Tous sont inclus dans votre accès.</p></details><details><summary data-i="q6">Les certificats ont-ils une valeur réglementaire ?</summary><p data-i="q6a">Non. Ce sont des attestations privées de formation. Elles ne remplacent aucune licence ni qualification délivrée par une autorité financière.</p></details><details><summary data-i="q7">Est-ce que la formation garantit des gains ?</summary><p data-i="q7a">Personne ne peut promettre de résultat sur les marchés. L’académie transmet des méthodes, une compréhension de l’industrie et une discipline professionnelle.</p></details></div>
+<section class="band" id="firm"><div class="wrap"><div class="shell rv">
+<img class="fnlogo" src="img/fn-logo-white.png" alt="FundedNext" width="565" height="55">
+<h2 data-i="firm_t">Ready to take a challenge? Start with FundedNext.</h2>
+<p data-i="firm_p">FundedNext is one of the best-known prop firms, with several challenge types and account sizes. Enter our code at checkout.</p>
+<div class="promo" id="promo">
+<a href="https://fundednext.com/?fpr=BLYNX" rel="sponsored noopener" target="_blank"><picture><source media="(min-width:700px)" srcset="img/promo-wide.jpg"><img src="img/promo-square.jpg" alt="FundedNext Stellar discounts with code BLYNX" width="800" height="800" loading="lazy"></picture></a>
+<div>
+<h3 data-i="promo_t">End-of-year discounts</h3>
+<div class="prices" id="prices"></div>
+<div class="offer">
+<div class="code"><span data-i="code_l">Promo code</span><strong>BLYNX</strong><button class="cp" data-i="b_copy">Copy</button></div>
+<a class="btn go" href="https://fundednext.com/?fpr=BLYNX" rel="sponsored noopener" target="_blank" data-i="b_go">Visit FundedNext</a>
+</div>
+<p class="note" data-i="promo_note">Prices from FundedNext's current promotion. Conditions apply; the final price is shown at checkout.</p>
+</div>
+</div>
+<h3 data-i="feat_t">Why traders pick FundedNext</h3>
+<div class="feat" id="feat" tabindex="0"></div>
+<div class="fnav"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
+<div class="fut">
+<a href="https://fundednext.com/?fpr=BLYNX" rel="sponsored noopener" target="_blank"><img src="img/direct.jpg" alt="FundedNext Futures Direct 50K instant funded account, code BLYNX" width="640" height="640" loading="lazy"></a>
+<div>
+<h3 data-i="fut_t">Trading futures? Try FundedNext Futures Direct.</h3>
+<ul id="futl"></ul>
+<div class="offer">
+<div class="code"><span data-i="code_l">Promo code</span><strong>BLYNX</strong><button class="cp" data-i="b_copy">Copy</button></div>
+<a class="btn go" href="https://fundednext.com/?fpr=BLYNX" rel="sponsored noopener" target="_blank" data-i="b_go">Visit FundedNext</a>
+</div>
+</div>
+</div>
+<p class="note" data-i="firm_disc">Affiliate link: we may earn a commission at no extra cost to you.</p>
+</div></div></section>
+
+<section class="band" id="broker"><div class="wrap"><div class="shell rv">
+<div>
+<span class="exmark">exness</span>
+<h2 data-i="ex_t">Trading your own capital? Open an account with Exness.</h2>
+<p data-i="ex_p">Once you're funded, or if you'd rather trade your own money, you need a broker. Exness is one of the best-known, with forex, gold, crypto and indices on MetaTrader 4, MetaTrader 5 and its own terminal.</p>
+<div class="code excode"><span data-i="ex_code">Partner code</span><strong>bckvt7upxd</strong><button class="cp" data-code="bckvt7upxd" data-i="b_copy">Copy</button></div>
+<a class="btn" id="exMain" href="https://one.toexness.com/a/bckvt7upxd" rel="sponsored noopener" target="_blank" data-i="b_ex">Open an Exness account</a>
+<a class="exlink" id="exPromo" href="https://www.exnesspromo.com/en/trading_confidence?partner_id=bckvt7upxd" rel="sponsored noopener" target="_blank" data-i="ex_promo">See Exness trading conditions</a>
+<p class="note" data-i="ex_risk">CFDs are leveraged products: only trade what you can afford to lose. Availability depends on your country. Affiliate link.</p>
+</div>
+<ul id="exl"></ul>
+</div></div></section>
+
+<section class="band" id="guides"><div class="wrap rv">
+<span class="kicker" data-i="k_g">Learn</span>
+<h2 data-i="g_t">Guides</h2>
+<a class="glass gcard" id="gLink" href="guides/prop-challenge-risk-plan.html">
+<div><span class="gmeta" data-i="g_read">8 min read</span><h3 data-i="g1_t">How to pass a prop firm challenge: a risk plan that survives the rules</h3><p data-i="g1_p">Size risk from the daily and max loss limits, survive losing streaks and plan the trades your target needs.</p><span class="gmore" data-i="g_more">Read the guide →</span></div>
+<ul class="glist" id="g1l"></ul>
+</a>
 </div></section>
 
+<section class="band" id="faq"><div class="wrap faqw rv">
+<h2 data-i="faq_t">FAQ</h2>
+<details><summary data-i="q1">How much should I risk per trade on a challenge?</summary><p data-i="a1">Many traders keep it between 0.5% and 1%, so a losing streak can't reach the daily or total loss limit. Test your own numbers in the simulator.</p></details>
+<details><summary data-i="q2">Is this site free?</summary><p data-i="a2">Yes. The tools are free. We earn affiliate commissions when you buy a challenge through our links.</p></details>
+<details><summary data-i="q4">Which challenge should I start with?</summary><p data-i="a4">Start small. A smaller account costs less and lets you learn the rules calmly. Once your plan works, scale up. Run your numbers in the simulator first.</p></details>
+<details><summary data-i="q5">Why use the code BLYNX?</summary><p data-i="a5">It applies FundedNext's current promotion at checkout when one is running, and it supports PropReady so the tools stay free.</p></details>
+<details><summary data-i="q3">Can these tools help me pass?</summary><p data-i="a3">Nobody can promise a result in the markets. What you get here is what most traders skip: your exact risk before every trade and a realistic view of your challenge. That's the foundation of a solid plan.</p></details>
+</div></section>
 </main>
-<div class="paybar" id="paybar" aria-hidden="true"><div><b><span class="g">100 USDT</span> · All Access</b><small data-i="bar_s">Accès à vie · Blueprint offert</small></div><a class="btn btn-sm" href="#pay" tabindex="-1"><span data-i="bar_b">Payer</span></a></div>
-<footer class="ftr"><div class="wrap">
-<div class="ftr-grid">
-<div><img src="assets/img/logo.svg" alt="The Elite Finance Academy" width="580" height="200"><p class="small" data-i="ft_tag">Comprendre le marché. Maîtriser le business.</p></div>
-<div><h4><span data-i="ft_acad">Académie</span></h4><ul><li><a href="academies.html"><span data-i="ft_l1">Les six académies</span></a></li><li><a href="index.html#method"><span data-i="ft_l2">La méthode</span></a></li><li><a href="index.html#certificates"><span data-i="ft_l3">Certification</span></a></li><li><a href="index.html#access"><span data-i="ft_l4">Accès</span></a></li></ul></div>
-<div><h4><span data-i="ft_pr">PropReady</span></h4><ul><li><a href="calculators/"><span data-i="ft_tools">Outils gratuits</span></a></li><li><a href="calculators/#guides"><span data-i="ft_guides">Guides</span></a></li><li><a href="https://fundednext.com/?fpr=BLYNX" rel="sponsored noopener" target="_blank">FundedNext · BLYNX</a></li><li><a href="https://one.toexness.com/a/bckvt7upxd" rel="sponsored noopener" target="_blank">Exness</a></li><li><a href="https://t.me/EliteFinancialAcademy" target="_blank" rel="noopener"><span data-i="ft_tg">Groupe Telegram</span></a></li></ul></div>
-<div><h4><span data-i="ft_legal">Informations</span></h4><ul><li><a href="legal/terms.html"><span data-i="ft_terms">Conditions de vente</span></a></li><li><a href="legal/privacy.html"><span data-i="ft_priv">Confidentialité</span></a></li><li><a href="legal/risk.html"><span data-i="ft_risk">Avertissement sur les risques</span></a></li></ul></div>
-</div>
-<div class="legal"><p data-i="ft_disc">Contenu éducatif. Le trading comporte un risque de perte en capital ; rien sur ce site ne constitue un conseil financier. Les certificats sont des attestations privées de formation.</p><p>© <span id="yr">2026</span> The Elite Finance Academy · PropReady</p></div>
+
+<a class="pbar" id="pbar" href="https://elite-finance-academy.elitefinance.workers.dev/register.html" aria-hidden="true" tabindex="-1"><div><b><span class="gold">100 USDT</span> · The Elite Finance Academy</b><small data-i="pb_s">Accès à vie · Blueprint offert</small></div><span class="btn" data-i="pb_b">Rejoindre</span></a>
+<footer><div class="wrap">
+<a class="logo" href="https://elite-finance-academy.elitefinance.workers.dev/" aria-label="The Elite Finance Academy"><img src="assets/img/logo.svg" alt="The Elite Finance Academy" width="139" height="48"></a>
+<p data-i="risk_w">Trading involves a risk of loss. Prop firm challenges are paid evaluations. Content on PropReady is educational and is not financial advice.</p>
+<p data-i="indep">PropReady is an independent site and is not owned by any prop firm or broker.</p>
+<p><a class="tg" href="https://t.me/EliteFinancialAcademy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.3 1 11.8c-1.1-.3-1.1-1.1.2-1.6l19.3-7.4c.9-.3 1.7.2 1.4 1.5z"/></svg><span data-i="tg">Join the Telegram group</span></a></p>
+<p class="copy">© 2026 The Elite Finance Academy · PropReady</p>
 </div></footer>
-<script src="assets/js/i18n.js"></script><script src="assets/js/i18n-extra.js"></script><script src="assets/js/app.js"></script><script src="assets/js/home.js"></script><script src="assets/js/pay.js"></script>
+
+<script>
+{
+const T={
+en:{nav_tools:"Tools",nav_firm:"Prop firm",nav_faq:"FAQ",hero_t:"Know your lot size before you click buy.",hero_p:"Free calculators for prop firm traders: position size, risk/reward and challenge odds. No sign-up.",hero_cta:"Test your challenge odds",ps_title:"Position size",l_acc:"Account size ($)",l_risk:"Risk per trade (%)",l_inst:"Instrument",o_fx:"Forex pair quoted in USD",o_xau:"Gold (XAU/USD)",o_btc:"Bitcoin (BTC/USD)",o_cus:"Custom contract",l_stop_p:"Stop loss (pips)",l_stop_d:"Stop loss distance ($)",l_contract:"Contract size (units per lot)",r_risk:"Amount at risk",r_lots:"Lot size",ps_note:"Check your broker's contract specs; they vary.",rr_title:"Risk / reward",rr_p:"Enter a trade plan to see what it pays for what it risks, and the win rate you need just to break even.",l_dir:"Direction",o_long:"Buy",o_short:"Sell",l_entry:"Entry",l_sl:"Stop loss",l_tp:"Take profit",r_rr:"Reward-to-risk",r_be:"Win rate needed to break even",rr_err:"Stop and target must be on opposite sides of entry.",sim_title:"Challenge simulator",sim_p:"Run 2,000 simulated challenges with your stats and see how often you pass.",sim_note:"A model, not a promise: real results depend on discipline, spreads and each firm's rules.",l_target:"Profit target (%)",l_daily:"Max daily loss (%)",l_total:"Max total loss (%)",l_win:"Win rate (%)",l_avgr:"Average reward (R)",l_tpd:"Trades per day",b_run:"Run simulation",r_pass:"Pass",r_fail:"Fail",r_open:"Unfinished",r_med:"Median trades to pass:",r_openn:"Unfinished = still running after 300 trades.",firm_t:"Ready to take a challenge? Start with FundedNext.",firm_p:"FundedNext is one of the best-known prop firms, with several challenge types and account sizes. Enter our code at checkout.",code_l:"Promo code",b_copy:"Copy",copied:"Copied",b_go:"Visit FundedNext",firm_disc:"Affiliate link: we may earn a commission at no extra cost to you.",faq_t:"FAQ",q1:"How much should I risk per trade on a challenge?",a1:"Many traders keep it between 0.5% and 1%, so a losing streak can't reach the daily or total loss limit. Test your own numbers in the simulator.",q2:"Is this site free?",a2:"Yes. The tools are free. We earn affiliate commissions when you buy a challenge through our links.",q3:"Can these tools help me pass?",a3:"Nobody can promise a result in the markets. What you get here is what most traders skip: your exact risk before every trade and a realistic view of your challenge. That's the foundation of a solid plan.",risk_w:"Trading involves a risk of loss. Prop firm challenges are paid evaluations. Content on PropReady is educational and is not financial advice.",indep:"PropReady is an independent site and is not owned by any prop firm or broker."},
+fr:{nav_tools:"Outils",nav_firm:"Prop firm",nav_faq:"FAQ",hero_t:"Connaissez votre taille de lot avant de cliquer.",hero_p:"Des calculateurs gratuits pour les traders de prop firm : taille de position, risque/rendement et chances de réussir le challenge. Sans inscription.",hero_cta:"Testez vos chances au challenge",ps_title:"Taille de position",l_acc:"Taille du compte ($)",l_risk:"Risque par trade (%)",l_inst:"Instrument",o_fx:"Paire forex cotée en USD",o_xau:"Or (XAU/USD)",o_btc:"Bitcoin (BTC/USD)",o_cus:"Contrat personnalisé",l_stop_p:"Stop loss (pips)",l_stop_d:"Distance du stop ($)",l_contract:"Taille du contrat (unités par lot)",r_risk:"Montant risqué",r_lots:"Taille de lot",ps_note:"Vérifiez les spécifications de contrat de votre broker : elles varient.",rr_title:"Risque / rendement",rr_p:"Entrez votre plan de trade pour voir ce qu'il rapporte par rapport à ce qu'il risque, et le taux de réussite nécessaire pour être à l'équilibre.",l_dir:"Sens",o_long:"Achat",o_short:"Vente",l_entry:"Entrée",l_sl:"Stop loss",l_tp:"Take profit",r_rr:"Ratio rendement/risque",r_be:"Taux de réussite pour être à l'équilibre",rr_err:"Le stop et l'objectif doivent être de part et d'autre de l'entrée.",sim_title:"Simulateur de challenge",sim_p:"Lancez 2 000 challenges simulés avec vos statistiques et voyez combien vous en réussissez.",sim_note:"Un modèle, pas une promesse : les vrais résultats dépendent de la discipline, des spreads et des règles de chaque firme.",l_target:"Objectif de profit (%)",l_daily:"Perte journalière max (%)",l_total:"Perte totale max (%)",l_win:"Taux de réussite (%)",l_avgr:"Gain moyen (R)",l_tpd:"Trades par jour",b_run:"Lancer la simulation",r_pass:"Réussi",r_fail:"Échoué",r_open:"Inachevé",r_med:"Nombre médian de trades pour réussir :",r_openn:"Inachevé = toujours en cours après 300 trades.",firm_t:"Prêt pour un challenge ? Commencez avec FundedNext.",firm_p:"FundedNext est l'une des prop firms les plus connues, avec plusieurs types de challenges et tailles de compte. Entrez notre code au paiement.",code_l:"Code promo",b_copy:"Copier",copied:"Copié",b_go:"Aller sur FundedNext",firm_disc:"Lien affilié : nous pouvons toucher une commission, sans surcoût pour vous.",faq_t:"Questions fréquentes",q1:"Combien risquer par trade pendant un challenge ?",a1:"Beaucoup de traders restent entre 0,5 % et 1 %, pour qu'une série de pertes ne touche pas la limite journalière ou totale. Testez vos propres chiffres dans le simulateur.",q2:"Ce site est-il gratuit ?",a2:"Oui. Les outils sont gratuits. Nous touchons une commission d'affiliation quand vous achetez un challenge via nos liens.",q3:"Ces outils peuvent-ils m'aider à réussir ?",a3:"Personne ne peut promettre un résultat sur les marchés. Ce que vous trouvez ici, c'est ce que beaucoup de traders négligent : connaître votre risque exact avant chaque trade et avoir une vision réaliste de votre challenge. C'est la base d'un plan solide.",risk_w:"Le trading comporte un risque de perte en capital. Les challenges de prop firm sont des évaluations payantes. Les contenus de PropReady sont éducatifs et ne constituent pas un conseil financier.",indep:"PropReady est un site indépendant, qui n'appartient à aucune prop firm ni à aucun broker."},
+es:{nav_tools:"Herramientas",nav_firm:"Prop firm",nav_faq:"FAQ",hero_t:"Conoce tu tamaño de lote antes de operar.",hero_p:"Calculadoras gratis para traders de prop firms: tamaño de posición, riesgo/beneficio y probabilidad de pasar el challenge. Sin registro.",hero_cta:"Prueba tus probabilidades",ps_title:"Tamaño de posición",l_acc:"Tamaño de la cuenta ($)",l_risk:"Riesgo por operación (%)",l_inst:"Instrumento",o_fx:"Par forex cotizado en USD",o_xau:"Oro (XAU/USD)",o_btc:"Bitcoin (BTC/USD)",o_cus:"Contrato personalizado",l_stop_p:"Stop loss (pips)",l_stop_d:"Distancia del stop ($)",l_contract:"Tamaño del contrato (unidades por lote)",r_risk:"Monto en riesgo",r_lots:"Tamaño de lote",ps_note:"Verifica las especificaciones de contrato de tu broker: varían.",rr_title:"Riesgo / beneficio",rr_p:"Introduce tu plan de operación para ver cuánto gana frente a lo que arriesga, y la tasa de acierto que necesitas para no perder.",l_dir:"Dirección",o_long:"Compra",o_short:"Venta",l_entry:"Entrada",l_sl:"Stop loss",l_tp:"Take profit",r_rr:"Relación beneficio/riesgo",r_be:"Tasa de acierto para no perder",rr_err:"El stop y el objetivo deben estar a lados opuestos de la entrada.",sim_title:"Simulador de challenge",sim_p:"Simula 2.000 challenges con tus estadísticas y mira cuántas veces lo pasas.",sim_note:"Un modelo, no una promesa: los resultados reales dependen de la disciplina, los spreads y las reglas de cada firma.",l_target:"Objetivo de beneficio (%)",l_daily:"Pérdida diaria máx. (%)",l_total:"Pérdida total máx. (%)",l_win:"Tasa de acierto (%)",l_avgr:"Beneficio medio (R)",l_tpd:"Operaciones por día",b_run:"Ejecutar simulación",r_pass:"Aprobado",r_fail:"Suspendido",r_open:"Sin terminar",r_med:"Operaciones medianas para aprobar:",r_openn:"Sin terminar = sigue abierto tras 300 operaciones.",firm_t:"¿Listo para un challenge? Empieza con FundedNext.",firm_p:"FundedNext es una de las prop firms más conocidas, con varios tipos de challenge y tamaños de cuenta. Usa nuestro código al pagar.",code_l:"Código promocional",b_copy:"Copiar",copied:"Copiado",b_go:"Ir a FundedNext",firm_disc:"Enlace de afiliado: podemos recibir una comisión sin coste extra para ti.",faq_t:"Preguntas frecuentes",q1:"¿Cuánto arriesgar por operación en un challenge?",a1:"Muchos traders se quedan entre el 0,5 % y el 1 %, para que una racha de pérdidas no alcance el límite diario o total. Prueba tus propios números en el simulador.",q2:"¿Este sitio es gratis?",a2:"Sí. Las herramientas son gratis. Ganamos comisiones de afiliado cuando compras un challenge con nuestros enlaces.",q3:"¿Estas herramientas me ayudan a aprobar?",a3:"Nadie puede prometer un resultado en los mercados. Lo que encuentras aquí es lo que muchos traders pasan por alto: conocer tu riesgo exacto antes de cada operación y tener una visión realista de tu challenge. Es la base de un plan sólido.",risk_w:"El trading conlleva riesgo de pérdida. Los challenges de prop firms son evaluaciones de pago. El contenido de PropReady es educativo y no constituye asesoramiento financiero.",indep:"PropReady es un sitio independiente y no pertenece a ninguna prop firm ni broker."}
+};
+Object.assign(T.en,{promo_t:"End-of-year discounts",promo_note:"Prices from FundedNext's current promotion. Conditions apply; the final price is shown at checkout.",feat_t:"Why traders pick FundedNext",acct:"account",off:"off"});
+Object.assign(T.fr,{promo_t:"Réductions de fin d'année",promo_note:"Prix issus de la promotion actuelle de FundedNext. Conditions applicables ; le prix final s'affiche au paiement.",feat_t:"Pourquoi les traders choisissent FundedNext",acct:"compte",off:"de remise"});
+Object.assign(T.es,{promo_t:"Descuentos de fin de año",promo_note:"Precios de la promoción actual de FundedNext. Aplican condiciones; el precio final se muestra al pagar.",feat_t:"Por qué los traders eligen FundedNext",acct:"cuenta",off:"de descuento"});
+Object.assign(T.en,{fut_t:"Trading futures? Try FundedNext Futures Direct.",fut:["50K instant funded account","No challenge phase","No profit goal","No hard breach on the daily loss limit","End-of-day drawdown","90% profit share"]});
+Object.assign(T.fr,{fut_t:"Vous tradez les futures ? Essayez FundedNext Futures Direct.",fut:["Compte financé instantané de 50K","Pas de phase de challenge","Pas d'objectif de profit","Pas d'exclusion immédiate sur la perte journalière","Drawdown calculé en fin de journée","90 % de partage des profits"]});
+Object.assign(T.es,{fut_t:"¿Operas futuros? Prueba FundedNext Futures Direct.",fut:["Cuenta fondeada al instante de 50K","Sin fase de challenge","Sin objetivo de beneficio","Sin eliminación inmediata por pérdida diaria","Drawdown al cierre del día","90 % de reparto de beneficios"]});
+Object.assign(T.en,{ex_code:"Partner code (enter it when you sign up)"});
+Object.assign(T.fr,{ex_code:"Code partenaire (à saisir à l'inscription)"});
+Object.assign(T.es,{ex_code:"Código de socio (introdúcelo al registrarte)"});
+Object.assign(T.en,{ex_promo:"See Exness trading conditions",ex_fx:"Trading your own account? Compare Exness forex spreads"});
+Object.assign(T.fr,{ex_promo:"Voir les conditions de trading Exness",ex_fx:"Vous tradez votre propre compte ? Comparez les spreads forex d'Exness"});
+Object.assign(T.es,{ex_promo:"Ver las condiciones de trading de Exness",ex_fx:"¿Operas tu propia cuenta? Compara los spreads forex de Exness"});
+Object.assign(T.en,{nav_ex:"Broker",ex_t:"Trading your own capital? Open an account with Exness.",ex_p:"Once you're funded, or if you'd rather trade your own money, you need a broker. Exness is one of the best-known, with forex, gold, crypto and indices on MetaTrader 4, MetaTrader 5 and its own terminal.",b_ex:"Open an Exness account",ex_risk:"CFDs are leveraged products: only trade what you can afford to lose. Availability depends on your country. Affiliate link.",ex:["Forex, gold, crypto and indices","MetaTrader 4, MetaTrader 5 and Exness Terminal","Mobile trading app","Demo account to practise first"]});
+Object.assign(T.fr,{nav_ex:"Broker",ex_t:"Vous tradez votre propre capital ? Ouvrez un compte chez Exness.",ex_p:"Une fois financé, ou si vous préférez trader votre propre argent, il vous faut un broker. Exness est l'un des plus connus, avec le forex, l'or, les cryptos et les indices sur MetaTrader 4, MetaTrader 5 et son propre terminal.",b_ex:"Ouvrir un compte Exness",ex_risk:"Les CFD sont des produits à effet de levier : ne tradez que ce que vous pouvez vous permettre de perdre. Disponibilité selon votre pays. Lien affilié.",ex:["Forex, or, cryptos et indices","MetaTrader 4, MetaTrader 5 et Exness Terminal","Application de trading mobile","Compte démo pour s'entraîner d'abord"]});
+Object.assign(T.es,{nav_ex:"Broker",ex_t:"¿Operas con tu propio capital? Abre una cuenta en Exness.",ex_p:"Cuando ya estés fondeado, o si prefieres operar con tu propio dinero, necesitas un broker. Exness es uno de los más conocidos, con forex, oro, criptomonedas e índices en MetaTrader 4, MetaTrader 5 y su propia terminal.",b_ex:"Abrir una cuenta en Exness",ex_risk:"Los CFD son productos apalancados: opera solo con lo que puedas permitirte perder. Disponibilidad según tu país. Enlace de afiliado.",ex:["Forex, oro, criptomonedas e índices","MetaTrader 4, MetaTrader 5 y Exness Terminal","App de trading móvil","Cuenta demo para practicar primero"]});
+Object.assign(T.en,{badge:"Free · No sign-up · EN / FR / ES",hero_cta2:"See the offers",st1:"pro tools",st2:"languages",st3:"free",k_rr:"Plan the trade",k_sim:"Before you pay for a challenge"});
+Object.assign(T.fr,{badge:"Gratuit · Sans inscription · EN / FR / ES",hero_cta2:"Voir les offres",st1:"outils pro",st2:"langues",st3:"gratuit",k_rr:"Planifiez le trade",k_sim:"Avant de payer un challenge"});
+Object.assign(T.es,{badge:"Gratis · Sin registro · EN / FR / ES",hero_cta2:"Ver las ofertas",st1:"herramientas pro",st2:"idiomas",st3:"gratis",k_rr:"Planifica la operación",k_sim:"Antes de pagar un challenge"});
+Object.assign(T.en,{nav_g:"Guides",k_g:"Learn",g_t:"Guides",g_read:"8 min read",g1_t:"How to pass a prop firm challenge: a risk plan that survives the rules",g1_p:"Size risk from the daily and max loss limits, survive losing streaks and plan the trades your target needs.",g_more:"Read the guide →",g1l:["The two limits that end most challenges","Sizing risk for losing streaks","A checklist before every session"]});
+Object.assign(T.fr,{nav_g:"Guides",k_g:"Apprendre",g_t:"Guides",g_read:"8 min de lecture",g1_t:"Réussir un challenge de prop firm : un plan de risque qui respecte les règles",g1_p:"Dosez le risque selon les limites de perte, encaissez les séries perdantes et planifiez les trades nécessaires.",g_more:"Lire le guide →",g1l:["Les deux limites qui mettent fin aux challenges","Doser le risque pour les séries de pertes","Une checklist avant chaque séance"]});
+Object.assign(T.es,{nav_g:"Guías",k_g:"Aprende",g_t:"Guías",g_read:"8 min de lectura",g1_t:"Cómo aprobar un challenge de prop firm: un plan de riesgo que respeta las reglas",g1_p:"Ajusta el riesgo a los límites de pérdida, aguanta las rachas perdedoras y planifica las operaciones que necesitas.",g_more:"Leer la guía →",g1l:["Los dos límites que terminan con los challenges","Ajustar el riesgo a las rachas perdedoras","Una checklist antes de cada sesión"]});
+const GL={en:'guides/prop-challenge-risk-plan.html',fr:'guides/plan-de-risque-challenge.html',es:'guides/plan-de-riesgo-challenge.html'};
+Object.assign(T.en,{q4:"Which challenge should I start with?",a4:"Start small. A smaller account costs less and lets you learn the rules calmly. Once your plan works, scale up. Run your numbers in the simulator first.",q5:"Why use the code BLYNX?",a5:"It applies FundedNext's current promotion at checkout when one is running, and it supports PropReady so the tools stay free."});
+Object.assign(T.fr,{q4:"Par quel challenge commencer ?",a4:"Commencez petit. Un compte plus modeste coûte moins cher et permet d'apprendre les règles sereinement. Une fois votre plan rodé, passez à la taille au-dessus. Testez d'abord vos chiffres dans le simulateur.",q5:"Pourquoi utiliser le code BLYNX ?",a5:"Il applique la promotion FundedNext en cours au moment du paiement, quand il y en a une, et il soutient PropReady pour que les outils restent gratuits."});
+Object.assign(T.es,{q4:"¿Con qué challenge empezar?",a4:"Empieza en pequeño. Una cuenta más modesta cuesta menos y te permite aprender las reglas con calma. Cuando tu plan funcione, sube de tamaño. Prueba antes tus números en el simulador.",q5:"¿Por qué usar el código BLYNX?",a5:"Aplica la promoción vigente de FundedNext al pagar, cuando hay una, y apoya a PropReady para que las herramientas sigan siendo gratis."});
+Object.assign(T.en,{c_sym:"A symbolic price: we've all been there, and our goal is to help traders."});
+Object.assign(T.fr,{c_sym:"Un tarif symbolique : on est tous passés par là, notre but est d'aider les traders."});
+Object.assign(T.es,{c_sym:"Un precio simbólico: todos hemos pasado por ahí y nuestro objetivo es ayudar a los traders."});
+Object.assign(T.en,{tg:"Join the Telegram group",nav_form:"Academy",h_btn:"Academy · 100 USDT",c_k:"The Elite Finance Academy",c_t:"Go pro with the Academy.",c_p:"Prop Firm and Broker: 6 academies, 45 modules, and the Challenge Blueprint included to help you pass your challenge.",c_once:"one-time payment · lifetime access",c_cta:"Pay now",c_cta2:"See the program",cl:["Challenge Blueprint (PDF) sent right away","2 divisions: Prop Firm and Broker","6 academies, 45 modules released progressively","3-level certification","English, French and Spanish"],pb_s:"Lifetime access · Blueprint included",pb_b:"Join"});
+Object.assign(T.fr,{tg:"Rejoindre le groupe Telegram",nav_form:"Academy",h_btn:"Academy · 100 USDT",c_k:"The Elite Finance Academy",c_t:"Passez au niveau pro avec l'Academy.",c_p:"Prop Firm et Broker : 6 académies, 45 modules, et le Challenge Blueprint offert pour réussir votre challenge.",c_once:"paiement unique · accès à vie",c_cta:"Payer maintenant",c_cta2:"Voir le programme",cl:["Le Challenge Blueprint (PDF) envoyé tout de suite","2 divisions : Prop Firm et Broker","6 académies, 45 modules publiés progressivement","Certification en 3 niveaux","Français, anglais et espagnol"],pb_s:"Accès à vie · Blueprint offert",pb_b:"Rejoindre"});
+Object.assign(T.es,{tg:"Únete al grupo de Telegram",nav_form:"Academy",h_btn:"Academy · 100 USDT",c_k:"The Elite Finance Academy",c_t:"Da el salto profesional con la Academy.",c_p:"Prop Firm y Broker: 6 academias, 45 módulos y el Challenge Blueprint de regalo para pasar tu challenge.",c_once:"pago único · acceso de por vida",c_cta:"Pagar ahora",c_cta2:"Ver el programa",cl:["El Challenge Blueprint (PDF) enviado al instante","2 divisiones: Prop Firm y Broker","6 academias, 45 módulos publicados progresivamente","Certificación en 3 niveles","Español, inglés y francés"],pb_s:"Acceso de por vida · Blueprint de regalo",pb_b:"Unirme"});
+Object.assign(T.en,{sub:"Free tools",h_btn:"Academy"});
+Object.assign(T.fr,{sub:"Outils gratuits",h_btn:"Academy"});
+Object.assign(T.es,{sub:"Herramientas gratis",h_btn:"Academy"});
+const AFF='https://fundednext.com/?fpr=BLYNX';
+const EXL={en:'https://one.toexness.com/a/bckvt7upxd',fr:'https://one.toexness.com/intl/fr/a/bckvt7upxd',es:'https://one.toexness.com/intl/es/a/bckvt7upxd'};
+const PROMO_END=new Date(2026,11,31,23,59,59);
+const PRICES=[[41,'Stellar 2-Step','6K',59.99,34.99],[31,'Stellar 1-Step','6K',65.99,44.99],[9,'Stellar Lite','5K',32.99,29.99]];
+const FEAT=[['split','Up to 95% profit split'],['capital','Up to 300K capital'],['reset','Account reset option'],['news','News trading allowed'],['spreads','Competitive spreads and high leverage'],['match','Match-Trader platform']];
+const $=id=>document.getElementById(id);
+const num=id=>parseFloat($(id).value)||0;
+let L='';
+try{L=localStorage.getItem('pr-lang')||''}catch(e){}
+if(!T[L]){const n=(navigator.language||'en').slice(0,2);L=T[n]?n:'en'}
+let sim=null;
+const fmt=(v,d)=>new Intl.NumberFormat(L,{maximumFractionDigits:d,minimumFractionDigits:d}).format(v);
+
+function calcPS(){
+  const inst=$('inst').value,riskAmt=num('acc')*num('risk')/100,stop=num('stop');
+  $('ctrW').classList.toggle('hide',inst!=='cus');
+  $('stopL').textContent=T[L][inst==='fx'?'l_stop_p':'l_stop_d'];
+  const ctr=inst==='xau'?100:inst==='btc'?1:num('ctr');
+  const per=inst==='fx'?stop*10:stop*ctr;
+  const lots=per>0?Math.floor(riskAmt/per*100)/100:0;
+  $('riskAmt').textContent='$'+fmt(riskAmt,2);
+  $('lots').textContent=fmt(lots,2);
+}
+function calcRR(){
+  const e=num('en'),s=num('sl'),t=num('tp'),lg=$('dir').value==='l';
+  const r=lg?e-s:s-e,w=lg?t-e:e-t,ok=r>0&&w>0;
+  $('rrErr').classList.toggle('hide',ok);
+  $('rrOut').classList.toggle('hide',!ok);
+  if(!ok)return;
+  const rr=w/r;
+  $('rrv').textContent='1 : '+fmt(rr,2);
+  $('bev').textContent=fmt(100/(1+rr),1)+' %';
+}
+function runSim(){
+  const tg=num('tg'),dl=num('dl'),tl=num('tl'),r=num('sr'),w=num('wr')/100,R=num('ar'),td=Math.max(1,Math.round(num('td')));
+  const N=2000,M=300;let pass=0,fail=0,open=0;const ts=[];
+  for(let i=0;i<N;i++){
+    let eq=100,day=100,done=false;
+    for(let t=0;t<M;t++){
+      if(t%td===0)day=eq;
+      eq+=Math.random()<w?r*R:-r;
+      if(eq>=100+tg){pass++;ts.push(t+1);done=true;break}
+      if(day-eq>=dl||100-eq>=tl){fail++;done=true;break}
+    }
+    if(!done)open++;
+  }
+  ts.sort((a,b)=>a-b);
+  sim={pass:pass/N*100,fail:fail/N*100,open:open/N*100,med:ts.length?ts[Math.floor(ts.length/2)]:null};
+  drawSim();
+}
+function drawSim(){
+  if(!sim)return;
+  const rows=[['r_pass',sim.pass,'linear-gradient(90deg,#9C7A3C,#E6CF9A)'],['r_fail',sim.fail,'linear-gradient(90deg,#7d4a42,#E39A8E)'],['r_open',sim.open,'rgba(244,240,232,.28)']];
+  $('bars').innerHTML=rows.map(([k,v,c])=>`<div class="row"><span>${T[L][k]}</span><div class="track"><div class="fill" style="width:${v.toFixed(1)}%;background:${c}"></div></div><b>${fmt(v,1)} %</b></div>`).join('');
+  $('med').textContent=(sim.med?T[L].r_med+' '+sim.med+'. ':'')+(sim.open>0?T[L].r_openn:'');
+}
+function drawPromo(){
+  if(!$('prices'))return;
+  $('prices').innerHTML=PRICES.map(([p,n,a,o,s])=>`<div class="price"><b>-${p}%</b><div><strong>${n}</strong><small>${L==='en'?a+' '+T[L].acct:T[L].acct+' '+a}</small></div><div><s>$${fmt(o,2)}</s><strong>$${fmt(s,2)}</strong></div></div>`).join('');
+}
+function setLang(l){
+  L=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=T[l][el.dataset.i];if(v)el.textContent=v});
+  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  try{localStorage.setItem('pr-lang',l)}catch(e){}
+  calcPS();calcRR();drawSim();drawPromo();
+  $('futl').innerHTML=T[l].fut.map(x=>`<li>${x}</li>`).join('');
+  $('exl').innerHTML=T[l].ex.map(x=>`<li>${x}</li>`).join('');
+  $('cl').innerHTML=T[l].cl.map(x=>`<li>${x}</li>`).join('');
+  $('exPromo').href=`https://www.exnesspromo.com/${l}/trading_confidence?partner_id=bckvt7upxd`;
+  $('exMain').href=EXL[l]||EXL.en;
+  $('gLink').href=GL[l];
+  $('g1l').innerHTML=T[l].g1l.map(x=>`<li>${x}</li>`).join('');
+  $('exFx').href=`https://www.exnesspromo.com/${l}/fx-spreads/?partner_id=bckvt7upxd`;
+}
+if(new Date()>PROMO_END)$('promo').remove();
+$('feat').innerHTML=FEAT.map(([f,a])=>`<a href="${AFF}" rel="sponsored noopener" target="_blank"><img src="img/${f}.jpg" alt="FundedNext: ${a}" loading="lazy" width="640" height="${f==='match'?854:640}"></a>`).join('');
+const step=d=>{const f=$('feat');f.scrollBy({left:d*(f.firstElementChild.offsetWidth+14),behavior:'smooth'})};
+$('prev').addEventListener('click',()=>step(-1));
+$('next').addEventListener('click',()=>step(1));
+$('feat').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+['acc','risk','inst','stop','ctr'].forEach(id=>$(id).addEventListener('input',calcPS));
+['dir','en','sl','tp'].forEach(id=>$(id).addEventListener('input',calcRR));
+$('run').addEventListener('click',runSim);
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.code||'BLYNX');b.textContent=T[L].copied;setTimeout(()=>{b.textContent=T[L].b_copy},1500)}catch(e){}
+}));
+setLang(L);
+runSim();
+
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+}
+</script>
+<script>
+{const b=document.getElementById('pbar'),h=document.querySelector('.hero'),c=document.getElementById('course');let past=false,cin=false;
+const u=()=>{const on=past&&!cin;b.classList.toggle('on',on);b.setAttribute('aria-hidden',!on);b.tabIndex=on?0:-1};
+if('IntersectionObserver' in window){addEventListener('scroll',()=>{const p=scrollY>520;if(p!==past){past=p;u()}},{passive:true});new IntersectionObserver(([e])=>{cin=e.isIntersecting;u()},{threshold:.2}).observe(c)}}
+</script>
 </body>
 </html>
