@@ -1,0 +1,158 @@
+{
+ "id": "demo-drawdown",
+ "division": "prop",
+ "academy": 2,
+ "number": 7,
+ "lang": "fr",
+ "crumbs": "Prop Firm · Trading & Risk Management · Module démo",
+ "title": "Comprendre le drawdown",
+ "subtitle": "Equity, balance et limites de perte : savoir à tout moment combien de marge il vous reste.",
+ "duration": "35 min",
+ "level": "Foundation",
+ "objectives": [
+  "Distinguer balance et equity",
+  "Calculer un daily drawdown et un maximum drawdown",
+  "Différencier drawdown statique et drawdown suiveur",
+  "Décider si une position peut être ouverte sans violer une règle"
+ ],
+ "video": {
+  "src": "",
+  "chapters": []
+ },
+ "explanation": [
+  {
+   "heading": "Balance et equity",
+   "html": "<p>La <strong>balance</strong> est le solde du compte une fois les positions clôturées. L'<strong>equity</strong> est la valeur du compte en temps réel : balance plus ou moins les gains et pertes latents des positions ouvertes.</p><p>Les limites de perte d'une prop firm se surveillent presque toujours sur l'<strong>equity</strong> : une position ouverte en perte compte, même si elle n'est pas clôturée.</p>"
+  },
+  {
+   "heading": "Le drawdown",
+   "html": "<p>Le drawdown mesure une baisse du capital depuis un point de référence. Dans une évaluation, deux limites coexistent souvent :</p><ul><li><strong>Daily drawdown</strong> : la perte maximale autorisée sur une journée, souvent calculée à partir de la balance (ou de l'equity) au début du jour.</li><li><strong>Maximum drawdown</strong> : la perte maximale autorisée sur toute la durée du compte.</li></ul><span class=\"callout\">Les règles exactes varient selon les sociétés et les types de comptes : base de calcul, heure de réinitialisation, prise en compte de l'equity. Lisez toujours les conditions de votre compte.</span>",
+   "figure": {
+    "src": "media/fig-limits.svg",
+    "caption": "Compte fictif de 100 000 : la courbe d'equity, la balance initiale et la limite de perte maximale à 90 000."
+   }
+  },
+  {
+   "heading": "Statique ou suiveur",
+   "html": "<p>Un drawdown <strong>statique</strong> reste fixé par rapport au capital initial : avec 10 % sur 100 000, le plancher reste à 90 000.</p><p>Un drawdown <strong>suiveur</strong> (trailing) remonte avec le plus haut atteint par le compte. Si le compte monte à 102 500 avec un trailing de 10 %, le plancher monte à 92 250. Selon les règles, il peut cesser de monter une fois un certain niveau atteint.</p><table><thead><tr><th>Type</th><th>Référence</th><th>Plancher après un pic à 102 500</th></tr></thead><tbody><tr><td>Statique 10 %</td><td>Capital initial</td><td>90 000</td></tr><tr><td>Suiveur 10 %</td><td>Plus haut atteint</td><td>92 250</td></tr></tbody></table>"
+  }
+ ],
+ "caseStudy": {
+  "heading": "Un compte de 100 000, une journée difficile",
+  "html": "<p>Règles du compte fictif : daily drawdown de 5 % du capital initial, calculé depuis la balance du début de journée ; maximum drawdown statique de 10 %.</p><p>Ce matin, la balance est de <strong>98 000</strong>. Le plancher du jour est donc 98 000 − 5 000 = <strong>93 000</strong>. Le plancher global reste <strong>90 000</strong>. La limite la plus proche est celle du jour : c'est elle qui décide.</p>",
+  "figures": [
+   {
+    "src": "media/fig-daily.svg",
+    "caption": "Calcul du plancher journalier à partir de la balance du début de journée."
+   }
+  ]
+ },
+ "simulation": {
+  "heading": "À vous de décider",
+  "scenario": "<p>Même compte. Il est 15 h. Votre equity est de <strong>94 800</strong>. Vous envisagez une nouvelle position avec un stop placé pour risquer <strong>1 500</strong>.</p>",
+  "question": "Pouvez-vous ouvrir cette position sans risquer de violer une règle ?",
+  "options": [
+   {
+    "text": "Oui : 94 800 − 1 500 = 93 300, au-dessus du plancher journalier de 93 000.",
+    "correct": true,
+    "feedback": "Le calcul tient, mais il ne reste que 300 de marge après le stop. Le glissement ou un spread élargi pourrait suffire à toucher la limite : la décision prudente est de réduire la taille."
+   },
+   {
+    "text": "Oui : le plancher global est à 90 000, il reste 4 800 de marge.",
+    "correct": false,
+    "feedback": "C'est la limite la plus éloignée. La limite journalière à 93 000 est beaucoup plus proche : c'est elle qu'il faut regarder en premier."
+   },
+   {
+    "text": "Non : toute nouvelle position est interdite après une perte dans la journée.",
+    "correct": false,
+    "feedback": "Aucune règle de ce compte n'interdit de trader après une perte. La question est de savoir si le risque reste sous la limite."
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Sur quelle valeur les limites de perte sont-elles le plus souvent surveillées ?",
+   "options": [
+    "La balance uniquement",
+    "L'equity, positions ouvertes comprises",
+    "Le profit target"
+   ],
+   "answer": 1,
+   "explanation": "Une position ouverte en perte réduit l'equity. Les limites s'appliquent généralement en temps réel sur l'equity."
+  },
+  {
+   "q": "Balance de début de journée : 101 000. Daily drawdown : 5 % de 100 000. Quel est le plancher du jour ?",
+   "options": [
+    "95 950",
+    "96 000",
+    "95 000"
+   ],
+   "answer": 1,
+   "explanation": "101 000 − 5 000 = 96 000. Ici, la limite est un montant fixe (5 % du capital initial) retiré de la balance du début de journée."
+  },
+  {
+   "q": "Avec un maximum drawdown statique de 10 % sur 100 000, où est le plancher après un pic à 104 000 ?",
+   "options": [
+    "93 600",
+    "94 000",
+    "90 000"
+   ],
+   "answer": 2,
+   "explanation": "Un drawdown statique ne suit pas les plus hauts : le plancher reste à 90 000."
+  },
+  {
+   "q": "Même compte, mais avec un drawdown suiveur de 10 % : où est le plancher après un pic à 104 000 ?",
+   "options": [
+    "93 600",
+    "94 000",
+    "90 000"
+   ],
+   "answer": 0,
+   "explanation": "Le plancher suit le plus haut : 104 000 × 0,90 = 93 600."
+  },
+  {
+   "q": "Quelle limite faut-il regarder en premier avant d'ouvrir une position ?",
+   "options": [
+    "La plus éloignée",
+    "La plus proche de l'equity actuelle",
+    "Le profit target"
+   ],
+   "answer": 1,
+   "explanation": "La limite la plus proche est celle qui peut être violée en premier."
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Drawdown",
+   "fr": "Baisse du capital depuis un point de référence",
+   "en": "Decline in capital from a reference point"
+  },
+  {
+   "term": "Equity",
+   "fr": "Valeur actuelle du compte, positions ouvertes comprises",
+   "en": "Current account value, open positions included"
+  },
+  {
+   "term": "Balance",
+   "fr": "Solde du compte hors positions ouvertes",
+   "en": "Account balance excluding open positions"
+  },
+  {
+   "term": "Breach",
+   "fr": "Violation d'une règle du compte",
+   "en": "Violation of an account rule"
+  },
+  {
+   "term": "Trailing drawdown",
+   "fr": "Limite qui suit le plus haut atteint",
+   "en": "Limit that follows the highest point reached"
+  }
+ ],
+ "keyTakeaways": [
+  "Surveillez l'equity, pas seulement la balance.",
+  "Identifiez toujours la limite la plus proche avant d'ouvrir une position.",
+  "Un drawdown suiveur réduit la marge à mesure que le compte progresse.",
+  "Les règles varient : lisez celles de votre compte."
+ ],
+ "pdf": ""
+}

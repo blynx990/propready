@@ -1,0 +1,158 @@
+{
+ "id": "demo-drawdown",
+ "division": "prop",
+ "academy": 2,
+ "number": 7,
+ "lang": "es",
+ "crumbs": "Prop Firm · Trading & Risk Management · Módulo de demostración",
+ "title": "Entender el drawdown",
+ "subtitle": "Equity, balance y límites de pérdida: saber en todo momento cuánto margen te queda.",
+ "duration": "35 min",
+ "level": "Foundation",
+ "objectives": [
+  "Distinguir entre balance y equity",
+  "Calcular un daily drawdown y un maximum drawdown",
+  "Diferenciar el drawdown estático del drawdown dinámico",
+  "Decidir si se puede abrir una posición sin infringir una regla"
+ ],
+ "video": {
+  "src": "",
+  "chapters": []
+ },
+ "explanation": [
+  {
+   "heading": "Balance y equity",
+   "html": "<p>El <strong>balance</strong> es el saldo de la cuenta una vez cerradas las posiciones. La <strong>equity</strong> es el valor de la cuenta en tiempo real: el balance más o menos las ganancias y pérdidas latentes de las posiciones abiertas.</p><p>Los límites de pérdida de una prop firm se vigilan casi siempre sobre la <strong>equity</strong>: una posición abierta en pérdida cuenta, aunque no esté cerrada.</p>"
+  },
+  {
+   "heading": "El drawdown",
+   "html": "<p>El drawdown mide una caída del capital desde un punto de referencia. En una evaluación suelen coexistir dos límites:</p><ul><li><strong>Daily drawdown</strong>: la pérdida máxima permitida en un día, calculada a menudo a partir del balance (o de la equity) al inicio de la jornada.</li><li><strong>Maximum drawdown</strong>: la pérdida máxima permitida durante toda la vida de la cuenta.</li></ul><span class=\"callout\">Las reglas exactas varían según la empresa y el tipo de cuenta: base de cálculo, hora de reinicio, consideración de la equity. Lee siempre las condiciones de tu cuenta.</span>",
+   "figure": {
+    "src": "media/fig-limits.svg",
+    "caption": "Cuenta ficticia de 100 000: la curva de equity, el balance inicial y el límite de pérdida máxima en 90 000."
+   }
+  },
+  {
+   "heading": "Estático o dinámico",
+   "html": "<p>Un drawdown <strong>estático</strong> permanece fijo respecto al capital inicial: con un 10 % sobre 100 000, el suelo se mantiene en 90 000.</p><p>Un drawdown <strong>dinámico</strong> (trailing) sube con el máximo alcanzado por la cuenta. Si la cuenta sube a 102 500 con un trailing del 10 %, el suelo sube a 92 250. Según las reglas, puede dejar de subir una vez alcanzado cierto nivel.</p><table><thead><tr><th>Tipo</th><th>Referencia</th><th>Suelo tras un pico en 102 500</th></tr></thead><tbody><tr><td>Estático 10 %</td><td>Capital inicial</td><td>90 000</td></tr><tr><td>Dinámico 10 %</td><td>Máximo alcanzado</td><td>92 250</td></tr></tbody></table>"
+  }
+ ],
+ "caseStudy": {
+  "heading": "Una cuenta de 100 000, un día difícil",
+  "html": "<p>Reglas de la cuenta ficticia: daily drawdown del 5 % del capital inicial, calculado desde el balance al inicio de la jornada; maximum drawdown estático del 10 %.</p><p>Esta mañana, el balance es de <strong>98 000</strong>. El suelo del día es, por tanto, 98 000 − 5 000 = <strong>93 000</strong>. El suelo global sigue en <strong>90 000</strong>. El límite más cercano es el del día: es el que decide.</p>",
+  "figures": [
+   {
+    "src": "media/fig-daily.svg",
+    "caption": "Cálculo del suelo diario a partir del balance al inicio de la jornada."
+   }
+  ]
+ },
+ "simulation": {
+  "heading": "Te toca decidir",
+  "scenario": "<p>Misma cuenta. Son las 15:00. Tu equity es de <strong>94 800</strong>. Estás pensando en abrir una nueva posición con un stop colocado para arriesgar <strong>1 500</strong>.</p>",
+  "question": "¿Puedes abrir esta posición sin riesgo de infringir una regla?",
+  "options": [
+   {
+    "text": "Sí: 94 800 − 1 500 = 93 300, por encima del suelo diario de 93 000.",
+    "correct": true,
+    "feedback": "El cálculo es correcto, pero solo quedan 300 de margen después del stop. El deslizamiento o un spread ampliado podrían bastar para tocar el límite: la decisión prudente es reducir el tamaño."
+   },
+   {
+    "text": "Sí: el suelo global está en 90 000, quedan 4 800 de margen.",
+    "correct": false,
+    "feedback": "Es el límite más lejano. El límite diario en 93 000 está mucho más cerca: es el que hay que mirar primero."
+   },
+   {
+    "text": "No: cualquier nueva posición está prohibida después de una pérdida en el día.",
+    "correct": false,
+    "feedback": "Ninguna regla de esta cuenta prohíbe operar después de una pérdida. La cuestión es saber si el riesgo se mantiene por debajo del límite."
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "¿Sobre qué valor se vigilan con más frecuencia los límites de pérdida?",
+   "options": [
+    "Solo el balance",
+    "La equity, incluidas las posiciones abiertas",
+    "El profit target"
+   ],
+   "answer": 1,
+   "explanation": "Una posición abierta en pérdida reduce la equity. Los límites suelen aplicarse en tiempo real sobre la equity."
+  },
+  {
+   "q": "Balance al inicio de la jornada: 101 000. Daily drawdown: 5 % de 100 000. ¿Cuál es el suelo del día?",
+   "options": [
+    "95 950",
+    "96 000",
+    "95 000"
+   ],
+   "answer": 1,
+   "explanation": "101 000 − 5 000 = 96 000. Aquí, el límite es un importe fijo (5 % del capital inicial) que se resta del balance al inicio de la jornada."
+  },
+  {
+   "q": "Con un maximum drawdown estático del 10 % sobre 100 000, ¿dónde está el suelo tras un pico en 104 000?",
+   "options": [
+    "93 600",
+    "94 000",
+    "90 000"
+   ],
+   "answer": 2,
+   "explanation": "Un drawdown estático no sigue los máximos: el suelo se mantiene en 90 000."
+  },
+  {
+   "q": "Misma cuenta, pero con un drawdown dinámico del 10 %: ¿dónde está el suelo tras un pico en 104 000?",
+   "options": [
+    "93 600",
+    "94 000",
+    "90 000"
+   ],
+   "answer": 0,
+   "explanation": "El suelo sigue al máximo: 104 000 × 0,90 = 93 600."
+  },
+  {
+   "q": "¿Qué límite hay que mirar primero antes de abrir una posición?",
+   "options": [
+    "El más lejano",
+    "El más cercano a la equity actual",
+    "El profit target"
+   ],
+   "answer": 1,
+   "explanation": "El límite más cercano es el que puede infringirse primero."
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Drawdown",
+   "fr": "Baisse du capital depuis un point de référence",
+   "en": "Decline in capital from a reference point"
+  },
+  {
+   "term": "Equity",
+   "fr": "Valeur actuelle du compte, positions ouvertes comprises",
+   "en": "Current account value, open positions included"
+  },
+  {
+   "term": "Balance",
+   "fr": "Solde du compte hors positions ouvertes",
+   "en": "Account balance excluding open positions"
+  },
+  {
+   "term": "Breach",
+   "fr": "Violation d'une règle du compte",
+   "en": "Violation of an account rule"
+  },
+  {
+   "term": "Trailing drawdown",
+   "fr": "Limite qui suit le plus haut atteint",
+   "en": "Limit that follows the highest point reached"
+  }
+ ],
+ "keyTakeaways": [
+  "Vigila la equity, no solo el balance.",
+  "Identifica siempre el límite más cercano antes de abrir una posición.",
+  "Un drawdown dinámico reduce el margen a medida que la cuenta progresa.",
+  "Las reglas varían: lee las de tu cuenta."
+ ],
+ "pdf": ""
+}
