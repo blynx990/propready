@@ -1,0 +1,16 @@
+{"duration":15,"seed":7,"elements":[
+{"kind":"text","text":"CHALLENGE 50K","y":520,"size":64,"color":"vio","in":0.1,"out":5.0},
+{"kind":"text","text":"Combien de lots","y":680,"size":92,"in":0.3,"out":5.0},
+{"kind":"text","text":"pour risquer 1 % ?","y":800,"size":92,"in":0.5,"out":5.0},
+{"kind":"text","text":"1 % de 50 000 $","y":1020,"size":60,"color":"mute","bold":false,"in":2.2,"out":5.0},
+{"kind":"gold","text":"500 $","count":[0,500,"{:.0f} $"],"y":1180,"size":190,"in":2.4,"out":5.0},
+{"kind":"text","text":"Stop loss : 20 pips","y":620,"size":84,"in":5.2,"out":11.6},
+{"kind":"text","text":"EUR/USD · 1 pip = 10 $ par lot","y":740,"size":50,"color":"mute","bold":false,"in":5.5,"out":11.6},
+{"kind":"text","text":"500 $ ÷ (20 × 10 $)","y":960,"size":80,"color":"vio","in":7.0,"out":11.6},
+{"kind":"gold","text":"2,5 lots","y":1160,"size":200,"in":8.2,"out":11.6},
+{"kind":"text","text":"Pas un de plus.","y":1360,"size":60,"in":9.4,"out":11.6},
+{"kind":"text","text":"Calcule-le en 2 secondes","y":560,"size":76,"in":11.8},
+{"kind":"text","text":"Outil gratuit · lien en bio","y":680,"size":54,"color":"mute","bold":false,"in":12.1},
+{"kind":"logo","y":880,"s":1.6,"in":12.3},
+{"kind":"text","text":"Code FundedNext : BLYNX","y":1120,"size":58,"color":"gold1","pill":true,"in":12.7}
+]}
