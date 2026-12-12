@@ -82,13 +82,29 @@ def logo(d, base, cx, cy, s=1.0):
     d.text((cx + 46 * s + w, cy), 'Ready', font=f, fill=(255, 214, 0), anchor='lm')
 
 
+def audio_args(spec, out):
+    """Background music: spec['music'] (track name or path) or a track picked from tools/music by file name."""
+    import os, zlib
+    here = os.path.dirname(os.path.abspath(__file__))
+    mdir = os.path.join(here, 'music')
+    m = spec.get('music')
+    tracks = sorted(f for f in os.listdir(mdir) if f.endswith('.wav')) if os.path.isdir(mdir) else []
+    if m and not os.path.isfile(m):
+        m = os.path.join(mdir, m if m.endswith('.wav') else m + '.wav')
+    if not m and tracks:
+        m = os.path.join(mdir, tracks[zlib.crc32(os.path.basename(out).encode()) % len(tracks)])
+    if m and os.path.isfile(m):
+        return ['-i', m, '-filter:a', f"volume=0.55,afade=t=out:st={spec['duration'] - 1.2}:d=1.2"]
+    return ['-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo']
+
+
 def render(spec, out):
     bg = background(spec.get('seed', 7))
     dur = spec['duration']
     n = int(dur * FPS)
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
                            '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                           '-f', 'lavfi', '-i', f'anullsrc=r=44100:cl=stereo', '-shortest',
+                           *audio_args(spec, out), '-shortest',
                            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p',
                            '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     for i in range(n):
