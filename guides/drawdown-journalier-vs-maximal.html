@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawdown journalier vs drawdown maximal : comment fonctionnent les limites de perte | PropReady</title>
+<meta name="description" content="Drawdown journalier et drawdown maximal expliqués simplement : comment chaque limite se calcule, pourquoi la plus proche décide de votre journée, et comment doser le risque.">
+<link rel="canonical" href="https://blynx990.github.io/propready/guides/drawdown-journalier-vs-maximal.html">
+<link rel="alternate" hreflang="en" href="https://blynx990.github.io/propready/guides/daily-vs-max-drawdown.html">
+<link rel="alternate" hreflang="fr" href="https://blynx990.github.io/propready/guides/drawdown-journalier-vs-maximal.html">
+<link rel="alternate" hreflang="es" href="https://blynx990.github.io/propready/guides/drawdown-diario-vs-maximo.html">
+<link rel="alternate" hreflang="x-default" href="https://blynx990.github.io/propready/guides/daily-vs-max-drawdown.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Drawdown journalier vs drawdown maximal : comment fonctionnent les limites de perte">
+<meta property="og:description" content="Drawdown journalier et drawdown maximal expliqués simplement : comment chaque limite se calcule, pourquoi la plus proche décide de votre journée, et comment doser le risque.">
+<meta property="og:image" content="https://blynx990.github.io/propready/img/og.jpg">
+<meta property="og:url" content="https://blynx990.github.io/propready/guides/drawdown-journalier-vs-maximal.html">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090909'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='none' stroke='%23C9A45C' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--black:#090909;--black-2:#0e0e0d;--graphite:#242424;--gold:#C9A45C;--gold-l:#E6CF9A;--gold-d:#9C7A3C;--goldg:linear-gradient(135deg,#F1DFB2 0%,#C9A45C 48%,#9C7A3C 100%);--ivory:#F4F0E8;--ivory-2:rgba(244,240,232,.78);--mute:rgba(244,240,232,.6);--line:rgba(244,240,232,.10);--line-2:rgba(244,240,232,.16);--line-gold:rgba(201,164,92,.38);--serif:"Cormorant Garamond","Cardo",Georgia,"Times New Roman",serif;--sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--r:4px;--r2:6px;--pad:clamp(20px,4.5vw,56px)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--ivory);font:17px/1.75 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 700px at 78% -12%,rgba(201,164,92,.12),transparent 62%),radial-gradient(900px 700px at -12% 38%,rgba(201,164,92,.05),transparent 60%),var(--black)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.005em;color:var(--ivory)}
+h1{font-size:clamp(40px,5.6vw,64px);margin:0 0 .45em}
+h2{font-size:clamp(28px,3.2vw,38px);margin:1.7em 0 .45em}
+p,li{color:var(--ivory-2)}
+a{color:var(--gold-l);text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--line-gold)}
+a:hover{color:var(--ivory);text-decoration-color:var(--gold)}
+strong{color:var(--ivory);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.glass{position:relative;background:linear-gradient(180deg,rgba(244,240,232,.04),rgba(244,240,232,.012)),var(--black-2);border:1px solid var(--line);border-radius:var(--r2);padding:clamp(22px,3.4vw,38px)}
+.glass::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.btn{min-height:50px;padding:0 26px;border:1px solid transparent;border-radius:var(--r);background:var(--goldg);color:#090909;font:600 12.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:transform .35s ease,box-shadow .35s ease}
+.btn:hover{color:#090909;transform:translateY(-1px);box-shadow:0 18px 40px -18px rgba(201,164,92,.7)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.78);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:80px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:16px;margin-inline-end:auto}
+.logo{display:flex;align-items:center;min-height:44px}
+.logo img{display:block;height:40px;width:auto}
+.sub{display:flex;flex-direction:column;justify-content:center;min-height:36px;padding-left:16px;border-left:1px solid var(--line-gold);font:600 10px/1.45 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);text-decoration:none;white-space:nowrap}
+.sub b{font-weight:600;color:var(--ivory)}
+.sub:hover{color:var(--ivory)}
+.langs{display:flex;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
+.langs a{min-height:40px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--mute);font:600 12px/1 var(--sans);letter-spacing:.12em;text-decoration:none}
+.langs a:hover{color:var(--ivory)}
+.langs a[aria-current]{background:var(--goldg);color:#090909}
+@media(max-width:560px){header .wrap{gap:6px 12px;padding-block:10px}.brand{flex-direction:column;align-items:flex-start;gap:2px}.brand{flex:1 1 0}.langs{flex:none}.sub{display:block;min-height:0;padding:0;border:0;font-size:9px;letter-spacing:.1em;white-space:normal}.sub b{color:var(--gold-l)}.sub span::before{content:" · "}}
+.art{display:grid;gap:clamp(28px,5vw,56px);grid-template-columns:minmax(0,1fr);max-width:780px;margin:0 auto;padding-block:clamp(40px,7vw,88px)}
+.crumb{font:600 11px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.crumb a{color:var(--gold);text-decoration:none}.crumb a:hover{color:var(--ivory)}
+.meta{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line-gold);border-radius:999px;color:var(--gold-l);font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:6px 0 26px}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.65;color:var(--ivory-2)}
+.check{list-style:none;padding:0;margin:1.2em 0 0;display:grid;border-top:1px solid var(--line)}
+.check li{display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}
+.check li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border:1px solid var(--line-gold);border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' stroke='%23E6CF9A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.cta{margin-top:16px;border-color:var(--line-gold);background:radial-gradient(500px 260px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);box-shadow:0 60px 120px -60px rgba(201,164,92,.4)}
+.cta h2{margin-top:0}
+.offer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-block:20px}
+.code{display:flex;align-items:center;gap:14px;border:1px dashed var(--line-gold);border-radius:var(--r);padding:5px 5px 5px 16px;background:rgba(0,0,0,.3);max-width:100%}
+.code span{font:600 10.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.code strong{flex:none;font:600 19px/1 var(--sans);letter-spacing:.14em;color:var(--gold-l)}
+.code button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:3px;background:var(--ivory);color:#090909;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.code button:hover{background:var(--gold-l)}
+.small{font-size:13px;color:var(--mute)}
+.acad{position:relative;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin:6px 0 10px;padding:20px 22px;border-radius:var(--r2);background:radial-gradient(400px 200px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);border:1px solid var(--line-gold)}
+.acad div{flex:1 1 260px}
+.acad b{display:block;font:500 23px/1.2 var(--serif);color:var(--ivory)}
+.acad p{margin:6px 0 0;font-size:15px;line-height:1.6}
+.acad .btn{min-height:44px;padding:0 18px;font-size:11.5px}
+footer{border-top:1px solid var(--line);padding-block:48px;background:linear-gradient(180deg,transparent,rgba(201,164,92,.03))}
+footer p{font-size:13px;max-width:90ch;color:var(--mute)}
+footer .copy{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);max-width:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.art ul:not(.check):not(.rows) li{margin:.45em 0}
+.ex{margin:1.2em 0}
+.ex h3{font-size:clamp(22px,2.4vw,26px);margin:0 0 .5em}
+.ex h3+.rows{margin-bottom:1.6em}
+.rows{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.rows:last-child{margin-bottom:0}
+.rows li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.rows li b{color:var(--ivory);font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><a class="logo" href="../"><img src="../assets/img/logo.svg" alt="The Elite Finance Academy" width="116" height="40"></a><a class="sub" href="../"><b>PropReady</b><span>Outils gratuits</span></a></div>
+<nav class="langs" aria-label="Language"><a href="daily-vs-max-drawdown.html" hreflang="en">EN</a><a href="drawdown-journalier-vs-maximal.html" hreflang="fr" aria-current="page">FR</a><a href="drawdown-diario-vs-maximo.html" hreflang="es">ES</a></nav>
+</div></header>
+
+<main class="wrap"><article class="art"><div>
+<div class="crumb"><a href="../">Accueil</a> / <a href="./">Guides</a></div>
+<h1 style="margin-top:18px">Drawdown journalier vs drawdown maximal : comment fonctionnent les limites de perte</h1>
+<div class="meta">6 min de lecture</div>
+<p class="lead">Presque tous les challenges de prop firm reposent sur deux limites de perte, et elles ne fonctionnent pas de la même façon. Une fois que vous savez comment chacune est calculée, elles cessent d'être des pièges : ce sont simplement deux chiffres à poser chaque matin dans votre plan. Voici comment les lire, avec un exemple chiffré à réutiliser.</p>
+<aside class="acad"><div><b>The Elite Finance Academy</b><p>Allez plus loin : 6 académies, 45 modules et le Challenge Blueprint offert. Accès à vie, 100 USDT.</p></div><a class="btn" href="https://elite-finance-academy.elitefinance.workers.dev/register.html">Rejoindre l'Academy</a></aside>
+
+<h2>Deux limites, deux rôles différents</h2>
+<p>Le <strong>drawdown journalier</strong> (souvent appelé perte journalière maximale) plafonne ce que le compte peut perdre sur une seule journée de trading. Il se réinitialise chaque jour à une heure fixe. Le <strong>drawdown maximal</strong> (perte maximale, ou drawdown global) plafonne la baisse totale du compte sur toute sa durée de vie. Lui ne se réinitialise pas.</p>
+<p>Pour bien se le représenter : la limite journalière vous protège d'une séance difficile, la limite maximale protège le compte sur plusieurs semaines. Sur la plupart des comptes, ce sont deux règles strictes : toucher l'une ou l'autre met généralement fin au challenge ou au compte financé. Bonne nouvelle : les deux se planifient à l'avance.</p>
+
+<h2>Comment se calcule le plus souvent le drawdown journalier</h2>
+<p>Les prop firms ne le calculent pas toutes de la même manière, et ce sont ces détails qui le rendent prévisible :</p>
+<ul>
+<li><strong>Le point de référence.</strong> Souvent le solde au moment de la réinitialisation quotidienne (parfois le plus élevé entre solde et equity), parfois le solde initial du compte.</li>
+<li><strong>La base du pourcentage.</strong> 5&nbsp;% du solde initial donnent un montant fixe en dollars. 5&nbsp;% du solde de début de journée évoluent avec le compte.</li>
+<li><strong>Les positions ouvertes.</strong> Sur beaucoup de comptes, les pertes latentes comptent. Un trade encore ouvert à −1&nbsp;600&nbsp;$ peut peser sur la limite exactement comme une perte clôturée.</li>
+<li><strong>L'heure de réinitialisation.</strong> La « journée » suit l'heure du serveur de la prop firm, qui ne correspond pas forcément à votre minuit local.</li>
+</ul>
+<p>La page des règles de votre compte précise la méthode appliquée. Lisez-la une fois, résumez-la en une phrase dans votre journal, et vous n'aurez jamais à deviner en plein trade.</p>
+
+<h2>Comment se calcule le plus souvent le drawdown maximal</h2>
+<p>Le drawdown maximal fonctionne comme un plancher sous lequel le compte ne doit jamais descendre. Il en existe deux versions courantes :</p>
+<ul>
+<li><strong>Statique :</strong> le plancher est fixé à partir du solde de départ et ne bouge plus. Sur un compte de 100&nbsp;000&nbsp;$ avec une limite de 10&nbsp;%, il reste à 90&nbsp;000&nbsp;$.</li>
+<li><strong>Suiveur (trailing) :</strong> le plancher monte quand le compte atteint de nouveaux sommets (sur le solde ou sur l'equity selon la prop firm) et, sur certains comptes, cesse de monter une fois arrivé au solde de départ.</li>
+</ul>
+<p>Le plancher statique est le plus simple à gérer. Le plancher suiveur récompense un démarrage posé, puisque les premiers gains font aussi monter le plancher. Les règles varient d'une prop firm à l'autre, et même d'un programme à l'autre : vérifiez toujours les règles en vigueur pour votre type de compte.</p>
+
+<h2>L'idée clé : c'est la limite la plus proche qui compte</h2>
+<p>Chaque matin, vous avez deux distances : jusqu'au plancher journalier et jusqu'au plancher maximal. <strong>Votre vraie marge du jour est la plus petite des deux.</strong> En début de challenge, c'est en général la limite journalière qui est la plus proche. Après une baisse, la limite maximale peut devenir la plus serrée sans faire de bruit, et repérer ce basculement tôt permet de garder un plan serein.</p>
+
+<h2>Un exemple chiffré</h2>
+<p>Prenons un compte de 100&nbsp;000&nbsp;$ avec une perte journalière maximale de 5&nbsp;% calculée sur le solde de début de journée et une perte maximale statique de 10&nbsp;%. Ces chiffres sont illustratifs et ne décrivent pas les règles d'une prop firm précise.</p>
+<div class="glass ex">
+<h3>Jour 1 : le compte démarre à 100&nbsp;000&nbsp;$</h3>
+<ul class="rows">
+<li><span>Plancher journalier</span><b>100&nbsp;000&nbsp;$ − 5&nbsp;000&nbsp;$ = 95&nbsp;000&nbsp;$</b></li>
+<li><span>Plancher maximal</span><b>90&nbsp;000&nbsp;$</b></li>
+<li><span>Marge du jour</span><b>5&nbsp;000&nbsp;$ (limite journalière plus proche)</b></li>
+</ul>
+<h3>Quelques semaines plus tard : la journée démarre à 93&nbsp;500&nbsp;$</h3>
+<ul class="rows">
+<li><span>Plancher journalier</span><b>93&nbsp;500&nbsp;$ − 4&nbsp;675&nbsp;$ = 88&nbsp;825&nbsp;$</b></li>
+<li><span>Plancher maximal</span><b>toujours 90&nbsp;000&nbsp;$</b></li>
+<li><span>Marge du jour</span><b>3&nbsp;500&nbsp;$ (limite maximale plus proche)</b></li>
+</ul>
+</div>
+<p>La règle journalière seule « autoriserait » 4&nbsp;675&nbsp;$, mais le compte ne peut perdre que 3&nbsp;500&nbsp;$ aujourd'hui. Avec 0,5&nbsp;% du solde initial par trade (500&nbsp;$), vous gardez de la place pour sept pertes complètes : c'est confortable. À 1,5&nbsp;% (1&nbsp;500&nbsp;$), il resterait à peine la place pour deux.</p>
+<p>Le détail des positions ouvertes, maintenant : vous clôturez un trade à −2&nbsp;000&nbsp;$ et vous en gardez un autre à −1&nbsp;600&nbsp;$ en latent. Si les pertes latentes comptent sur votre compte, l'equity est à 3&nbsp;600&nbsp;$ sous le début de journée, donc au-delà des 3&nbsp;500&nbsp;$ de marge. Le savoir avant de cliquer, c'est ce qui permet de rester détendu pendant que les trades tournent.</p>
+
+<h2>Transformer les deux limites en plan quotidien</h2>
+<ul>
+<li>Avant la séance, notez votre marge du jour : la plus petite distance jusqu'à l'un des deux planchers.</li>
+<li>Divisez cette marge par le nombre de pertes que vous voulez pouvoir encaisser. Cinq est un chiffre serein. Le résultat est votre risque maximal par trade aujourd'hui.</li>
+<li>Convertissez ce montant en taille de lot avec le <a href="../#ps">calculateur de taille de position</a>.</li>
+<li>Additionnez vos positions ouvertes : la somme de leurs stops doit tenir dans la marge du jour.</li>
+<li>Vérifiez chaque setup avec le <a href="../#tools">calculateur risque/rendement</a>, puis testez l'ensemble du plan avec vos propres limites dans le <a href="../#sim">simulateur de challenge</a>.</li>
+<li>À mi-chemin de l'un des planchers, divisez votre risque par deux. Ce sont les petits pas réguliers qui font remonter un compte.</li>
+</ul>
+
+<h2>Checklist express</h2>
+<ul class="check">
+<li>Je sais comment mon compte calcule la limite journalière : solde ou equity, et à quelle heure elle se réinitialise.</li>
+<li>Je sais si mon drawdown maximal est statique ou suiveur.</li>
+<li>J'ai noté la marge du jour : la plus petite distance jusqu'à l'un des planchers.</li>
+<li>Les stops cumulés de mes positions ouvertes tiennent dans cette marge.</li>
+<li>Mon risque par trade me laisse de la place pour plusieurs pertes d'affilée.</li>
+</ul>
+<p>Avec ces deux chiffres posés par écrit, les limites deviennent une partie de votre plan plutôt qu'une inquiétude en arrière-plan. Pour aller plus loin, lisez notre <a href="plan-de-risque-challenge.html">plan de risque pour réussir un challenge</a>.</p>
+
+<section class="glass cta">
+<h2>Prêt à lancer un challenge&nbsp;?</h2>
+<p>Utilisez le code BLYNX au paiement sur FundedNext.</p>
+<div class="offer">
+<div class="code"><span>Code promo</span><strong>BLYNX</strong><button id="cp" type="button">Copier</button></div>
+<a class="btn" href="https://fundednext.com/?fpr=BLYNX" rel="sponsored noopener" target="_blank">Aller sur FundedNext</a>
+</div>
+<p class="small">Lien affilié : nous pouvons toucher une commission, sans surcoût pour vous.</p>
+</section>
+</div></article></main>
+
+<footer><div class="wrap">
+<p>Le trading comporte un risque de perte en capital. Les challenges de prop firm sont des évaluations payantes. Les contenus de PropReady sont éducatifs et ne constituent pas un conseil financier.</p>
+<p>PropReady est un site indépendant, qui n'appartient à aucune prop firm ni à aucun broker.</p>
+<p class="copy">© 2026 The Elite Finance Academy · PropReady</p>
+</div></footer>
+<script>
+{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('BLYNX');b.textContent='Copié';setTimeout(()=>{b.textContent='Copier'},1500)}catch(e){}});
+}
+</script>
+</body>
+</html>
