@@ -20,7 +20,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090909'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='none' stroke='%23C9A45C' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
 <style>
 :root{color-scheme:dark;--black:#090909;--black-2:#0e0e0d;--graphite:#242424;--gold:#C9A45C;--gold-l:#E6CF9A;--gold-d:#9C7A3C;--goldg:linear-gradient(135deg,#F1DFB2 0%,#C9A45C 48%,#9C7A3C 100%);--ivory:#F4F0E8;--ivory-2:rgba(244,240,232,.78);--mute:rgba(244,240,232,.6);--line:rgba(244,240,232,.10);--line-2:rgba(244,240,232,.16);--line-gold:rgba(201,164,92,.38);--serif:"Cormorant Garamond","Cardo",Georgia,"Times New Roman",serif;--sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--r:4px;--r2:6px;--pad:clamp(20px,4.5vw,56px)}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
@@ -88,62 +89,167 @@ footer .copy{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);m
 .rows li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.5}
 .rows li b{color:var(--ivory);font-weight:600;font-variant-numeric:tabular-nums}
 
-.hero{display:grid;gap:clamp(28px,4vw,48px);grid-template-columns:minmax(0,1fr);padding-block:clamp(40px,7vw,88px) clamp(24px,4vw,40px)}
-@media(min-width:960px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}}
-.kick{font:600 11px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.hero h1{margin:14px 0 18px;font-size:clamp(44px,6.4vw,76px)}
-.hero h1 em{font-style:italic;color:var(--gold-l)}
-.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:22px 0}
-.price b{font:500 clamp(40px,5vw,54px)/1 var(--serif);color:var(--ivory)}
-.price span{font:600 11px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+:root{--disp:"Sora","Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--teal:#26A69A;--teal-l:#4fd1c1;--ease:cubic-bezier(.2,.75,.2,1)}
+h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-.03em}
+h2{font-size:clamp(30px,4.2vw,50px);line-height:1.04}
+.blk h2::after{content:"";display:block;width:56px;height:3px;margin-top:18px;border-radius:3px;background:var(--goldg)}
+/* gold shimmer text */
+.gt{background:linear-gradient(100deg,#B8904A 0%,#E6CF9A 30%,#FFF4D6 45%,#E6CF9A 55%,#B8904A 72%,#C9A45C 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shim 5s ease-in-out infinite}
+@keyframes shim{0%,15%{background-position:100% 0}85%,100%{background-position:0% 0}}
+/* top band + hero */
+.top{position:relative;isolation:isolate}
+.top-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.top-bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(201,164,92,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(201,164,92,.075) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 75% 65% at 65% 35%,#000,transparent 78%);mask-image:radial-gradient(ellipse 75% 65% at 65% 35%,#000,transparent 78%);animation:pan 24s linear infinite}
+@keyframes pan{to{background-position:56px 56px}}
+.orb{position:absolute;border-radius:50%}
+.orb.a{width:640px;height:640px;right:-180px;top:-220px;background:radial-gradient(circle,rgba(201,164,92,.30),transparent 62%);animation:drift 14s ease-in-out infinite alternate}
+.orb.b{width:520px;height:520px;left:-220px;bottom:-200px;background:radial-gradient(circle,rgba(38,166,154,.16),transparent 62%);animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-70px,50px) scale(1.15)}}
+.hero{display:grid;gap:clamp(32px,4vw,56px);grid-template-columns:minmax(0,1fr);padding-block:clamp(32px,4.5vw,60px) clamp(36px,5vw,64px)}
+section[id]{scroll-margin-top:84px}
+@media(min-width:960px){.hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center}}
+.up{animation:rise .9s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.kick{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin-top:22px;padding:8px 14px;border:1px solid var(--line-gold);border-radius:999px;background:rgba(201,164,92,.08);font:600 10.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-l)}
+.kick i,.dot{flex:none;display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal-l);animation:ping 2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(79,209,193,.6)}80%,100%{box-shadow:0 0 0 10px rgba(79,209,193,0)}}
+.hero h1{margin:18px 0 18px;font:800 clamp(44px,6vw,80px)/.95 var(--disp);letter-spacing:-.045em;text-transform:uppercase}
+.hero h1 em{font-style:normal;display:inline-block;padding-right:.04em;background:linear-gradient(100deg,#B8904A 0%,#E6CF9A 30%,#FFF4D6 45%,#E6CF9A 55%,#B8904A 72%,#C9A45C 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shim 5s ease-in-out infinite;filter:drop-shadow(0 6px 28px rgba(201,164,92,.35))}
+.hero .lead{max-width:56ch}
+.price{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:20px 0 22px}
+.price b{font:800 clamp(42px,5.6vw,62px)/1 var(--disp);letter-spacing:-.04em}
+.price span{padding:7px 12px;border:1px solid var(--line-2);border-radius:999px;font:600 10.5px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ivory-2)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.btn.ghost{background:transparent;border-color:var(--line-gold);color:var(--gold-l)}
-.btn.ghost:hover{color:var(--ivory);box-shadow:none}
-.fig{margin:0}
-.fig .glass{padding:0;overflow:hidden}
+.btn{border-radius:10px}
+.btn.sh{position:relative;overflow:hidden;isolation:isolate}
+.btn.sh::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-120%) skewX(-20deg);animation:sweep 3.8s ease-in-out infinite}
+@keyframes sweep{0%,55%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(300%) skewX(-20deg)}}
+.btn .ar{display:inline-block;margin-left:10px;transition:transform .3s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+.btn.ghost{background:rgba(201,164,92,.04);border-color:var(--line-gold);color:var(--gold-l)}
+.btn.ghost:hover{color:var(--ivory);border-color:var(--gold);box-shadow:none}
+/* chart */
+.fig{position:relative;isolation:isolate;margin:0}
+.fig::before{content:"";position:absolute;inset:10% 4% -2%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(201,164,92,.32),transparent);filter:blur(24px)}
+.fig .glass{padding:0;overflow:hidden;border-color:var(--line-gold);border-radius:14px;box-shadow:0 50px 120px -50px rgba(201,164,92,.5),0 0 0 1px rgba(0,0,0,.5);animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .fig svg{display:block;width:100%;height:auto}
-.fig figcaption{margin-top:10px;font-size:12.5px;color:var(--mute)}
+.fig figcaption{margin-top:14px;font-size:12.5px;color:var(--mute);text-align:center}
+.chart .cd,.chart .pop,.chart .gx,.chart .tag,.chart .ring{transform-box:fill-box;transform-origin:center}
+.chart .gx{transform-origin:left center}
+.chart .ring{animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
+.js .chart.play .cd{animation:cdIn .5s var(--ease) both;animation-delay:calc(var(--i) * 75ms)}
+.js .chart.play .gx{animation:grow .75s var(--ease) both;animation-delay:var(--t)}
+.js .chart.play .pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--t)}
+.js .chart.play .tag{animation:slide .6s var(--ease) both;animation-delay:var(--t)}
+.js .chart.play .ln{animation:draw 2.9s linear both;animation-delay:var(--t)}
+@keyframes cdIn{from{opacity:0;transform:scaleY(.1)}to{opacity:1;transform:none}}
+@keyframes grow{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes slide{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
 .mock{display:grid;grid-template-columns:minmax(0,1fr) auto;font:500 12.5px/1.45 var(--sans);border-top:1px solid var(--line)}
 .mock div{padding:8px 14px;border-bottom:1px solid var(--line);color:var(--mute)}
+.mock .hd{display:flex;align-items:center;gap:8px;color:var(--gold);font-weight:600}
 .mock .v{text-align:right;color:var(--ivory)}
-.mock .st{grid-column:1/-1;text-align:center;background:#26A69A;color:#fff;font-weight:600;letter-spacing:.12em}
-.mock .up{color:#4fd1c1!important}
-sec,section.blk{display:block}
-.blk{padding-block:clamp(36px,6vw,72px);border-top:1px solid var(--line)}
+.mock .st{grid-column:1/-1;text-align:center;background:#26A69A;color:#fff;font-weight:700;letter-spacing:.14em;animation:stg 2.6s ease-in-out infinite}
+@keyframes stg{0%,100%{background:#26A69A}50%{background:#2fbcae}}
+.mock .up{color:var(--teal-l)!important}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:30px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+@media(min-width:560px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stats div{background:rgba(14,14,13,.92);padding:16px 14px 14px;transition:background .3s}
+.stats div:hover{background:#15140f}
+.stats b{display:block;font:800 32px/1 var(--disp);letter-spacing:-.03em;background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.stats span{display:block;margin-top:8px;font-size:12.5px;line-height:1.4;color:var(--mute)}
+.used{display:flex;align-items:center;gap:10px;margin:18px 0 0;font:italic 500 19px/1.4 var(--serif);color:var(--gold-l)}
+.used::before{content:"";flex:none;width:22px;height:1px;background:var(--gold)}
+/* marquee */
+.mq{position:relative;overflow:hidden;border-block:1px solid var(--line-gold);background:linear-gradient(90deg,rgba(201,164,92,.12),rgba(201,164,92,.04) 50%,rgba(201,164,92,.12));padding:15px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq-t{display:flex;width:max-content;animation:mq 36s linear infinite}
+.mq:hover .mq-t{animation-play-state:paused}
+.mq ul{display:flex;flex:none;margin:0;padding:0;list-style:none}
+.mq li{display:flex;align-items:center;gap:26px;padding-right:26px;font:700 13px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-l);white-space:nowrap}
+.mq li::after{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--goldg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+.blk{padding-block:clamp(48px,7vw,96px);border-top:1px solid var(--line)}
 .blk h2{margin-top:0}
-.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.rv{transition:opacity .8s ease var(--d,0s),translate .8s var(--ease) var(--d,0s)}
+.js .rv{opacity:0;translate:0 28px}
+.js .rv.in{opacity:1;translate:none}
+/* demo / phone */
+.demo{border-top:0}
+.demo-g{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:880px){.demo-g{grid-template-columns:auto minmax(0,1fr);gap:72px}}
+.ph-w{position:relative;justify-self:center;padding:0 8px}
+.ph-w::before{content:"";position:absolute;inset:6% -6%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(201,164,92,.34),transparent);filter:blur(20px)}
+.phone{position:relative;width:min(270px,66vw);padding:9px;border-radius:40px;background:linear-gradient(150deg,#3a352b,#0d0d0c 38%,#16150f 70%,#3a352b);border:1px solid var(--line-gold);box-shadow:0 0 0 1px rgba(0,0,0,.7) inset,0 50px 110px -40px rgba(201,164,92,.55);animation:float 8s ease-in-out infinite}
+.phone::before{content:"";position:absolute;top:19px;left:50%;z-index:2;width:72px;height:20px;margin-left:-36px;border-radius:20px;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.05)}
+.phone video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:31px;background:#0b0b0a}
+.chip{position:absolute;z-index:3;display:none;padding:9px 14px;border:1px solid var(--line-gold);border-radius:999px;background:rgba(14,14,13,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:700 12px/1 var(--disp);letter-spacing:.08em;color:var(--gold-l);white-space:nowrap;box-shadow:0 14px 30px -14px #000;animation:float 6s ease-in-out infinite}
+.chip.c1{top:14%;left:-34px}.chip.c2{top:46%;right:-46px;color:var(--teal-l);animation-delay:-2s}.chip.c3{bottom:14%;left:-22px;animation-delay:-4s}
+@media(min-width:880px){.chip{display:block}.ph-w{padding:0 40px}}
+.ph-cap{margin:18px 0 0;text-align:center;font-size:12.5px;color:var(--mute)}
+.d-k{margin-top:0}
+.demo h2{margin-top:18px}
+.demo .check{margin-bottom:28px}
+.demo .check li{color:var(--ivory)}
+/* features */
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:34px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.card{padding:22px}
-.card h3{font-size:24px;margin:0 0 8px}
+.card{padding:24px 22px 26px;border-radius:14px;overflow:hidden;transition:opacity .8s ease var(--d,0s),translate .8s var(--ease) var(--d,0s),transform .4s var(--ease),border-color .4s,box-shadow .4s}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px 180px at 30% 0%,rgba(201,164,92,.18),transparent 70%);opacity:0;transition:opacity .4s}
+.card:hover{transform:translateY(-6px);border-color:var(--line-gold);box-shadow:0 34px 70px -34px rgba(201,164,92,.5)}
+.card:hover::after{opacity:1}
+.card .ic{display:grid;place-items:center;width:50px;height:50px;margin-bottom:20px;border-radius:14px;border:1px solid var(--line-gold);background:linear-gradient(145deg,rgba(201,164,92,.24),rgba(201,164,92,.04));color:var(--gold-l);transition:transform .4s var(--ease),background .4s}
+.card:hover .ic{transform:rotate(-8deg) scale(1.08);background:linear-gradient(145deg,rgba(201,164,92,.4),rgba(201,164,92,.08))}
+.card .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card .n{position:absolute;top:22px;right:22px;font:700 12px/1 var(--disp);letter-spacing:.1em;color:rgba(201,164,92,.55)}
+.card h3{font:700 19px/1.25 var(--disp);letter-spacing:-.015em;margin:0 0 10px}
 .card p{margin:0;font-size:15px;line-height:1.6}
-.card .n{display:block;font:italic 500 20px/1 var(--serif);color:var(--gold);margin-bottom:12px}
-.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px}
-.steps>li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:22px}
-.steps .n{font:italic 500 28px/1 var(--serif);color:var(--gold)}
-.steps h3{font-size:25px;margin:0 0 6px}
+@media(max-width:699px){.card{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;padding:20px 20px 22px}.card .ic{grid-row:span 2;margin:0;width:46px;height:46px}.card h3{padding-right:28px;margin-top:2px}.card .n{top:20px;right:18px}}
+.two{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}}
+.note{border-left:2px solid var(--gold);padding:4px 0 4px 22px}
+/* buy */
+.buy-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:30px}
+.buy-h h2{margin:0}
+.pill{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 18px;border:1px solid var(--line-gold);border-radius:999px;background:rgba(201,164,92,.08)}
+.pill b{font:800 22px/1 var(--disp);letter-spacing:-.02em;white-space:nowrap}
+.pill span{font:600 10.5px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.steps>li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;padding:24px;border-radius:14px;transition:opacity .8s ease var(--d,0s),translate .8s var(--ease) var(--d,0s),border-color .4s}
+.steps>li:hover{border-color:var(--line-gold)}
+@media(max-width:560px){.steps>li{grid-template-columns:minmax(0,1fr);gap:10px;padding:20px}}
+.steps .n{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--goldg);color:#090909;font:800 15px/1 var(--disp)}
+.steps h3{font:700 21px/1.25 var(--disp);margin:8px 0 8px}
 .steps p{margin:0 0 10px}
-.addr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px dashed var(--line-gold);border-radius:var(--r);padding:8px 8px 8px 14px;background:rgba(0,0,0,.3);margin:12px 0}
+.addr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px dashed var(--line-gold);border-radius:10px;padding:8px 8px 8px 14px;background:rgba(0,0,0,.3);margin:12px 0}
 .addr code{flex:1 1 200px;font:500 13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--gold-l);overflow-wrap:anywhere}
-.addr button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:3px;background:var(--ivory);color:#090909;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-.qr{display:block;width:168px;height:168px;border-radius:var(--r);background:#fff;padding:8px}
+.addr button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:6px;background:var(--ivory);color:#090909;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.addr button:hover{background:var(--gold-l)}
+.qr{display:block;width:168px;height:168px;border-radius:10px;background:#fff;padding:8px;box-shadow:0 20px 50px -24px rgba(201,164,92,.6)}
 .warn{font-size:14px;color:#E6CF9A}
-details{border-bottom:1px solid var(--line);padding:16px 0}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:18px 0}
 details:first-of-type{border-top:1px solid var(--line)}
-summary{cursor:pointer;font:500 22px/1.3 var(--serif);color:var(--ivory);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary{cursor:pointer;font:600 18px/1.4 var(--disp);letter-spacing:-.01em;color:var(--ivory);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:color .3s}
+summary:hover{color:var(--gold-l)}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--gold);flex:none}
-details[open] summary::after{content:"–"}
+summary::after{content:"+";display:grid;place-items:center;flex:none;width:30px;height:30px;border:1px solid var(--line-gold);border-radius:50%;color:var(--gold);font:400 18px/1 var(--sans);transition:transform .35s var(--ease),background .35s}
+details[open] summary::after{transform:rotate(45deg);background:rgba(201,164,92,.12)}
 details p{margin:10px 0 0}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:28px;background:var(--line);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}
-@media(min-width:560px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.stats div{background:var(--black-2);padding:14px 14px 12px}
-.stats b{display:block;font:500 34px/1 var(--serif);color:var(--gold-l)}
-.stats span{display:block;margin-top:6px;font-size:12.5px;line-height:1.4;color:var(--mute)}
-.used{margin:14px 0 0;font:italic 500 18px/1.4 var(--serif);color:var(--gold-l)}
-.note{border-left:2px solid var(--gold);padding:4px 0 4px 18px}
+/* sticky mobile bar */
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 9px 9px 16px;border:1px solid var(--line-gold);border-radius:16px;background:rgba(14,14,13,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 24px 50px -18px #000;transform:translateY(160%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s linear .5s}
+.bar.on{transform:none;visibility:visible;transition:transform .5s var(--ease)}
+.bar div{display:flex;flex-direction:column;line-height:1.2}
+.bar b{font:800 20px/1.1 var(--disp);letter-spacing:-.02em}
+.bar span{font-size:11px;color:var(--mute)}
+.bar .btn{flex:none;min-height:44px;padding:0 18px;font-size:12px}
+@media(min-width:900px){.bar{display:none}}
+@media(max-width:899px){footer{padding-bottom:120px}}
 </style>
 </head>
 <body>
@@ -152,21 +258,24 @@ details p{margin:10px 0 0}
 <nav class="langs" aria-label="Language"><a href="./" hreflang="en">EN</a><a href="fr.html" hreflang="fr">FR</a><a href="es.html" hreflang="es" aria-current="page">ES</a></nav>
 </div></header>
 
-<main class="wrap">
+<main>
+<div class="top">
+<div class="top-bg" aria-hidden="true"><span class="orb a"></span><span class="orb b"></span></div>
+<div class="wrap">
 <section class="hero">
 <div>
-<div class="crumb"><a href="../">Inicio</a> / ELITE FINANCE PRO</div>
-<p class="kick" style="margin-top:22px">Indicador de TradingView · Pine Script v6</p>
-<h1>ELITE FINANCE <em>PRO</em></h1>
-<p class="lead">La estructura del mercado, leída por ti: fractales, BOS, CHoCH, order blocks y barridos de liquidez, y señales que muestran su entrada, su stop loss y sus dos objetivos en cuanto aparecen.</p>
-<div class="price"><b>500 USDT</b><span>pago único · uso de por vida</span></div>
-<div class="ctas"><a class="btn" href="#buy">Comprar el indicador</a><a class="btn ghost" href="#features">Ver lo que muestra</a></div>
-<div class="stats"><div><b>3</b><span>modelos de señales</span></div><div><b>5</b><span>herramientas SMC en el gráfico</span></div><div><b>2</b><span>objetivos por señal</span></div><div><b>24/7</b><span>alertas, incluso con el gráfico cerrado</span></div></div>
-<p class="used">Usado a diario por su creador.</p>
+<div class="crumb up"><a href="../">Inicio</a> / ELITE FINANCE PRO</div>
+<p class="kick up" style="--d:.06s"><i aria-hidden="true"></i><span>Indicador de TradingView · Pine Script v6</span></p>
+<h1 class="up" style="--d:.12s">ELITE FINANCE <em>PRO</em></h1>
+<p class="lead up" style="--d:.2s">La estructura del mercado, leída por ti: fractales, BOS, CHoCH, order blocks y barridos de liquidez, y señales que muestran su entrada, su stop loss y sus dos objetivos en cuanto aparecen.</p>
+<div class="price up" style="--d:.28s"><b class="gt">500 USDT</b><span>pago único · uso de por vida</span></div>
+<div class="ctas up" style="--d:.34s"><a class="btn sh" href="#buy">Comprar el indicador<span class="ar" aria-hidden="true">→</span></a><a class="btn ghost" href="#demo">Ver lo que muestra</a></div>
+<div class="stats up" style="--d:.42s"><div><b>3</b><span>modelos de señales</span></div><div><b>5</b><span>herramientas SMC en el gráfico</span></div><div><b>2</b><span>objetivos por señal</span></div><div><b>24/7</b><span>alertas, incluso con el gráfico cerrado</span></div></div>
+<p class="used up" style="--d:.5s">Usado a diario por su creador.</p>
 </div>
-<figure class="fig">
+<figure class="fig up" style="--d:.2s">
 <div class="glass">
-<svg viewBox="0 0 720 380" role="img" aria-label="Ilustración del indicador en un gráfico: barrido, CHoCH, order block y señal de compra con SL, TP1 y TP2" xmlns="http://www.w3.org/2000/svg">
+<svg class="chart play" viewBox="0 0 720 380" role="img" aria-label="Ilustración del indicador en un gráfico: barrido, CHoCH, order block y señal de compra con SL, TP1 y TP2" xmlns="http://www.w3.org/2000/svg">
 <rect width="720" height="380" fill="#0b0b0a"/>
 <line x1="0" x2="720" y1="335.0" y2="335.0" stroke="rgba(244,240,232,.05)"/>
 <line x1="0" x2="720" y1="277.0" y2="277.0" stroke="rgba(244,240,232,.05)"/>
@@ -174,136 +283,123 @@ details p{margin:10px 0 0}
 <line x1="0" x2="720" y1="161.0" y2="161.0" stroke="rgba(244,240,232,.05)"/>
 <line x1="0" x2="720" y1="103.0" y2="103.0" stroke="rgba(244,240,232,.05)"/>
 <line x1="0" x2="720" y1="45.0" y2="45.0" stroke="rgba(244,240,232,.05)"/>
-<rect x="322.9" y="277.0" width="327.1" height="31.9" fill="rgba(38,166,154,.14)" stroke="rgba(38,166,154,.55)"/>
-<text x="644" y="289.0" text-anchor="end" font-family="Manrope,sans-serif" font-size="10" fill="#4fd1c1">OB</text>
-<polyline fill="none" stroke="rgba(244,240,232,.45)" stroke-width="1.4" points="23.1,132.0 41.3,134.6 59.4,135.3 77.6,141.0 95.8,144.2 113.9,151.8 132.1,156.4 150.3,165.2 168.5,170.7 186.6,180.1 204.8,190.1 223.0,202.9 241.1,223.3 259.3,235.2 277.5,241.9 295.7,248.4 313.8,257.3 332.0,266.9 350.2,276.9 368.3,283.3 386.5,283.2 404.7,278.0 422.9,267.4 441.0,260.5 459.2,251.3 477.4,240.3 495.5,234.2 513.7,224.4 531.9,212.9 550.1,206.5 568.2,196.4 586.4,186.0 604.6,179.1 622.7,169.9 640.9,160.2"/>
-<line x1="241.1" x2="350.2" y1="303.1" y2="303.1" stroke="#C9A45C" stroke-dasharray="2 3"/>
-<line x1="295.7" x2="404.7" y1="250.3" y2="250.3" stroke="#26A69A"/>
-<text x="350.2" y="245.3" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" font-weight="600" fill="#4fd1c1">CHoCH</text>
-<line x1="422.9" x2="650.0" y1="332.7" y2="332.7" stroke="#EF5350"/>
-<rect x="654" y="323.7" width="62" height="18" rx="3" fill="#EF5350"/>
-<text x="685.0" y="336.7" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" font-weight="600" fill="#fff">SL</text>
-<line x1="422.9" x2="650.0" y1="230.6" y2="230.6" stroke="rgba(244,240,232,.55)"/>
-<rect x="654" y="221.6" width="62" height="18" rx="3" fill="#3a3936"/>
-<text x="685.0" y="234.6" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" font-weight="600" fill="#fff">Entrada</text>
-<line x1="422.9" x2="650.0" y1="128.5" y2="128.5" stroke="#26A69A" stroke-dasharray="5 4"/>
-<rect x="654" y="119.5" width="62" height="18" rx="3" fill="#26A69A"/>
-<text x="685.0" y="132.5" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" font-weight="600" fill="#fff">TP1</text>
-<line x1="422.9" x2="650.0" y1="26.4" y2="26.4" stroke="#26A69A"/>
-<rect x="654" y="17.4" width="62" height="18" rx="3" fill="#26A69A"/>
-<text x="685.0" y="30.4" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" font-weight="600" fill="#fff">TP2</text>
-<line x1="23.1" x2="23.1" y1="119.2" y2="137.8" stroke="#EF5350"/>
-<rect x="17.3" y="126.2" width="11.6" height="5.8" fill="#EF5350"/>
-<line x1="41.3" x2="41.3" y1="122.7" y2="152.3" stroke="#EF5350"/>
-<rect x="35.4" y="132.0" width="11.6" height="11.6" fill="#EF5350"/>
-<line x1="59.4" x2="59.4" y1="126.2" y2="149.4" stroke="#26A69A"/>
-<rect x="53.6" y="137.8" width="11.6" height="5.8" fill="#26A69A"/>
-<line x1="77.6" x2="77.6" y1="130.8" y2="169.7" stroke="#EF5350"/>
-<rect x="71.8" y="137.8" width="11.6" height="23.2" fill="#EF5350"/>
-<line x1="95.8" x2="95.8" y1="145.9" y2="166.8" stroke="#26A69A"/>
-<rect x="90.0" y="155.2" width="11.6" height="5.8" fill="#26A69A"/>
-<line x1="113.9" x2="113.9" y1="143.6" y2="187.1" stroke="#EF5350"/>
-<rect x="108.1" y="155.2" width="11.6" height="23.2" fill="#EF5350"/>
-<line x1="132.1" x2="132.1" y1="165.6" y2="184.2" stroke="#26A69A"/>
-<rect x="126.3" y="172.6" width="11.6" height="5.8" fill="#26A69A"/>
-<line x1="150.3" x2="150.3" y1="163.3" y2="204.5" stroke="#EF5350"/>
-<rect x="144.5" y="172.6" width="11.6" height="23.2" fill="#EF5350"/>
-<line x1="168.5" x2="168.5" y1="178.4" y2="201.6" stroke="#26A69A"/>
-<rect x="162.6" y="190.0" width="11.6" height="5.8" fill="#26A69A"/>
-<line x1="186.6" x2="186.6" y1="183.0" y2="221.9" stroke="#EF5350"/>
-<rect x="180.8" y="190.0" width="11.6" height="23.2" fill="#EF5350"/>
-<line x1="204.8" x2="204.8" y1="203.9" y2="230.6" stroke="#EF5350"/>
-<rect x="199.0" y="213.2" width="11.6" height="11.6" fill="#EF5350"/>
-<line x1="223.0" x2="223.0" y1="213.2" y2="256.7" stroke="#EF5350"/>
-<rect x="217.2" y="224.8" width="11.6" height="23.2" fill="#EF5350"/>
-<line x1="241.1" x2="241.1" y1="241.0" y2="303.1" stroke="#EF5350"/>
-<rect x="235.3" y="248.0" width="11.6" height="46.4" fill="#EF5350"/>
-<line x1="259.3" x2="259.3" y1="267.7" y2="303.1" stroke="#26A69A"/>
-<rect x="253.5" y="277.0" width="11.6" height="17.4" fill="#26A69A"/>
-<line x1="277.5" x2="277.5" y1="253.8" y2="282.8" stroke="#26A69A"/>
-<rect x="271.7" y="265.4" width="11.6" height="11.6" fill="#26A69A"/>
-<line x1="295.7" x2="295.7" y1="250.3" y2="279.9" stroke="#EF5350"/>
-<rect x="289.8" y="265.4" width="11.6" height="5.8" fill="#EF5350"/>
-<line x1="313.8" x2="313.8" y1="261.9" y2="294.4" stroke="#EF5350"/>
-<rect x="308.0" y="271.2" width="11.6" height="17.4" fill="#EF5350"/>
-<line x1="332.0" x2="332.0" y1="277.0" y2="308.9" stroke="#EF5350"/>
-<rect x="326.2" y="288.6" width="11.6" height="11.6" fill="#EF5350"/>
-<line x1="350.2" x2="350.2" y1="292.1" y2="329.2" stroke="#EF5350"/>
-<rect x="344.4" y="300.2" width="11.6" height="11.6" fill="#EF5350"/>
-<line x1="368.3" x2="368.3" y1="299.0" y2="316.4" stroke="#26A69A"/>
-<rect x="362.5" y="306.0" width="11.6" height="5.8" fill="#26A69A"/>
-<line x1="386.5" x2="386.5" y1="271.2" y2="311.8" stroke="#26A69A"/>
-<rect x="380.7" y="282.8" width="11.6" height="23.2" fill="#26A69A"/>
-<line x1="404.7" x2="404.7" y1="252.6" y2="291.5" stroke="#26A69A"/>
-<rect x="398.9" y="259.6" width="11.6" height="23.2" fill="#26A69A"/>
-<line x1="422.9" x2="422.9" y1="221.3" y2="265.4" stroke="#26A69A"/>
-<rect x="417.0" y="230.6" width="11.6" height="29.0" fill="#26A69A"/>
-<line x1="441.0" x2="441.0" y1="219.0" y2="245.1" stroke="#EF5350"/>
-<rect x="435.2" y="230.6" width="11.6" height="5.8" fill="#EF5350"/>
-<line x1="459.2" x2="459.2" y1="212.0" y2="242.2" stroke="#26A69A"/>
-<rect x="453.4" y="219.0" width="11.6" height="17.4" fill="#26A69A"/>
-<line x1="477.4" x2="477.4" y1="192.3" y2="227.7" stroke="#26A69A"/>
-<rect x="471.6" y="201.6" width="11.6" height="17.4" fill="#26A69A"/>
-<line x1="495.5" x2="495.5" y1="190.0" y2="219.0" stroke="#EF5350"/>
-<rect x="489.7" y="201.6" width="11.6" height="11.6" fill="#EF5350"/>
-<line x1="513.7" x2="513.7" y1="183.0" y2="221.9" stroke="#26A69A"/>
-<rect x="507.9" y="190.0" width="11.6" height="23.2" fill="#26A69A"/>
-<line x1="531.9" x2="531.9" y1="163.3" y2="195.8" stroke="#26A69A"/>
-<rect x="526.1" y="172.6" width="11.6" height="17.4" fill="#26A69A"/>
-<line x1="550.1" x2="550.1" y1="161.0" y2="192.9" stroke="#EF5350"/>
-<rect x="544.2" y="172.6" width="11.6" height="11.6" fill="#EF5350"/>
-<line x1="568.2" x2="568.2" y1="154.0" y2="190.0" stroke="#26A69A"/>
-<rect x="562.4" y="161.0" width="11.6" height="23.2" fill="#26A69A"/>
-<line x1="586.4" x2="586.4" y1="140.1" y2="169.7" stroke="#26A69A"/>
-<rect x="580.6" y="149.4" width="11.6" height="11.6" fill="#26A69A"/>
-<line x1="604.6" x2="604.6" y1="137.8" y2="161.0" stroke="#EF5350"/>
-<rect x="598.8" y="149.4" width="11.6" height="5.8" fill="#EF5350"/>
-<line x1="622.7" x2="622.7" y1="130.8" y2="163.9" stroke="#26A69A"/>
-<rect x="616.9" y="137.8" width="11.6" height="17.4" fill="#26A69A"/>
-<line x1="640.9" x2="640.9" y1="116.9" y2="143.6" stroke="#26A69A"/>
-<rect x="635.1" y="126.2" width="11.6" height="11.6" fill="#26A69A"/>
-<path d="M237.1,316.1 l4,-6 l4,6z" fill="#26A69A"/>
-<path d="M291.7,237.3 l4,6 l4,-6z" fill="#EF5350"/>
-<rect x="326.2" y="339.2" width="48" height="17" rx="3" fill="#C9A45C"/><text x="350.2" y="351.2" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" font-weight="600" fill="#090909">Sweep</text>
-<rect x="398.9" y="191.3" width="76" height="19" rx="3" fill="#26A69A"/><text x="436.9" y="204.3" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10.5" font-weight="600" fill="#fff">S3 COMPRA</text>
+<rect class="gx" style="--t:2.20s" x="322.9" y="277.0" width="327.1" height="31.9" fill="rgba(38,166,154,.14)" stroke="rgba(38,166,154,.55)"/>
+<text class="pop" style="--t:2.55s" x="644" y="289.0" text-anchor="end" font-family="Manrope,sans-serif" font-size="10" fill="#4fd1c1">OB</text>
+<polyline class="ln" style="--t:0.10s" pathLength="1" fill="none" stroke="rgba(244,240,232,.45)" stroke-width="1.4" points="23.1,132.0 41.3,134.6 59.4,135.3 77.6,141.0 95.8,144.2 113.9,151.8 132.1,156.4 150.3,165.2 168.5,170.7 186.6,180.1 204.8,190.1 223.0,202.9 241.1,223.3 259.3,235.2 277.5,241.9 295.7,248.4 313.8,257.3 332.0,266.9 350.2,276.9 368.3,283.3 386.5,283.2 404.7,278.0 422.9,267.4 441.0,260.5 459.2,251.3 477.4,240.3 495.5,234.2 513.7,224.4 531.9,212.9 550.1,206.5 568.2,196.4 586.4,186.0 604.6,179.1 622.7,169.9 640.9,160.2"/>
+<line class="gx" style="--t:1.50s" x1="241.1" x2="350.2" y1="303.1" y2="303.1" stroke="#C9A45C" stroke-dasharray="2 3"/>
+<line class="gx" style="--t:1.85s" x1="295.7" x2="404.7" y1="250.3" y2="250.3" stroke="#26A69A" stroke-width="1.4"/>
+<text class="pop" style="--t:2.15s" x="350.2" y="245.3" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" font-weight="600" fill="#4fd1c1">CHoCH</text>
+<line class="gx" style="--t:2.70s" x1="422.9" x2="650.0" y1="332.7" y2="332.7" stroke="#EF5350"/>
+<g class="tag" style="--t:2.90s"><rect x="654" y="323.7" width="62" height="18" rx="3" fill="#EF5350"/><text x="685.0" y="336.7" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" font-weight="600" fill="#fff">SL</text></g>
+<line class="gx" style="--t:2.84s" x1="422.9" x2="650.0" y1="230.6" y2="230.6" stroke="rgba(244,240,232,.55)"/>
+<g class="tag" style="--t:3.04s"><rect x="654" y="221.6" width="62" height="18" rx="3" fill="#3a3936"/><text x="685.0" y="234.6" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" font-weight="600" fill="#fff">Entrada</text></g>
+<line class="gx" style="--t:2.98s" x1="422.9" x2="650.0" y1="128.5" y2="128.5" stroke="#26A69A" stroke-dasharray="5 4"/>
+<g class="tag" style="--t:3.18s"><rect x="654" y="119.5" width="62" height="18" rx="3" fill="#26A69A"/><text x="685.0" y="132.5" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" font-weight="600" fill="#fff">TP1</text></g>
+<line class="gx" style="--t:3.12s" x1="422.9" x2="650.0" y1="26.4" y2="26.4" stroke="#26A69A"/>
+<g class="tag" style="--t:3.32s"><rect x="654" y="17.4" width="62" height="18" rx="3" fill="#26A69A"/><text x="685.0" y="30.4" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" font-weight="600" fill="#fff">TP2</text></g>
+<g class="cd" style="--i:0"><line x1="23.1" x2="23.1" y1="119.2" y2="137.8" stroke="#EF5350"/><rect x="17.3" y="126.2" width="11.6" height="5.8" fill="#EF5350"/></g>
+<g class="cd" style="--i:1"><line x1="41.3" x2="41.3" y1="122.7" y2="152.3" stroke="#EF5350"/><rect x="35.4" y="132.0" width="11.6" height="11.6" fill="#EF5350"/></g>
+<g class="cd" style="--i:2"><line x1="59.4" x2="59.4" y1="126.2" y2="149.4" stroke="#26A69A"/><rect x="53.6" y="137.8" width="11.6" height="5.8" fill="#26A69A"/></g>
+<g class="cd" style="--i:3"><line x1="77.6" x2="77.6" y1="130.8" y2="169.7" stroke="#EF5350"/><rect x="71.8" y="137.8" width="11.6" height="23.2" fill="#EF5350"/></g>
+<g class="cd" style="--i:4"><line x1="95.8" x2="95.8" y1="145.9" y2="166.8" stroke="#26A69A"/><rect x="90.0" y="155.2" width="11.6" height="5.8" fill="#26A69A"/></g>
+<g class="cd" style="--i:5"><line x1="113.9" x2="113.9" y1="143.6" y2="187.1" stroke="#EF5350"/><rect x="108.1" y="155.2" width="11.6" height="23.2" fill="#EF5350"/></g>
+<g class="cd" style="--i:6"><line x1="132.1" x2="132.1" y1="165.6" y2="184.2" stroke="#26A69A"/><rect x="126.3" y="172.6" width="11.6" height="5.8" fill="#26A69A"/></g>
+<g class="cd" style="--i:7"><line x1="150.3" x2="150.3" y1="163.3" y2="204.5" stroke="#EF5350"/><rect x="144.5" y="172.6" width="11.6" height="23.2" fill="#EF5350"/></g>
+<g class="cd" style="--i:8"><line x1="168.5" x2="168.5" y1="178.4" y2="201.6" stroke="#26A69A"/><rect x="162.6" y="190.0" width="11.6" height="5.8" fill="#26A69A"/></g>
+<g class="cd" style="--i:9"><line x1="186.6" x2="186.6" y1="183.0" y2="221.9" stroke="#EF5350"/><rect x="180.8" y="190.0" width="11.6" height="23.2" fill="#EF5350"/></g>
+<g class="cd" style="--i:10"><line x1="204.8" x2="204.8" y1="203.9" y2="230.6" stroke="#EF5350"/><rect x="199.0" y="213.2" width="11.6" height="11.6" fill="#EF5350"/></g>
+<g class="cd" style="--i:11"><line x1="223.0" x2="223.0" y1="213.2" y2="256.7" stroke="#EF5350"/><rect x="217.2" y="224.8" width="11.6" height="23.2" fill="#EF5350"/></g>
+<g class="cd" style="--i:12"><line x1="241.1" x2="241.1" y1="241.0" y2="303.1" stroke="#EF5350"/><rect x="235.3" y="248.0" width="11.6" height="46.4" fill="#EF5350"/></g>
+<g class="cd" style="--i:13"><line x1="259.3" x2="259.3" y1="267.7" y2="303.1" stroke="#26A69A"/><rect x="253.5" y="277.0" width="11.6" height="17.4" fill="#26A69A"/></g>
+<g class="cd" style="--i:14"><line x1="277.5" x2="277.5" y1="253.8" y2="282.8" stroke="#26A69A"/><rect x="271.7" y="265.4" width="11.6" height="11.6" fill="#26A69A"/></g>
+<g class="cd" style="--i:15"><line x1="295.7" x2="295.7" y1="250.3" y2="279.9" stroke="#EF5350"/><rect x="289.8" y="265.4" width="11.6" height="5.8" fill="#EF5350"/></g>
+<g class="cd" style="--i:16"><line x1="313.8" x2="313.8" y1="261.9" y2="294.4" stroke="#EF5350"/><rect x="308.0" y="271.2" width="11.6" height="17.4" fill="#EF5350"/></g>
+<g class="cd" style="--i:17"><line x1="332.0" x2="332.0" y1="277.0" y2="308.9" stroke="#EF5350"/><rect x="326.2" y="288.6" width="11.6" height="11.6" fill="#EF5350"/></g>
+<g class="cd" style="--i:18"><line x1="350.2" x2="350.2" y1="292.1" y2="329.2" stroke="#EF5350"/><rect x="344.4" y="300.2" width="11.6" height="11.6" fill="#EF5350"/></g>
+<g class="cd" style="--i:19"><line x1="368.3" x2="368.3" y1="299.0" y2="316.4" stroke="#26A69A"/><rect x="362.5" y="306.0" width="11.6" height="5.8" fill="#26A69A"/></g>
+<g class="cd" style="--i:20"><line x1="386.5" x2="386.5" y1="271.2" y2="311.8" stroke="#26A69A"/><rect x="380.7" y="282.8" width="11.6" height="23.2" fill="#26A69A"/></g>
+<g class="cd" style="--i:21"><line x1="404.7" x2="404.7" y1="252.6" y2="291.5" stroke="#26A69A"/><rect x="398.9" y="259.6" width="11.6" height="23.2" fill="#26A69A"/></g>
+<g class="cd" style="--i:22"><line x1="422.9" x2="422.9" y1="221.3" y2="265.4" stroke="#26A69A"/><rect x="417.0" y="230.6" width="11.6" height="29.0" fill="#26A69A"/></g>
+<g class="cd" style="--i:23"><line x1="441.0" x2="441.0" y1="219.0" y2="245.1" stroke="#EF5350"/><rect x="435.2" y="230.6" width="11.6" height="5.8" fill="#EF5350"/></g>
+<g class="cd" style="--i:24"><line x1="459.2" x2="459.2" y1="212.0" y2="242.2" stroke="#26A69A"/><rect x="453.4" y="219.0" width="11.6" height="17.4" fill="#26A69A"/></g>
+<g class="cd" style="--i:25"><line x1="477.4" x2="477.4" y1="192.3" y2="227.7" stroke="#26A69A"/><rect x="471.6" y="201.6" width="11.6" height="17.4" fill="#26A69A"/></g>
+<g class="cd" style="--i:26"><line x1="495.5" x2="495.5" y1="190.0" y2="219.0" stroke="#EF5350"/><rect x="489.7" y="201.6" width="11.6" height="11.6" fill="#EF5350"/></g>
+<g class="cd" style="--i:27"><line x1="513.7" x2="513.7" y1="183.0" y2="221.9" stroke="#26A69A"/><rect x="507.9" y="190.0" width="11.6" height="23.2" fill="#26A69A"/></g>
+<g class="cd" style="--i:28"><line x1="531.9" x2="531.9" y1="163.3" y2="195.8" stroke="#26A69A"/><rect x="526.1" y="172.6" width="11.6" height="17.4" fill="#26A69A"/></g>
+<g class="cd" style="--i:29"><line x1="550.1" x2="550.1" y1="161.0" y2="192.9" stroke="#EF5350"/><rect x="544.2" y="172.6" width="11.6" height="11.6" fill="#EF5350"/></g>
+<g class="cd" style="--i:30"><line x1="568.2" x2="568.2" y1="154.0" y2="190.0" stroke="#26A69A"/><rect x="562.4" y="161.0" width="11.6" height="23.2" fill="#26A69A"/></g>
+<g class="cd" style="--i:31"><line x1="586.4" x2="586.4" y1="140.1" y2="169.7" stroke="#26A69A"/><rect x="580.6" y="149.4" width="11.6" height="11.6" fill="#26A69A"/></g>
+<g class="cd" style="--i:32"><line x1="604.6" x2="604.6" y1="137.8" y2="161.0" stroke="#EF5350"/><rect x="598.8" y="149.4" width="11.6" height="5.8" fill="#EF5350"/></g>
+<g class="cd" style="--i:33"><line x1="622.7" x2="622.7" y1="130.8" y2="163.9" stroke="#26A69A"/><rect x="616.9" y="137.8" width="11.6" height="17.4" fill="#26A69A"/></g>
+<g class="cd" style="--i:34"><line x1="640.9" x2="640.9" y1="116.9" y2="143.6" stroke="#26A69A"/><rect x="635.1" y="126.2" width="11.6" height="11.6" fill="#26A69A"/></g>
+<path class="pop" style="--t:1.20s" d="M237.1,316.1 l4,-6 l4,6z" fill="#26A69A"/>
+<path class="pop" style="--t:1.42s" d="M291.7,237.3 l4,6 l4,-6z" fill="#EF5350"/>
+<g class="pop" style="--t:1.70s"><rect x="326.2" y="339.2" width="48" height="17" rx="3" fill="#C9A45C"/><text x="350.2" y="351.2" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" font-weight="600" fill="#090909">Sweep</text></g>
+<g class="pop" style="--t:2.40s"><rect x="398.9" y="191.3" width="76" height="19" rx="3" fill="#26A69A"/><text x="436.9" y="204.3" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10.5" font-weight="600" fill="#fff">S3 COMPRA</text></g>
+<g class="pop" style="--t:3.10s"><circle class="ring" cx="640.9" cy="126.2" r="4" fill="none" stroke="#E6CF9A" stroke-width="1.2"/><circle cx="640.9" cy="126.2" r="3.2" fill="#F1DFB2"/></g>
 </svg>
-<div class="mock"><div style="color:var(--gold)">ELITE FINANCE PRO</div><div class="v" style="color:var(--gold)">XAUUSD · 15</div><div>Tendencia</div><div class="v up">ALCISTA</div><div>Filtro de mercado</div><div class="v up">OK</div><div class="st">COMPRA EN CURSO</div><div>Estructura</div><div class="v up">alcista · CHoCH</div></div>
+<div class="mock"><div class="hd"><i class="dot" aria-hidden="true"></i>ELITE FINANCE PRO</div><div class="v" style="color:var(--gold)">XAUUSD · 15</div><div>Tendencia</div><div class="v up">ALCISTA</div><div>Filtro de mercado</div><div class="v up">OK</div><div class="st">COMPRA EN CURSO</div><div>Estructura</div><div class="v up">alcista · CHoCH</div></div>
 </div>
 <figcaption>Ilustración de cómo se ve el indicador en un gráfico de TradingView.</figcaption>
 </figure>
 </section>
+</div>
+</div>
+
+<div class="mq" role="presentation"><div class="mq-t"><ul><li>Fractales</li><li>BOS</li><li>CHoCH</li><li>Order blocks</li><li>Barridos de liquidez</li><li>SL + 2 TP</li><li>3 modelos de señales</li><li>Alertas 24/7</li><li>Pine Script v6</li><li>Plan gratuito de TradingView</li></ul><ul aria-hidden="true"><li>Fractales</li><li>BOS</li><li>CHoCH</li><li>Order blocks</li><li>Barridos de liquidez</li><li>SL + 2 TP</li><li>3 modelos de señales</li><li>Alertas 24/7</li><li>Pine Script v6</li><li>Plan gratuito de TradingView</li></ul></div></div>
+
+<div class="wrap">
+<section class="blk demo" id="demo">
+<div class="demo-g">
+<div class="ph-w rv">
+<div class="phone"><video src="../videos/2026-12-15-indicateur-elite-finance-pro-v2.mp4" width="1080" height="1920" muted autoplay loop playsinline preload="metadata" disablepictureinpicture aria-label="Vídeo de presentación del indicador ELITE FINANCE PRO"></video></div>
+<span class="chip c1" aria-hidden="true">CHoCH</span><span class="chip c2" aria-hidden="true">SL + 2 TP</span><span class="chip c3" aria-hidden="true">24/7</span>
+<p class="ph-cap">Vídeo de 15 segundos en bucle · textos en francés</p>
+</div>
+<div class="rv" style="--d:.1s">
+<p class="kick d-k"><i aria-hidden="true"></i><span>En acción</span></p>
+<h2>El indicador en 15 segundos</h2>
+<p class="lead">Estructura, zonas, señales y su plan: todo se dibuja en el gráfico por ti, sin trazar nada a mano.</p>
+<ul class="check"><li>BOS, CHoCH, order blocks y barridos dibujados automáticamente</li><li>Entrada, stop loss y dos objetivos en cada señal</li><li>Alertas de TradingView, incluso con el gráfico cerrado</li></ul>
+<a class="btn sh" href="#buy">Comprar el indicador<span class="ar" aria-hidden="true">→</span></a>
+</div>
+</div>
+</section>
 
 <section class="blk" id="features">
-<h2>Todo lo que muestra en tu gráfico</h2>
-<div class="grid"><article class="glass card"><span class="n">01</span><h3>Estructura SMC en directo</h3><p>Fractales, BOS y CHoCH aparecen automáticamente en tu gráfico.</p></article><article class="glass card"><span class="n">02</span><h3>Order blocks y barridos</h3><p>Las zonas clave y los barridos de liquidez se destacan en cuanto se forman.</p></article><article class="glass card"><span class="n">03</span><h3>Tres modelos de señales</h3><p>Tres modelos complementarios, pensados tanto para mercados en tendencia como para giros.</p></article><article class="glass card"><span class="n">04</span><h3>Un plan en cada señal</h3><p>Cada señal muestra su entrada, su stop loss y dos objetivos, directamente en el gráfico.</p></article><article class="glass card"><span class="n">05</span><h3>Filtro de mercado</h3><p>Un filtro integrado aparta las señales cuando el mercado no tiene una dirección clara.</p></article><article class="glass card"><span class="n">06</span><h3>Panel claro</h3><p>Tendencia, estado del mercado, señal en curso y seguimiento de resultados, de un vistazo.</p></article><article class="glass card"><span class="n">07</span><h3>Se adapta a cada mercado</h3><p>El indicador sigue sus propios resultados en el mercado que estás viendo y pone en pausa lo que no funciona ahí.</p></article><article class="glass card"><span class="n">08</span><h3>Alertas y plan gratuito</h3><p>Recibe cada señal como alerta de TradingView. Funciona con el plan gratuito de TradingView.</p></article></div>
+<h2 class="rv">Todo lo que muestra en tu gráfico</h2>
+<div class="grid"><article class="glass card rv" style="--d:0.00s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 5-8 4 4"/><circle cx="8" cy="11" r="1.3"/><circle cx="17" cy="6" r="1.3"/></svg></span><span class="n">01</span><h3>Estructura SMC en directo</h3><p>Fractales, BOS y CHoCH aparecen automáticamente en tu gráfico.</p></article><article class="glass card rv" style="--d:0.08s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="1.5"/><path d="M12 3v6M12 15v6"/></svg></span><span class="n">02</span><h3>Order blocks y barridos</h3><p>Las zonas clave y los barridos de liquidez se destacan en cuanto se forman.</p></article><article class="glass card rv" style="--d:0.16s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l9 4.5-9 4.5-9-4.5z"/><path d="M3 11.5l9 4.5 9-4.5"/><path d="M3 16l9 4.5 9-4.5"/></svg></span><span class="n">03</span><h3>Tres modelos de señales</h3><p>Tres modelos complementarios, pensados tanto para mercados en tendencia como para giros.</p></article><article class="glass card rv" style="--d:0.24s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/></svg></span><span class="n">04</span><h3>Un plan en cada señal</h3><p>Cada señal muestra su entrada, su stop loss y dos objetivos, directamente en el gráfico.</p></article><article class="glass card rv" style="--d:0.00s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8.5V18l-4 2v-7.5z"/></svg></span><span class="n">05</span><h3>Filtro de mercado</h3><p>Un filtro integrado aparta las señales cuando el mercado no tiene una dirección clara.</p></article><article class="glass card rv" style="--d:0.08s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h10M7 16.5h6"/></svg></span><span class="n">06</span><h3>Panel claro</h3><p>Tendencia, estado del mercado, señal en curso y seguimiento de resultados, de un vistazo.</p></article><article class="glass card rv" style="--d:0.16s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5"/><path d="M4 3v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5"/><path d="M20 21v-4h-4"/></svg></span><span class="n">07</span><h3>Se adapta a cada mercado</h3><p>El indicador sigue sus propios resultados en el mercado que estás viendo y pone en pausa lo que no funciona ahí.</p></article><article class="glass card rv" style="--d:0.24s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span><span class="n">08</span><h3>Alertas y plan gratuito</h3><p>Recibe cada señal como alerta de TradingView. Funciona con el plan gratuito de TradingView.</p></article></div>
 </section>
 
 <section class="blk">
 <div class="two">
-<div class="note"><h2>Una ayuda para decidir, no una promesa</h2><p>ELITE FINANCE PRO no abre operaciones por ti y no garantiza ningún resultado. Te da una lectura clara del mercado y un plan estructurado para cada señal; la decisión sigue siendo tuya.</p><p>Las estadísticas del panel son un backtest simplificado sobre el historial cargado en tu gráfico. Ayudan a elegir mercados y ajustes; no predicen el futuro. Empieza en una cuenta demo, sigue las señales unas semanas y mantén tus reglas de riesgo habituales.</p></div>
-<div><h2>Lo que recibes</h2><ul class="check"><li>El código fuente completo en Pine Script v6, listo para pegar en TradingView</li><li>Una guía de instalación paso a paso</li><li>Una licencia personal para tu propio uso</li></ul></div>
+<div class="note rv"><h2>Una ayuda para decidir, no una promesa</h2><p>ELITE FINANCE PRO no abre operaciones por ti y no garantiza ningún resultado. Te da una lectura clara del mercado y un plan estructurado para cada señal; la decisión sigue siendo tuya.</p><p>Las estadísticas del panel son un backtest simplificado sobre el historial cargado en tu gráfico. Ayudan a elegir mercados y ajustes; no predicen el futuro. Empieza en una cuenta demo, sigue las señales unas semanas y mantén tus reglas de riesgo habituales.</p></div>
+<div class="rv" style="--d:.1s"><h2>Lo que recibes</h2><ul class="check"><li>El código fuente completo en Pine Script v6, listo para pegar en TradingView</li><li>Una guía de instalación paso a paso</li><li>Una licencia personal para tu propio uso</li></ul></div>
 </div>
 </section>
 
 <section class="blk" id="buy">
-<h2>Cómo comprar</h2>
+<div class="buy-h rv"><h2>Cómo comprar</h2><div class="pill"><b class="gt">500 USDT</b><span>pago único · uso de por vida</span></div></div>
 <ol class="steps">
-<li class="glass"><span class="n">01</span><div><h3>Envía 500 USDT</h3><p>O 500 USDC, o el equivalente en ETH, a esta dirección en la red Ethereum (ERC20).</p>
+<li class="glass rv"><span class="n">01</span><div><h3>Envía 500 USDT</h3><p>O 500 USDC, o el equivalente en ETH, a esta dirección en la red Ethereum (ERC20).</p>
 <img class="qr" src="../img/qr-erc20.png" alt="QR code ERC20" width="168" height="168" loading="lazy">
 <div class="addr"><code id="addr">0x35a3392ad4a48fc233bb0e35eb75ed0c060806ad</code><button id="cpAddr" type="button">Copiar</button></div>
 <p class="warn">Solo en la red Ethereum (ERC20). Un envío por otra red (TRC20, BEP20, Bitcoin…) no se puede recuperar.</p></div></li>
-<li class="glass"><span class="n">02</span><div><h3>Envía tu comprobante de pago</h3><p>Envía el identificador de la transacción (hash) o una captura de pantalla, con el correo donde quieres recibir el indicador.</p>
+<li class="glass rv"><span class="n">02</span><div><h3>Envía tu comprobante de pago</h3><p>Envía el identificador de la transacción (hash) o una captura de pantalla, con el correo donde quieres recibir el indicador.</p>
 <a class="btn" href="mailto:elite.financial.academy.blynx@gmail.com?subject=ELITE%20FINANCE%20PRO%20%E2%80%93%20comprobante%20de%20pago&amp;body=Hola%3A%0A%0AAcabo%20de%20pagar%20500%20USDT%20por%20el%20indicador%20ELITE%20FINANCE%20PRO.%0A%0AIdentificador%20de%20la%20transacci%C3%B3n%20%28hash%29%3A%20%0ARed%3A%20Ethereum%20%28ERC20%29%0ACorreo%20para%20recibir%20el%20indicador%3A%20%0AIdioma%20preferido%3A%20espa%C3%B1ol%0A%0A%C2%A1Gracias%21">Enviar mi comprobante por correo</a>
 <p class="small" style="margin-top:10px">elite.financial.academy.blynx@gmail.com</p></div></li>
-<li class="glass"><span class="n">03</span><div><h3>Recibe el indicador</h3><p>En cuanto se confirme el pago, recibes el código fuente y la guía de instalación por correo.</p></div></li>
+<li class="glass rv"><span class="n">03</span><div><h3>Recibe el indicador</h3><p>En cuanto se confirme el pago, recibes el código fuente y la guía de instalación por correo.</p></div></li>
 </ol>
 </section>
 
 <section class="blk">
-<h2>Preguntas frecuentes</h2>
-<details><summary>¿Necesito un plan de pago de TradingView?</summary><p>No. El indicador funciona con el plan gratuito de TradingView y usa un solo espacio de indicador.</p></details><details><summary>¿En qué mercados y temporalidades?</summary><p>En cualquier mercado disponible en TradingView. El panel muestra cómo se ha comportado cada modelo en el mercado y la temporalidad que estás viendo, para decidir dónde usarlo.</p></details><details><summary>¿Es un robot que opera solo?</summary><p>No. Muestra señales y envía alertas; tú decides si tomas la operación y la abres tú mismo.</p></details><details><summary>¿Garantiza ganancias?</summary><p>No, ningún indicador puede hacerlo. El trading conlleva riesgo de pérdida y los resultados varían según los mercados y los periodos. Pruébalo primero en demo.</p></details><details><summary>Nunca he pagado con cripto, ¿cómo lo hago?</summary><p>Compra USDT en una plataforma como Binance y envíalo a la dirección de arriba, eligiendo bien la red Ethereum (ERC20).</p></details><details><summary>¿Puedo compartir el código?</summary><p>La licencia es personal: por favor, no compartas ni revendas el código.</p></details>
+<h2 class="rv">Preguntas frecuentes</h2>
+<div class="rv"><details><summary>¿Necesito un plan de pago de TradingView?</summary><p>No. El indicador funciona con el plan gratuito de TradingView y usa un solo espacio de indicador.</p></details><details><summary>¿En qué mercados y temporalidades?</summary><p>En cualquier mercado disponible en TradingView. El panel muestra cómo se ha comportado cada modelo en el mercado y la temporalidad que estás viendo, para decidir dónde usarlo.</p></details><details><summary>¿Es un robot que opera solo?</summary><p>No. Muestra señales y envía alertas; tú decides si tomas la operación y la abres tú mismo.</p></details><details><summary>¿Garantiza ganancias?</summary><p>No, ningún indicador puede hacerlo. El trading conlleva riesgo de pérdida y los resultados varían según los mercados y los periodos. Pruébalo primero en demo.</p></details><details><summary>Nunca he pagado con cripto, ¿cómo lo hago?</summary><p>Compra USDT en una plataforma como Binance y envíalo a la dirección de arriba, eligiendo bien la red Ethereum (ERC20).</p></details><details><summary>¿Puedo compartir el código?</summary><p>La licencia es personal: por favor, no compartas ni revendas el código.</p></details></div>
 </section>
+</div>
 </main>
+
+<div class="bar" id="bar"><div><b class="gt">500 USDT</b><span>pago único · uso de por vida</span></div><a class="btn sh" href="#buy">Comprar<span class="ar" aria-hidden="true">→</span></a></div>
 
 <footer><div class="wrap">
 <p>El trading conlleva riesgo de pérdida. ELITE FINANCE PRO es una herramienta de análisis educativa y no constituye asesoramiento financiero. Los resultados pasados, incluidos los backtests, no garantizan resultados futuros.</p>
@@ -314,6 +410,27 @@ details p{margin:10px 0 0}
 {
 const b=document.getElementById('cpAddr');
 b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('0x35a3392ad4a48fc233bb0e35eb75ed0c060806ad');b.textContent='Copiado';setTimeout(()=>{b.textContent='Copiar'},1500)}catch(e){}});
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches,IO='IntersectionObserver' in window;
+if(IO&&document.documentElement.classList.contains('js')){
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+const ch=document.querySelector('.chart');
+if(ch&&IO&&!R){
+let vis=true,last=Date.now();
+const play=()=>{ch.classList.remove('play');void ch.getBoundingClientRect();ch.classList.add('play');last=Date.now()};
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis&&Date.now()-last>4000)play();vis=v},{threshold:.3}).observe(ch);
+setInterval(()=>{if(vis&&!document.hidden&&Date.now()-last>12000)play()},1000);
+ch.closest('figure').addEventListener('mouseenter',()=>{if(Date.now()-last>4000)play()});
+}
+const v=document.querySelector('.phone video');
+if(v){if(R){v.removeAttribute('autoplay');v.pause();v.controls=true}else{v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{})}}
+const bar=document.getElementById('bar'),cta=document.querySelector('.hero .ctas'),buy=document.getElementById('buy');
+if(bar&&cta&&buy&&IO){
+let a=true,c=false;
+const bo=new IntersectionObserver(es=>{for(const e of es){if(e.target===buy)c=e.isIntersecting;else a=e.isIntersecting||e.boundingClientRect.top>0}bar.classList.toggle('on',!a&&!c)});
+bo.observe(cta);bo.observe(buy);
+}
 }
 </script>
 </body>

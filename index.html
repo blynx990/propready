@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090909'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='none' stroke='%23C9A45C' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--black:#090909;--black-2:#0e0e0d;--graphite:#242424;--graphite-2:#1a1a19;--gold:#C9A45C;--gold-l:#E6CF9A;--gold-d:#9C7A3C;--goldg:linear-gradient(135deg,#F1DFB2 0%,#C9A45C 48%,#9C7A3C 100%);--ivory:#F4F0E8;--ivory-2:rgba(244,240,232,.78);--mute:rgba(244,240,232,.6);--line:rgba(244,240,232,.10);--line-2:rgba(244,240,232,.16);--line-gold:rgba(201,164,92,.38);--err:#E39A8E;--serif:"Cormorant Garamond","Cardo",Georgia,"Times New Roman",serif;--sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--r:4px;--r2:6px;--pad:clamp(20px,4.5vw,56px)}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
@@ -226,6 +226,99 @@ footer .logo img{height:48px}
 footer .copy{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);color:var(--mute);max-width:none}
 @media(max-width:640px){.calc::before{inset:-20px -10px}}
 @media(max-width:520px){.glass{padding:20px 18px}.out{padding:16px 14px;gap:12px}.out>div+div{padding-left:12px}.pbar{padding-left:16px}.pbar b{font-size:16px}}
+
+/* ===== dynamic layer: motion, rounder shapes, bolder type ===== */
+:root{--r:12px;--r2:22px;--disp:"Sora",var(--sans);--gold-b:#FFE3A3}
+body::before{inset:-15%;animation:drift 28s ease-in-out infinite alternate;will-change:transform}
+body::after{content:"";position:fixed;z-index:-1;pointer-events:none;width:60vmax;height:60vmax;left:50%;top:40%;margin:-30vmax 0 0 -30vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(230,207,154,.09),rgba(201,164,92,.04) 55%,transparent);animation:orb 22s ease-in-out infinite alternate;will-change:transform}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-4%,3%,0) scale(1.06)}100%{transform:translate3d(3%,-2%,0) scale(1.03)}}
+@keyframes orb{0%{transform:translate3d(-30%,-20%,0)}100%{transform:translate3d(35%,25%,0)}}
+h1{font-size:clamp(44px,7vw,92px);font-weight:600;letter-spacing:-.015em;line-height:1}
+h2{font-weight:600}
+.shine{background:linear-gradient(100deg,var(--ivory) 0%,var(--ivory) 40%,var(--gold-b) 47%,var(--gold) 50%,var(--gold-b) 53%,var(--ivory) 60%,var(--ivory) 100%);background-size:260% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out infinite}
+.gshine{background:linear-gradient(100deg,#B08A45 0%,#E6CF9A 22%,#C9A45C 38%,#FFF1CC 50%,#C9A45C 62%,#E6CF9A 78%,#B08A45 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{0%{background-position:100% 0}65%,100%{background-position:0 0}}
+.btn{border-radius:999px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px -14px rgba(230,207,154,.75)}
+.ghost:hover{box-shadow:0 0 0 1px rgba(201,164,92,.25),0 16px 40px -20px rgba(201,164,92,.6)}
+.langs{border-radius:999px}
+.code button{border-radius:999px}
+.js .glass.rv{transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s}
+.glass{transition:border-color .4s,box-shadow .4s}
+.glass:hover{border-color:rgba(201,164,92,.3);box-shadow:0 50px 100px -60px rgba(0,0,0,.9),0 30px 90px -50px rgba(201,164,92,.4)}
+.price{transition:transform .35s,border-color .35s,background .35s}
+.price:hover{transform:translateY(-2px);border-color:var(--line-gold);background:rgba(201,164,92,.05)}
+#course .shell,#firm .shell,#broker .shell{transition:box-shadow .5s,border-color .5s}
+#course .shell:hover,#broker .shell:hover{box-shadow:0 70px 140px -60px rgba(230,207,154,.55)}
+#firm .shell:hover{border-color:var(--line-gold)}
+.stats b{font-weight:500}
+
+/* hero chips */
+.hchips{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:26px}
+.hchips .pill{margin:0;padding:7px 15px 7px 12px;gap:10px;border:1px solid var(--line);border-radius:999px;background:rgba(244,240,232,.03);letter-spacing:.14em;font-size:10.5px}
+.hchips .pill i{width:7px;height:7px;border-radius:50%;background:var(--gold-b);box-shadow:0 0 10px var(--gold);animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.ann{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:40px;padding:5px 16px 5px 5px;border:1px solid var(--line-gold);border-radius:999px;background:rgba(201,164,92,.08);color:var(--ivory);text-decoration:none;font:600 13px/1.3 var(--sans);transition:background .3s,border-color .3s,box-shadow .3s}
+.ann b{flex:none;padding:6px 10px;border-radius:999px;background:var(--goldg);color:#090909;font:800 10px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase}
+.ann::after{content:"\2192";color:var(--gold-l);transition:transform .3s}
+.ann:hover{color:var(--ivory);border-color:var(--gold);background:rgba(201,164,92,.14);box-shadow:0 12px 34px -16px rgba(230,207,154,.7)}
+.ann:hover::after{transform:translateX(4px)}
+
+/* nav badge */
+#indNav{display:inline-flex;align-items:center;gap:8px;color:var(--gold-l)}
+#indNav::before{content:attr(data-badge);order:2;padding:4px 7px;border-radius:999px;background:var(--goldg);color:#090909;font:800 8.5px/1 var(--disp);letter-spacing:.1em;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(230,207,154,.55)}60%{box-shadow:0 0 0 6px rgba(230,207,154,0)}}
+
+/* marquee */
+.mq{position:relative;overflow:hidden;border-block:1px solid var(--line-gold);background:linear-gradient(90deg,rgba(201,164,92,.10),rgba(201,164,92,.03) 50%,rgba(201,164,92,.10));padding-block:15px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq-t{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mq:hover .mq-t{animation-play-state:paused}
+.mq-g{display:flex;flex:none;align-items:center}
+.mq-g span{display:inline-flex;align-items:center;white-space:nowrap;font:700 13px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--ivory)}
+.mq-g span:nth-child(even){color:var(--gold-l)}
+.mq-g span::after{content:"";flex:none;width:7px;height:7px;margin-inline:24px;transform:rotate(45deg);background:var(--goldg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* indicator showcase */
+.ind{padding-block:clamp(48px,7vw,96px) clamp(24px,4vw,40px)}
+.ind .shell{position:relative;overflow:hidden;border-radius:var(--r2);padding:clamp(24px,4.5vw,60px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);grid-template-areas:"head vis" "body vis";gap:0 clamp(28px,5vw,72px);align-items:start;background:radial-gradient(620px 420px at 88% 35%,rgba(201,164,92,.2),transparent 70%),radial-gradient(520px 320px at 0% 100%,rgba(201,164,92,.08),transparent 70%),linear-gradient(180deg,#161511,#0a0a09);border:1px solid var(--line-gold);box-shadow:0 80px 160px -70px rgba(201,164,92,.5)}
+.ind .shell::before{content:"";position:absolute;left:0;top:0;height:2px;width:45%;background:linear-gradient(90deg,transparent,var(--gold-b),transparent);animation:sweep 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(230%)}}
+.ind-head{grid-area:head}.ind-body{grid-area:body}.ind-vis{grid-area:vis;align-self:center}
+.ind .kicker{display:flex;flex-wrap:wrap;gap:10px 14px}
+.newb{padding:5px 9px;border-radius:999px;background:var(--goldg);color:#090909;font:800 10px/1 var(--disp);letter-spacing:.12em}
+.ind-name{font:800 clamp(38px,5.4vw,70px)/1 var(--disp);letter-spacing:-.025em;margin-bottom:.35em}
+.ind-lead{font-size:clamp(16.5px,1.5vw,18.5px);color:var(--ivory-2)}
+.ifeat{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.ifeat li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(244,240,232,.025);transition:transform .35s ease,border-color .35s,box-shadow .35s,background .35s}
+.ifeat li:hover{transform:translateY(-4px);border-color:var(--line-gold);background:rgba(201,164,92,.06);box-shadow:0 22px 44px -26px rgba(230,207,154,.6)}
+.ifeat i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--goldg);color:#090909;font:800 12px/1 var(--disp);font-style:normal;box-shadow:0 8px 20px -8px rgba(201,164,92,.7)}
+.ifeat b{display:block;font:700 15px/1.3 var(--disp);color:var(--ivory);margin-bottom:4px}
+.ifeat span{display:block;font-size:14px;line-height:1.5;color:var(--mute)}
+.js .ind .shell.in .ifeat li{animation:up .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i) * 90ms + .25s)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line-gold);border-radius:999px;font:600 12.5px/1.3 var(--sans);color:var(--gold-l);background:rgba(201,164,92,.05)}
+.chips span::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold-b);box-shadow:0 0 8px var(--gold)}
+.ibuy{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.ibuy .cprice{margin:0 0 4px}
+.ibuy .ctas{margin-top:18px}
+.ibuy .note{margin:16px 0 0}
+.ind-vis{position:relative;display:grid;place-items:center;padding:28px 0}
+.ind-vis::before{content:"";position:absolute;left:50%;top:50%;width:min(440px,110%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(230,207,154,.32),rgba(201,164,92,.08) 60%,transparent);filter:blur(18px);animation:breathe 6s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{50%{opacity:.55}}
+.phone{position:relative;width:min(300px,100%);aspect-ratio:9/16;border-radius:40px;padding:9px;background:linear-gradient(160deg,#2c2822,#0c0c0b 42%,#1e1c17);box-shadow:0 0 0 1px rgba(230,207,154,.4),0 44px 90px -30px rgba(201,164,92,.6),inset 0 0 0 1px rgba(255,255,255,.07);animation:float 7s ease-in-out infinite}
+.phone::before{content:"";position:absolute;z-index:1;top:17px;left:50%;width:74px;height:20px;margin-left:-37px;border-radius:999px;background:#060606}
+.phone video{display:block;width:100%;height:100%;object-fit:cover;border-radius:31px;background:#0b0b0a}
+@keyframes float{50%{transform:translateY(-12px)}}
+.fchip{position:absolute;z-index:2;padding:9px 14px;border-radius:999px;font:700 12px/1 var(--disp);letter-spacing:.08em;white-space:nowrap;color:#090909;background:var(--goldg);box-shadow:0 14px 30px -10px rgba(201,164,92,.75);animation:bob 5s ease-in-out infinite}
+.fchip.dk{color:var(--gold-l);background:rgba(14,14,13,.86);border:1px solid var(--line-gold);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fchip.c1{top:13%;left:0}.fchip.c2{top:34%;right:0;animation-delay:-1.2s}.fchip.c3{bottom:30%;left:0;animation-delay:-2.5s}.fchip.c4{bottom:11%;right:0;animation-delay:-3.6s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media(max-width:860px){.ind .shell{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "vis" "body"}.ind-vis{padding:8px 0 24px}.phone{width:min(270px,78%)}}
+@media(max-width:640px){#indNav{order:-1}}
+@media(max-width:520px){.ind .kicker::before{display:none}.ifeat li{padding:14px}.mq-g span{font-size:12px}.mq-g span::after{margin-inline:18px}}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -234,7 +327,7 @@ footer .copy{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);c
 
 <header><div class="wrap">
 <div class="brand"><a class="logo" href="https://elite-finance-academy.elitefinance.workers.dev/" aria-label="The Elite Finance Academy"><img src="assets/img/logo.svg" alt="The Elite Finance Academy" width="116" height="40"></a><a class="sub" href="#top"><b>PropReady</b><span data-i="sub">Free tools</span></a></div>
-<nav><a href="#tools" data-i="nav_tools">Tools</a><a href="#firm" data-i="nav_firm">Prop firm</a><a href="#broker" data-i="nav_ex">Broker</a><a href="https://elite-finance-academy.elitefinance.workers.dev/register.html" data-i="nav_form">Academy</a><a href="indicator/" id="indNav" data-i="nav_ind">Indicator</a><a href="#guides" data-i="nav_g">Guides</a><a href="#faq" data-i="nav_faq">FAQ</a></nav>
+<nav><a href="#tools" data-i="nav_tools">Tools</a><a href="#firm" data-i="nav_firm">Prop firm</a><a href="#broker" data-i="nav_ex">Broker</a><a href="https://elite-finance-academy.elitefinance.workers.dev/register.html" data-i="nav_form">Academy</a><a href="indicator/" id="indNav" data-i="nav_ind" data-badge="NEW">Indicator</a><a href="#guides" data-i="nav_g">Guides</a><a href="#faq" data-i="nav_faq">FAQ</a></nav>
 <div class="langs" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="es">ES</button></div>
 <a class="btn hbtn" href="https://elite-finance-academy.elitefinance.workers.dev/register.html" data-i="h_btn">Academy</a>
 </div></header>
@@ -242,8 +335,8 @@ footer .copy{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);c
 <main id="top">
 <section class="wrap hero">
 <div class="rv">
-<div class="pill"><i></i><span data-i="badge">Free · No sign-up · EN / FR / ES</span></div>
-<h1 data-i="hero_t">Know your lot size before you click buy.</h1>
+<div class="hchips"><a class="ann" href="#indicator"><b data-i="ind_new">New</b><span data-i="ann">ELITE FINANCE PRO indicator</span></a><div class="pill"><i></i><span data-i="badge">Free · No sign-up · EN / FR / ES</span></div></div>
+<h1 class="shine" data-i="hero_t">Know your lot size before you click buy.</h1>
 <p data-i="hero_p">Free calculators for prop firm traders: position size, risk/reward and challenge odds. No sign-up.</p>
 <div class="ctas"><a class="btn" href="#sim" data-i="hero_cta">Test your challenge odds</a><a class="btn ghost" href="#firm" data-i="hero_cta2">See the offers</a></div>
 <div class="stats"><div><b>3</b><span data-i="st1">pro tools</span></div><div><b>3</b><span data-i="st2">languages</span></div><div><b class="gold">100%</b><span data-i="st3">free</span></div></div>
@@ -268,7 +361,37 @@ footer .copy{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);c
 </div>
 </section>
 
-<section class="band" id="course" style="padding-top:clamp(8px,2vw,20px)"><div class="wrap"><div class="shell rv">
+<div class="mq" aria-hidden="true"><div class="mq-t" id="mq"></div></div>
+
+<section class="ind" id="indicator"><div class="wrap"><div class="shell rv">
+<div class="ind-head">
+<span class="kicker"><b class="newb" data-i="ind_new">New</b><span data-i="ind_k">TradingView indicator</span></span>
+<h2 class="ind-name"><span class="gshine">ELITE FINANCE PRO</span></h2>
+<p class="ind-lead" data-i="ind_p">Market structure, read for you: fractals, BOS, CHoCH, order blocks and liquidity sweeps, plus signals that show their entry, stop loss and two targets on the chart.</p>
+</div>
+<div class="ind-vis">
+<div class="phone"><video id="indVid" src="videos/2026-12-15-indicateur-elite-finance-pro-v2.mp4#t=1.5" muted autoplay loop playsinline preload="metadata" aria-hidden="true" width="1080" height="1920"></video></div>
+<span class="fchip c1">BOS · CHoCH</span><span class="fchip dk c2">Order blocks</span><span class="fchip dk c3">SL + 2 TP</span><span class="fchip c4" data-i="fc_al">Alerts 24/7</span>
+</div>
+<div class="ind-body">
+<ul class="ifeat">
+<li style="--i:0"><i>01</i><div><b data-i="if1_t">SMC structure, drawn for you</b><span data-i="if1_p">Fractals, BOS and CHoCH appear automatically on your chart.</span></div></li>
+<li style="--i:1"><i>02</i><div><b data-i="if2_t">Order blocks and sweeps</b><span data-i="if2_p">Order blocks and liquidity sweeps highlighted as they form.</span></div></li>
+<li style="--i:2"><i>03</i><div><b data-i="if3_t">A plan with every signal</b><span data-i="if3_p">Entry, stop loss and 2 targets, right on the chart.</span></div></li>
+<li style="--i:3"><i>04</i><div><b data-i="if4_t">3 signal models</b><span data-i="if4_p">Three complementary models in one indicator.</span></div></li>
+<li style="--i:4"><i>05</i><div><b data-i="if5_t">Market filter</b><span data-i="if5_p">Steers clear of markets with no clear direction.</span></div></li>
+<li style="--i:5"><i>06</i><div><b data-i="if6_t">Alerts 24/7</b><span data-i="if6_p">TradingView alerts, even with your chart closed.</span></div></li>
+</ul>
+<div class="chips"><span data-i="ic1">Works on the free TradingView plan</span><span data-i="ic2">Clear panel</span><span data-i="ic3">Used every day by its creator</span></div>
+<div class="ibuy">
+<div class="cprice"><span class="gold">500 USDT</span><small data-i="ind_once">one-time payment</small></div>
+<div class="ctas"><a class="btn" id="indCta" href="indicator/" data-i="ind_cta">Discover the indicator</a><a class="btn ghost" id="indCta2" href="indicator/#features" data-i="ind_cta2">See what it shows</a></div>
+<p class="note" data-i="ind_risk">Trading involves a risk of loss. Educational tool, not financial advice.</p>
+</div>
+</div>
+</div></div></section>
+
+<section class="band" id="course"style="padding-top:clamp(8px,2vw,20px)"><div class="wrap"><div class="shell rv">
 <div>
 <img class="mark" src="assets/img/logo-mark.svg" alt="" width="60" height="60">
 <span class="kicker" data-i="c_k">The Elite Finance Academy</span>
@@ -431,6 +554,9 @@ Object.assign(T.es,{g_all:"Todas las guías →",nav_g:"Guías",k_g:"Aprende",g_
 Object.assign(T.en,{nav_ind:"Indicator"});
 Object.assign(T.fr,{nav_ind:"Indicateur"});
 Object.assign(T.es,{nav_ind:"Indicador"});
+Object.assign(T.en,{ind_new:"New",ann:"ELITE FINANCE PRO indicator",ind_k:"TradingView indicator",ind_p:"Market structure, read for you: fractals, BOS, CHoCH, order blocks and liquidity sweeps, plus signals that show their entry, stop loss and two targets on the chart.",fc_al:"Alerts 24/7",if1_t:"SMC structure, drawn for you",if1_p:"Fractals, BOS and CHoCH appear automatically on your chart.",if2_t:"Order blocks and sweeps",if2_p:"Order blocks and liquidity sweeps are highlighted as they form.",if3_t:"A plan with every signal",if3_p:"Entry, stop loss and 2 targets, right on the chart.",if4_t:"3 signal models",if4_p:"Three complementary models in one indicator.",if5_t:"Market filter",if5_p:"Keeps signals away from markets with no clear direction.",if6_t:"Alerts 24/7",if6_p:"TradingView alerts, even with your chart closed.",ic1:"Works on the free TradingView plan",ic2:"Clear panel",ic3:"Used every day by its creator",ind_once:"one-time payment",ind_cta:"Discover the indicator",ind_cta2:"See what it shows",ind_risk:"Trading involves a risk of loss. Educational tool, not financial advice.",mq:["BOS","CHoCH","Order blocks","Liquidity sweeps","SL + 2 TP","Alerts 24/7","3 signal models","Free TradingView plan"]});
+Object.assign(T.fr,{ind_new:"Nouveau",ann:"Indicateur ELITE FINANCE PRO",ind_k:"Indicateur TradingView",ind_p:"La structure du marché, lue pour vous : fractales, BOS, CHoCH, order blocks et sweeps de liquidité, et des signaux qui affichent leur entrée, leur stop loss et leurs deux objectifs sur le graphique.",fc_al:"Alertes 24/7",if1_t:"Structure SMC, tracée pour vous",if1_p:"Fractales, BOS et CHoCH apparaissent automatiquement sur votre graphique.",if2_t:"Order blocks et sweeps",if2_p:"Les order blocks et les sweeps de liquidité sont mis en évidence dès qu'ils se forment.",if3_t:"Un plan à chaque signal",if3_p:"Entrée, stop loss et 2 objectifs, directement sur le graphique.",if4_t:"3 modèles de signaux",if4_p:"Trois modèles complémentaires dans un seul indicateur.",if5_t:"Filtre de marché",if5_p:"Écarte les signaux quand le marché n'a pas de direction claire.",if6_t:"Alertes 24/7",if6_p:"Alertes TradingView, même graphique fermé.",ic1:"Fonctionne avec le plan gratuit de TradingView",ic2:"Panneau clair",ic3:"Utilisé au quotidien par son créateur",ind_once:"paiement unique",ind_cta:"Découvrir l'indicateur",ind_cta2:"Voir ce qu'il affiche",ind_risk:"Le trading comporte un risque de perte. Outil éducatif, pas un conseil financier.",mq:["BOS","CHoCH","Order blocks","Sweeps de liquidité","SL + 2 TP","Alertes 24/7","3 modèles de signaux","Plan TradingView gratuit"]});
+Object.assign(T.es,{ind_new:"Nuevo",ann:"Indicador ELITE FINANCE PRO",ind_k:"Indicador de TradingView",ind_p:"La estructura del mercado, leída por ti: fractales, BOS, CHoCH, order blocks y barridos de liquidez, y señales que muestran su entrada, su stop loss y sus dos objetivos en el gráfico.",fc_al:"Alertas 24/7",if1_t:"Estructura SMC, trazada por ti",if1_p:"Fractales, BOS y CHoCH aparecen automáticamente en tu gráfico.",if2_t:"Order blocks y barridos",if2_p:"Los order blocks y los barridos de liquidez se destacan en cuanto se forman.",if3_t:"Un plan en cada señal",if3_p:"Entrada, stop loss y 2 objetivos, directamente en el gráfico.",if4_t:"3 modelos de señales",if4_p:"Tres modelos complementarios en un solo indicador.",if5_t:"Filtro de mercado",if5_p:"Aparta las señales cuando el mercado no tiene una dirección clara.",if6_t:"Alertas 24/7",if6_p:"Alertas de TradingView, incluso con el gráfico cerrado.",ic1:"Funciona con el plan gratuito de TradingView",ic2:"Panel claro",ic3:"Usado a diario por su creador",ind_once:"pago único",ind_cta:"Descubrir el indicador",ind_cta2:"Ver lo que muestra",ind_risk:"El trading conlleva riesgo de pérdida. Herramienta educativa, no asesoramiento financiero.",mq:["BOS","CHoCH","Order blocks","Barridos de liquidez","SL + 2 TP","Alertas 24/7","3 modelos de señales","Plan gratuito de TradingView"]});
 const IL={en:'indicator/',fr:'indicator/fr.html',es:'indicator/es.html'};
 const GL={en:'guides/prop-challenge-risk-plan.html',fr:'guides/plan-de-risque-challenge.html',es:'guides/plan-de-riesgo-challenge.html'};
 Object.assign(T.en,{q4:"Which challenge should I start with?",a4:"Start small. A smaller account costs less and lets you learn the rules calmly. Once your plan works, scale up. Run your numbers in the simulator first.",q5:"Why use the code BLYNX?",a5:"It applies FundedNext's current promotion at checkout when one is running, and it supports PropReady so the tools stay free."});
@@ -518,6 +644,10 @@ function setLang(l){
   $('exMain').href=EXL[l]||EXL.en;
   $('gLink').href=GL[l];
   $('indNav').href=IL[l];
+  $('indNav').dataset.badge=T[l].ind_new;
+  $('indCta').href=IL[l];
+  $('indCta2').href=IL[l]+'#features';
+  {const g='<div class="mq-g">'+T[l].mq.concat(T[l].mq).map(x=>`<span>${x}</span>`).join('')+'</div>';$('mq').innerHTML=g+g;}
   $('g1l').innerHTML=T[l].g1l.map(x=>`<li>${x}</li>`).join('');
   $('exFx').href=`https://www.exnesspromo.com/${l}/fx-spreads/?partner_id=bckvt7upxd`;
 }
@@ -539,12 +669,19 @@ runSim();
 
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
 document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+
+const vid=$('indVid');
+if(vid){
+  const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(rm){vid.removeAttribute('autoplay');vid.pause();vid.controls=true}
+  else if('IntersectionObserver' in window){new IntersectionObserver(([e])=>{if(e.isIntersecting){const p=vid.play();if(p&&p.catch)p.catch(()=>{})}else vid.pause()},{threshold:.2}).observe(vid)}
+}
 }
 </script>
 <script>
 {const b=document.getElementById('pbar'),h=document.querySelector('.hero'),c=document.getElementById('course');let past=false,cin=false;
 const u=()=>{const on=past&&!cin;b.classList.toggle('on',on);b.setAttribute('aria-hidden',!on);b.tabIndex=on?0:-1};
-if('IntersectionObserver' in window){addEventListener('scroll',()=>{const p=scrollY>520;if(p!==past){past=p;u()}},{passive:true});new IntersectionObserver(([e])=>{cin=e.isIntersecting;u()},{threshold:.2}).observe(c)}}
+if('IntersectionObserver' in window){addEventListener('scroll',()=>{const p=scrollY>520;if(p!==past){past=p;u()}},{passive:true});const vis=new Set();const io2=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));cin=vis.size>0;u()},{threshold:.2});io2.observe(c);const ind=document.getElementById('indicator');if(ind)io2.observe(ind)}}
 </script>
 </body>
 </html>
