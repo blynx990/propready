@@ -1,17 +1,16 @@
-{"duration":15,"seed":37,"elements":[
-{"kind":"text","text":"MODULE 2.4 · ACADEMY","y":520,"size":56,"color":"vio","in":0.1,"out":4.6},
-{"kind":"text","text":"BOS ou CHoCH ?","y":700,"size":100,"in":0.3,"out":4.6},
-{"kind":"text","text":"La différence en 10 secondes","y":850,"size":62,"color":"mute","bold":false,"in":1.4,"out":4.6},
-{"kind":"gold","text":"BOS","y":620,"size":170,"in":4.8,"out":11.6},
-{"kind":"text","text":"Cassure dans le sens de la tendance","y":770,"size":50,"in":5.4,"out":11.6},
-{"kind":"text","text":"= la tendance continue","y":850,"size":50,"color":"mute","bold":false,"in":5.8,"out":11.6},
-{"kind":"gold","text":"CHoCH","y":1020,"size":170,"in":7.6,"out":11.6},
-{"kind":"text","text":"Première cassure contre la tendance","y":1170,"size":50,"in":8.2,"out":11.6},
-{"kind":"text","text":"= le marché peut changer de camp","y":1250,"size":50,"color":"mute","bold":false,"in":8.6,"out":11.6},
-{"kind":"text","text":"Le module complet","y":540,"size":80,"in":11.8},
-{"kind":"text","text":"est dans l'Academy","y":650,"size":80,"in":12.0},
-{"kind":"gold","text":"45 modules","y":820,"size":150,"in":12.2},
-{"kind":"text","text":"100 USDT · accès à vie · lien en bio","y":970,"size":50,"color":"mute","bold":false,"in":12.4},
-{"kind":"logo","brand":"efa","y":1130,"s":1.3,"in":12.6},
-{"kind":"text","text":"Structure · liquidité · risque","y":1280,"size":50,"color":"gold1","pill":true,"in":12.9}
-]}
+{"duration": 15, "seed": 37, "elements": [
+{"kind": "text", "text": "MODULE 2.4 · ACADEMY", "y": 520, "size": 56, "color": "vio", "in": 0.1, "out": 4.6},
+{"kind": "text", "text": "BOS ou CHoCH ?", "y": 700, "size": 100, "in": 0.3, "out": 4.6},
+{"kind": "text", "text": "La différence en 10 secondes", "y": 850, "size": 62, "color": "mute", "bold": false, "in": 1.4, "out": 4.6},
+{"kind": "gold", "text": "BOS", "y": 620, "size": 170, "in": 4.8, "out": 11.6},
+{"kind": "text", "text": "Cassure dans le sens de la tendance", "y": 770, "size": 50, "in": 5.4, "out": 11.6},
+{"kind": "text", "text": "= la tendance continue", "y": 850, "size": 50, "color": "mute", "bold": false, "in": 5.8, "out": 11.6},
+{"kind": "gold", "text": "CHoCH", "y": 1020, "size": 170, "in": 7.6, "out": 11.6},
+{"kind": "text", "text": "Première cassure contre la tendance", "y": 1170, "size": 50, "in": 8.2, "out": 11.6},
+{"kind": "text", "text": "= le marché peut changer de camp", "y": 1250, "size": 50, "color": "mute", "bold": false, "in": 8.6, "out": 11.6},
+{"kind": "text", "text": "Le module complet", "y": 540, "size": 80, "in": 11.8},
+{"kind": "text", "text": "est dans l'Academy", "y": 650, "size": 80, "in": 12.0},
+{"kind": "gold", "text": "45 modules", "y": 820, "size": 150, "in": 12.2},
+{"kind": "text", "text": "100 USDT · accès à vie · lien en bio", "y": 970, "size": 50, "color": "mute", "bold": false, "in": 12.4},
+{"kind": "logo", "brand": "efa", "y": 1130, "s": 1.3, "in": 12.6},
+{"kind": "text", "text": "Structure · liquidité · risque", "y": 1330, "size": 50, "color": "gold1", "pill": true, "in": 12.9}]}
