@@ -75,7 +75,8 @@ nav a:hover::after{transform:scaleX(1)}
 .langs button:hover{color:var(--ivory)}
 .langs button[aria-pressed=true]{background:var(--goldg);color:#090909}
 .hbtn{min-height:42px;padding:0 18px;font-size:11.5px}
-@media(max-width:1279px){nav{order:3;width:100%;border-top:1px solid var(--line)}header .wrap{padding-block:8px 0}}
+@media(min-width:1440px){nav{gap:4px 14px}nav a{letter-spacing:.05em;font-size:11px}header .wrap{gap:8px 16px}}
+@media(max-width:1439px){nav{order:3;width:100%;border-top:1px solid var(--line)}header .wrap{padding-block:8px 0}}
 @media(max-width:640px){
   html{scroll-padding-top:120px}
   header .wrap{gap:4px 12px;min-height:0;padding-block:10px 0}
@@ -320,6 +321,22 @@ h2{font-weight:600}
 @media(max-width:520px){.ind .kicker::before{display:none}.ifeat li{padding:14px}.mq-g span{font-size:12px}.mq-g span::after{margin-inline:18px}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* hero indicator spotlight */
+.hind{position:relative;display:flex;align-items:center;gap:16px;margin:26px 0 6px;padding:16px 18px;border-radius:20px;text-decoration:none;color:inherit;background:linear-gradient(135deg,rgba(201,164,92,.20),rgba(201,164,92,.05) 55%,rgba(20,18,14,.6));border:1px solid rgba(201,164,92,.55);box-shadow:0 20px 60px -30px rgba(201,164,92,.75);overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
+.hind::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,240,200,.22) 45%,transparent 60%);transform:translateX(-100%);animation:hindsw 4.5s ease-in-out infinite}
+.hind:hover{transform:translateY(-3px);box-shadow:0 26px 70px -28px rgba(201,164,92,.95)}
+.hind-ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#F1DFB2,#C9A45C 55%,#9C7A3C)}
+.hind-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.hind-tx small{font:700 10.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#E6CF9A}
+.hind-tx b{font:800 19px/1.15 "Sora",var(--sans);letter-spacing:.01em;color:#F4F0E8}
+.hind-tx span{font-size:14px;line-height:1.45;color:rgba(244,240,232,.78)}
+.hind-pr{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+.hind-pr b{font:800 18px/1 "Sora",var(--sans);color:#E6CF9A;white-space:nowrap}
+.hind-pr em{font:700 12px/1 var(--sans);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#090909;background:linear-gradient(135deg,#F1DFB2,#C9A45C);padding:8px 12px;border-radius:999px;white-space:nowrap}
+@keyframes hindsw{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+@media(max-width:520px){.hind{flex-wrap:wrap;gap:12px}.hind-pr{flex-direction:row;align-items:center;justify-content:space-between;width:100%}}
+@media (prefers-reduced-motion:reduce){.hind::after{animation:none;display:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -339,6 +356,7 @@ h2{font-weight:600}
 <h1 class="shine" data-i="hero_t">Know your lot size before you click buy.</h1>
 <p data-i="hero_p">Free calculators for prop firm traders: position size, risk/reward and challenge odds. No sign-up.</p>
 <div class="ctas"><a class="btn" href="#sim" data-i="hero_cta">Test your challenge odds</a><a class="btn ghost" href="#firm" data-i="hero_cta2">See the offers</a></div>
+<a class="hind" id="hInd" href="indicator/"><span class="hind-ic" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M6 30l8-9 6 5 8-12 6 6" fill="none" stroke="#090909" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hind-tx"><small data-i="hind_k">New · TradingView indicator</small><b>ELITE FINANCE PRO</b><span data-i="hind_p">A clear plan with every signal, nothing to draw by hand.</span></span><span class="hind-pr"><b>500 USDT</b><em data-i="hind_btn">Discover →</em></span></a>
 <div class="stats"><div><b>3</b><span data-i="st1">pro tools</span></div><div><b>3</b><span data-i="st2">languages</span></div><div><b class="gold">100%</b><span data-i="st3">free</span></div></div>
 </div>
 <div class="calc rv" id="ps">
@@ -367,7 +385,7 @@ h2{font-weight:600}
 <div class="ind-head">
 <span class="kicker"><b class="newb" data-i="ind_new">New</b><span data-i="ind_k">TradingView indicator</span></span>
 <h2 class="ind-name"><span class="gshine">ELITE FINANCE PRO</span></h2>
-<p class="ind-lead" data-i="ind_p">Market structure, read for you: fractals, BOS, CHoCH, order blocks and liquidity sweeps, plus signals that show their entry, stop loss and two targets on the chart.</p>
+<p class="ind-lead" data-i="ind_p">Stop drawing market structure by hand. ELITE FINANCE PRO reads the market for you and gives you a clear plan with every signal: entry, stop loss and two targets.</p>
 </div>
 <div class="ind-vis">
 <div class="phone"><video id="indVid" src="videos/2026-12-15-indicateur-elite-finance-pro-v2.mp4#t=1.5" muted autoplay loop playsinline preload="metadata" aria-hidden="true" width="1080" height="1920"></video></div>
@@ -375,14 +393,14 @@ h2{font-weight:600}
 </div>
 <div class="ind-body">
 <ul class="ifeat">
-<li style="--i:0"><i>01</i><div><b data-i="if1_t">SMC structure, drawn for you</b><span data-i="if1_p">Fractals, BOS and CHoCH appear automatically on your chart.</span></div></li>
-<li style="--i:1"><i>02</i><div><b data-i="if2_t">Order blocks and sweeps</b><span data-i="if2_p">Order blocks and liquidity sweeps highlighted as they form.</span></div></li>
-<li style="--i:2"><i>03</i><div><b data-i="if3_t">A plan with every signal</b><span data-i="if3_p">Entry, stop loss and 2 targets, right on the chart.</span></div></li>
-<li style="--i:3"><i>04</i><div><b data-i="if4_t">3 signal models</b><span data-i="if4_p">Three complementary models in one indicator.</span></div></li>
-<li style="--i:4"><i>05</i><div><b data-i="if5_t">Market filter</b><span data-i="if5_p">Steers clear of markets with no clear direction.</span></div></li>
-<li style="--i:5"><i>06</i><div><b data-i="if6_t">Alerts 24/7</b><span data-i="if6_p">TradingView alerts, even with your chart closed.</span></div></li>
+<li style="--i:0"><i>01</i><div><b data-i="if1_t">Save time</b><span data-i="if1_p">No more drawing structure by hand: key zones and breaks appear on their own.</span></div></li>
+<li style="--i:1"><i>02</i><div><b data-i="if2_t">A plan before every trade</b><span data-i="if2_p">Entry, stop loss and two targets come with the signal: you know your exit before you enter.</span></div></li>
+<li style="--i:2"><i>03</i><div><b data-i="if3_t">More discipline</b><span data-i="if3_p">A defined risk on every signal, ideal for respecting prop firm challenge rules.</span></div></li>
+<li style="--i:3"><i>04</i><div><b data-i="if4_t">Less noise</b><span data-i="if4_p">When the market has no clear direction, the indicator tells you to wait.</span></div></li>
+<li style="--i:4"><i>05</i><div><b data-i="if5_t">Never miss a setup</b><span data-i="if5_p">A TradingView alert with every signal, even with your chart closed.</span></div></li>
+<li style="--i:5"><i>06</i><div><b data-i="if6_t">Simple, no subscription</b><span data-i="if6_p">One payment, installed in two minutes, works on the free TradingView plan.</span></div></li>
 </ul>
-<div class="chips"><span data-i="ic1">Works on the free TradingView plan</span><span data-i="ic2">Clear panel</span><span data-i="ic3">Used every day by its creator</span></div>
+<div class="chips"><span data-i="ic1">Works on the free TradingView plan</span><span data-i="ic2">Everything at a glance</span><span data-i="ic3">Used every day by its creator</span></div>
 <div class="ibuy">
 <div class="cprice"><span class="gold">500 USDT</span><small data-i="ind_once">one-time payment</small></div>
 <div class="ctas"><a class="btn" id="indCta" href="indicator/" data-i="ind_cta">Discover the indicator</a><a class="btn ghost" id="indCta2" href="indicator/#features" data-i="ind_cta2">See what it shows</a></div>
@@ -554,9 +572,12 @@ Object.assign(T.es,{g_all:"Todas las guías →",nav_g:"Guías",k_g:"Aprende",g_
 Object.assign(T.en,{nav_ind:"Indicator"});
 Object.assign(T.fr,{nav_ind:"Indicateur"});
 Object.assign(T.es,{nav_ind:"Indicador"});
-Object.assign(T.en,{ind_new:"New",ann:"ELITE FINANCE PRO indicator",ind_k:"TradingView indicator",ind_p:"Market structure, read for you: fractals, BOS, CHoCH, order blocks and liquidity sweeps, plus signals that show their entry, stop loss and two targets on the chart.",fc_al:"Alerts 24/7",if1_t:"SMC structure, drawn for you",if1_p:"Fractals, BOS and CHoCH appear automatically on your chart.",if2_t:"Order blocks and sweeps",if2_p:"Order blocks and liquidity sweeps are highlighted as they form.",if3_t:"A plan with every signal",if3_p:"Entry, stop loss and 2 targets, right on the chart.",if4_t:"3 signal models",if4_p:"Three complementary models in one indicator.",if5_t:"Market filter",if5_p:"Keeps signals away from markets with no clear direction.",if6_t:"Alerts 24/7",if6_p:"TradingView alerts, even with your chart closed.",ic1:"Works on the free TradingView plan",ic2:"Clear panel",ic3:"Used every day by its creator",ind_once:"one-time payment",ind_cta:"Discover the indicator",ind_cta2:"See what it shows",ind_risk:"Trading involves a risk of loss. Educational tool, not financial advice.",mq:["BOS","CHoCH","Order blocks","Liquidity sweeps","SL + 2 TP","Alerts 24/7","3 signal models","Free TradingView plan"]});
-Object.assign(T.fr,{ind_new:"Nouveau",ann:"Indicateur ELITE FINANCE PRO",ind_k:"Indicateur TradingView",ind_p:"La structure du marché, lue pour vous : fractales, BOS, CHoCH, order blocks et sweeps de liquidité, et des signaux qui affichent leur entrée, leur stop loss et leurs deux objectifs sur le graphique.",fc_al:"Alertes 24/7",if1_t:"Structure SMC, tracée pour vous",if1_p:"Fractales, BOS et CHoCH apparaissent automatiquement sur votre graphique.",if2_t:"Order blocks et sweeps",if2_p:"Les order blocks et les sweeps de liquidité sont mis en évidence dès qu'ils se forment.",if3_t:"Un plan à chaque signal",if3_p:"Entrée, stop loss et 2 objectifs, directement sur le graphique.",if4_t:"3 modèles de signaux",if4_p:"Trois modèles complémentaires dans un seul indicateur.",if5_t:"Filtre de marché",if5_p:"Écarte les signaux quand le marché n'a pas de direction claire.",if6_t:"Alertes 24/7",if6_p:"Alertes TradingView, même graphique fermé.",ic1:"Fonctionne avec le plan gratuit de TradingView",ic2:"Panneau clair",ic3:"Utilisé au quotidien par son créateur",ind_once:"paiement unique",ind_cta:"Découvrir l'indicateur",ind_cta2:"Voir ce qu'il affiche",ind_risk:"Le trading comporte un risque de perte. Outil éducatif, pas un conseil financier.",mq:["BOS","CHoCH","Order blocks","Sweeps de liquidité","SL + 2 TP","Alertes 24/7","3 modèles de signaux","Plan TradingView gratuit"]});
-Object.assign(T.es,{ind_new:"Nuevo",ann:"Indicador ELITE FINANCE PRO",ind_k:"Indicador de TradingView",ind_p:"La estructura del mercado, leída por ti: fractales, BOS, CHoCH, order blocks y barridos de liquidez, y señales que muestran su entrada, su stop loss y sus dos objetivos en el gráfico.",fc_al:"Alertas 24/7",if1_t:"Estructura SMC, trazada por ti",if1_p:"Fractales, BOS y CHoCH aparecen automáticamente en tu gráfico.",if2_t:"Order blocks y barridos",if2_p:"Los order blocks y los barridos de liquidez se destacan en cuanto se forman.",if3_t:"Un plan en cada señal",if3_p:"Entrada, stop loss y 2 objetivos, directamente en el gráfico.",if4_t:"3 modelos de señales",if4_p:"Tres modelos complementarios en un solo indicador.",if5_t:"Filtro de mercado",if5_p:"Aparta las señales cuando el mercado no tiene una dirección clara.",if6_t:"Alertas 24/7",if6_p:"Alertas de TradingView, incluso con el gráfico cerrado.",ic1:"Funciona con el plan gratuito de TradingView",ic2:"Panel claro",ic3:"Usado a diario por su creador",ind_once:"pago único",ind_cta:"Descubrir el indicador",ind_cta2:"Ver lo que muestra",ind_risk:"El trading conlleva riesgo de pérdida. Herramienta educativa, no asesoramiento financiero.",mq:["BOS","CHoCH","Order blocks","Barridos de liquidez","SL + 2 TP","Alertas 24/7","3 modelos de señales","Plan gratuito de TradingView"]});
+Object.assign(T.en,{ind_new:"New",ann:"ELITE FINANCE PRO indicator",ind_k:"TradingView indicator",ind_p:"Stop drawing market structure by hand. ELITE FINANCE PRO reads the market for you and gives you a clear plan with every signal: entry, stop loss and two targets.",fc_al:"Alerts 24/7",if1_t:"Save time",if1_p:"No more drawing structure by hand: key zones and breaks appear on their own.",if2_t:"A plan before every trade",if2_p:"Entry, stop loss and two targets come with the signal: you know your exit before you enter.",if3_t:"More discipline",if3_p:"A defined risk on every signal, ideal for respecting prop firm challenge rules.",if4_t:"Less noise",if4_p:"When the market has no clear direction, the indicator tells you to wait.",if5_t:"Never miss a setup",if5_p:"A TradingView alert with every signal, even with your chart closed.",if6_t:"Simple, no subscription",if6_p:"One payment, installed in two minutes, works on the free TradingView plan.",ic1:"Works on the free TradingView plan",ic2:"Everything at a glance",ic3:"Used every day by its creator",ind_once:"one-time payment",ind_cta:"Discover the indicator",ind_cta2:"See what it shows",ind_risk:"Trading involves a risk of loss. Educational tool, not financial advice.",mq:["Save time", "A clear plan on every signal", "Nothing to draw by hand", "Alerts 24/7", "Less noise, more clarity", "Built for prop firm challenges", "Free TradingView plan", "Installed in 2 minutes"]});
+Object.assign(T.fr,{ind_new:"Nouveau",ann:"Indicateur ELITE FINANCE PRO",ind_k:"Indicateur TradingView",ind_p:"Arrêtez de tracer la structure du marché à la main. ELITE FINANCE PRO lit le marché pour vous et vous donne un plan clair à chaque signal : entrée, stop loss et deux objectifs.",fc_al:"Alertes 24/7",if1_t:"Gagnez du temps",if1_p:"Plus besoin de tracer la structure à la main : les zones clés et les cassures apparaissent toutes seules.",if2_t:"Un plan avant chaque trade",if2_p:"Entrée, stop loss et deux objectifs arrivent avec le signal : vous savez où sortir avant d'entrer.",if3_t:"Plus de discipline",if3_p:"Un risque défini à chaque signal, idéal pour respecter les règles d'un challenge prop firm.",if4_t:"Moins de bruit",if4_p:"Quand le marché n'a pas de direction claire, l'indicateur vous dit d'attendre.",if5_t:"Ne ratez plus un setup",if5_p:"Une alerte TradingView à chaque signal, même graphique fermé.",if6_t:"Simple, sans abonnement",if6_p:"Un seul paiement, installé en deux minutes, compatible avec le plan gratuit de TradingView.",ic1:"Fonctionne avec le plan gratuit de TradingView",ic2:"Tout en un coup d'œil",ic3:"Utilisé au quotidien par son créateur",ind_once:"paiement unique",ind_cta:"Découvrir l'indicateur",ind_cta2:"Voir ce qu'il affiche",ind_risk:"Le trading comporte un risque de perte. Outil éducatif, pas un conseil financier.",mq:["Gagnez du temps", "Un plan clair à chaque signal", "Rien à tracer à la main", "Alertes 24/7", "Moins de bruit, plus de clarté", "Pensé pour les challenges prop firm", "Plan TradingView gratuit", "Installé en 2 minutes"]});
+Object.assign(T.es,{ind_new:"Nuevo",ann:"Indicador ELITE FINANCE PRO",ind_k:"Indicador de TradingView",ind_p:"Deja de trazar la estructura del mercado a mano. ELITE FINANCE PRO lee el mercado por ti y te da un plan claro en cada señal: entrada, stop loss y dos objetivos.",fc_al:"Alertas 24/7",if1_t:"Ahorra tiempo",if1_p:"Ya no hace falta trazar la estructura a mano: las zonas clave y las rupturas aparecen solas.",if2_t:"Un plan antes de cada operación",if2_p:"Entrada, stop loss y dos objetivos llegan con la señal: sabes dónde salir antes de entrar.",if3_t:"Más disciplina",if3_p:"Un riesgo definido en cada señal, ideal para respetar las reglas de un challenge de prop firm.",if4_t:"Menos ruido",if4_p:"Cuando el mercado no tiene una dirección clara, el indicador te dice que esperes.",if5_t:"No te pierdas ningún setup",if5_p:"Una alerta de TradingView en cada señal, incluso con el gráfico cerrado.",if6_t:"Simple, sin suscripción",if6_p:"Un solo pago, se instala en dos minutos y funciona con el plan gratuito de TradingView.",ic1:"Funciona con el plan gratuito de TradingView",ic2:"Todo de un vistazo",ic3:"Usado a diario por su creador",ind_once:"pago único",ind_cta:"Descubrir el indicador",ind_cta2:"Ver lo que muestra",ind_risk:"El trading conlleva riesgo de pérdida. Herramienta educativa, no asesoramiento financiero.",mq:["Ahorra tiempo", "Un plan claro en cada señal", "Nada que trazar a mano", "Alertas 24/7", "Menos ruido, más claridad", "Pensado para challenges de prop firm", "Plan gratuito de TradingView", "Instalado en 2 minutos"]});
+Object.assign(T.en,{hind_k:"New · TradingView indicator",hind_p:"A clear plan with every signal, nothing to draw by hand.",hind_btn:"Discover →"});
+Object.assign(T.fr,{hind_k:"Nouveau · Indicateur TradingView",hind_p:"Un plan clair à chaque signal, sans rien tracer à la main.",hind_btn:"Découvrir →"});
+Object.assign(T.es,{hind_k:"Nuevo · Indicador de TradingView",hind_p:"Un plan claro en cada señal, sin trazar nada a mano.",hind_btn:"Descubrir →"});
 const IL={en:'indicator/',fr:'indicator/fr.html',es:'indicator/es.html'};
 const GL={en:'guides/prop-challenge-risk-plan.html',fr:'guides/plan-de-risque-challenge.html',es:'guides/plan-de-riesgo-challenge.html'};
 Object.assign(T.en,{q4:"Which challenge should I start with?",a4:"Start small. A smaller account costs less and lets you learn the rules calmly. Once your plan works, scale up. Run your numbers in the simulator first.",q5:"Why use the code BLYNX?",a5:"It applies FundedNext's current promotion at checkout when one is running, and it supports PropReady so the tools stay free."});
@@ -644,6 +665,7 @@ function setLang(l){
   $('exMain').href=EXL[l]||EXL.en;
   $('gLink').href=GL[l];
   $('indNav').href=IL[l];
+  $('hInd').href=IL[l];
   $('indNav').dataset.badge=T[l].ind_new;
   $('indCta').href=IL[l];
   $('indCta2').href=IL[l]+'#features';
