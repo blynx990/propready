@@ -214,17 +214,17 @@ def with_alpha(im, a):
 
 # ---------------------------------------------------------------- render
 def audio_args(spec, out):
-    here = os.path.dirname(os.path.abspath(__file__))
-    mdir = os.path.join(here, 'music')
+    """Original soundtrack + synced sound effects (tools/audio_efa.py); "music": "<file>.wav" forces a track."""
     m = spec.get('music')
-    tracks = sorted(f for f in os.listdir(mdir) if f.endswith('.wav')) if os.path.isdir(mdir) else []
-    if m and not os.path.isfile(m):
-        m = os.path.join(mdir, m if m.endswith('.wav') else m + '.wav')
-    if not m and tracks:
-        m = os.path.join(mdir, tracks[zlib.crc32(os.path.basename(out).encode()) % len(tracks)])
-    if m and os.path.isfile(m):
-        return ['-i', m, '-filter:a', f"volume=0.6,afade=t=out:st={spec['duration'] - 1.2}:d=1.2"]
-    return ['-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo']
+    if m and m.endswith('.wav'):
+        here = os.path.dirname(os.path.abspath(__file__))
+        path = m if os.path.isfile(m) else os.path.join(here, 'music', m)
+        return ['-i', path, '-filter:a', f"volume=0.6,afade=t=out:st={spec['duration'] - 1.2}:d=1.2"]
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import audio_efa
+    wav = out + '.audio.wav'
+    audio_efa.write_wav(audio_efa.soundtrack(spec), wav)
+    return ['-i', wav]
 
 
 def render(spec, out):
@@ -238,7 +238,7 @@ def render(spec, out):
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
                            '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', *audio_args(spec, out), '-shortest',
                            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p',
-                           '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+                           '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     n = int(dur * FPS)
     for i in range(n):
         t = i / FPS
@@ -333,6 +333,8 @@ def render(spec, out):
         ff.stdin.write(fr.convert('RGB').tobytes())
     ff.stdin.close()
     ff.wait()
+    if os.path.isfile(out + '.audio.wav'):
+        os.remove(out + '.audio.wav')
 
 
 if __name__ == '__main__':
