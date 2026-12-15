@@ -137,6 +137,12 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--gold);flex:none}
 details[open] summary::after{content:"–"}
 details p{margin:10px 0 0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:28px;background:var(--line);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}
+@media(min-width:560px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stats div{background:var(--black-2);padding:14px 14px 12px}
+.stats b{display:block;font:500 34px/1 var(--serif);color:var(--gold-l)}
+.stats span{display:block;margin-top:6px;font-size:12.5px;line-height:1.4;color:var(--mute)}
+.used{margin:14px 0 0;font:italic 500 18px/1.4 var(--serif);color:var(--gold-l)}
 .note{border-left:2px solid var(--gold);padding:4px 0 4px 18px}
 </style>
 </head>
@@ -155,6 +161,8 @@ details p{margin:10px 0 0}
 <p class="lead">La estructura del mercado, leída por ti: fractales, BOS, CHoCH, order blocks y barridos de liquidez, y señales que muestran su entrada, su stop loss y sus dos objetivos en cuanto aparecen.</p>
 <div class="price"><b>500 USDT</b><span>pago único · uso de por vida</span></div>
 <div class="ctas"><a class="btn" href="#buy">Comprar el indicador</a><a class="btn ghost" href="#features">Ver lo que muestra</a></div>
+<div class="stats"><div><b>3</b><span>modelos de señales</span></div><div><b>5</b><span>herramientas SMC en el gráfico</span></div><div><b>2</b><span>objetivos por señal</span></div><div><b>24/7</b><span>alertas, incluso con el gráfico cerrado</span></div></div>
+<p class="used">Usado a diario por su creador.</p>
 </div>
 <figure class="fig">
 <div class="glass">
@@ -259,7 +267,7 @@ details p{margin:10px 0 0}
 <rect x="326.2" y="339.2" width="48" height="17" rx="3" fill="#C9A45C"/><text x="350.2" y="351.2" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" font-weight="600" fill="#090909">Sweep</text>
 <rect x="398.9" y="191.3" width="76" height="19" rx="3" fill="#26A69A"/><text x="436.9" y="204.3" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10.5" font-weight="600" fill="#fff">S3 COMPRA</text>
 </svg>
-<div class="mock"><div style="color:var(--gold)">ELITE FINANCE PRO</div><div class="v" style="color:var(--gold)">XAUUSD · 15</div><div>Tendencia · nota compra / venta</div><div class="v up">ALCISTA · 5/6 · 1/6</div><div>Fuerza de la tendencia</div><div class="v up">ADX 27,4 · OK</div><div class="st">COMPRA EN CURSO</div><div>Estructura</div><div class="v up">alcista · CHoCH</div></div>
+<div class="mock"><div style="color:var(--gold)">ELITE FINANCE PRO</div><div class="v" style="color:var(--gold)">XAUUSD · 15</div><div>Tendencia</div><div class="v up">ALCISTA</div><div>Filtro de mercado</div><div class="v up">OK</div><div class="st">COMPRA EN CURSO</div><div>Estructura</div><div class="v up">alcista · CHoCH</div></div>
 </div>
 <figcaption>Ilustración de cómo se ve el indicador en un gráfico de TradingView.</figcaption>
 </figure>
@@ -267,7 +275,7 @@ details p{margin:10px 0 0}
 
 <section class="blk" id="features">
 <h2>Todo lo que muestra en tu gráfico</h2>
-<div class="grid"><article class="glass card"><span class="n">01</span><h3>Estructura SMC en directo</h3><p>Fractales, BOS y CHoCH se dibujan automáticamente a medida que el mercado forma sus swings.</p></article><article class="glass card"><span class="n">02</span><h3>Order blocks y barridos</h3><p>Los order blocks activos se quedan en el gráfico hasta que el precio los invalida. Los barridos de liquidez se marcan en cuanto ocurren.</p></article><article class="glass card"><span class="n">03</span><h3>Tres modelos de señales</h3><p>S1 retroceso en la tendencia, V2 ruptura con impulso, S3 barrido seguido de un CHoCH, inspirado en el modelo ICT.</p></article><article class="glass card"><span class="n">04</span><h3>Stop y objetivos en cada señal</h3><p>Stop loss detrás de la estructura, TP1 y TP2 en múltiplos del riesgo, stop a la entrada después del TP1.</p></article><article class="glass card"><span class="n">05</span><h3>Filtro anti-rango</h3><p>El ADX o la eficiencia de Kaufman mantienen las señales lejos de los mercados sin dirección clara.</p></article><article class="glass card"><span class="n">06</span><h3>Panel de seguimiento integrado</h3><p>Los resultados de cada modelo en R en el mercado que estás viendo, para ver dónde funciona cada uno.</p></article><article class="glass card"><span class="n">07</span><h3>Modelos que se ajustan</h3><p>Un modelo que no funciona en el mercado actual se desactiva automáticamente y vuelve si sus resultados mejoran.</p></article><article class="glass card"><span class="n">08</span><h3>Alertas y plan gratuito</h3><p>Cada alerta de TradingView incluye entrada, SL, TP1 y TP2. Funciona con el plan gratuito de TradingView.</p></article></div>
+<div class="grid"><article class="glass card"><span class="n">01</span><h3>Estructura SMC en directo</h3><p>Fractales, BOS y CHoCH aparecen automáticamente en tu gráfico.</p></article><article class="glass card"><span class="n">02</span><h3>Order blocks y barridos</h3><p>Las zonas clave y los barridos de liquidez se destacan en cuanto se forman.</p></article><article class="glass card"><span class="n">03</span><h3>Tres modelos de señales</h3><p>Tres modelos complementarios, pensados tanto para mercados en tendencia como para giros.</p></article><article class="glass card"><span class="n">04</span><h3>Un plan en cada señal</h3><p>Cada señal muestra su entrada, su stop loss y dos objetivos, directamente en el gráfico.</p></article><article class="glass card"><span class="n">05</span><h3>Filtro de mercado</h3><p>Un filtro integrado aparta las señales cuando el mercado no tiene una dirección clara.</p></article><article class="glass card"><span class="n">06</span><h3>Panel claro</h3><p>Tendencia, estado del mercado, señal en curso y seguimiento de resultados, de un vistazo.</p></article><article class="glass card"><span class="n">07</span><h3>Se adapta a cada mercado</h3><p>El indicador sigue sus propios resultados en el mercado que estás viendo y pone en pausa lo que no funciona ahí.</p></article><article class="glass card"><span class="n">08</span><h3>Alertas y plan gratuito</h3><p>Recibe cada señal como alerta de TradingView. Funciona con el plan gratuito de TradingView.</p></article></div>
 </section>
 
 <section class="blk">

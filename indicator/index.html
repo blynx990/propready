@@ -137,6 +137,12 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--gold);flex:none}
 details[open] summary::after{content:"–"}
 details p{margin:10px 0 0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:28px;background:var(--line);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}
+@media(min-width:560px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stats div{background:var(--black-2);padding:14px 14px 12px}
+.stats b{display:block;font:500 34px/1 var(--serif);color:var(--gold-l)}
+.stats span{display:block;margin-top:6px;font-size:12.5px;line-height:1.4;color:var(--mute)}
+.used{margin:14px 0 0;font:italic 500 18px/1.4 var(--serif);color:var(--gold-l)}
 .note{border-left:2px solid var(--gold);padding:4px 0 4px 18px}
 </style>
 </head>
@@ -155,6 +161,8 @@ details p{margin:10px 0 0}
 <p class="lead">Market structure, read for you: fractals, BOS, CHoCH, order blocks and liquidity sweeps, plus signals that show their entry, stop loss and two targets the moment they appear.</p>
 <div class="price"><b>500 USDT</b><span>one-time payment · lifetime use</span></div>
 <div class="ctas"><a class="btn" href="#buy">Buy the indicator</a><a class="btn ghost" href="#features">See what it shows</a></div>
+<div class="stats"><div><b>3</b><span>signal models</span></div><div><b>5</b><span>SMC tools on your chart</span></div><div><b>2</b><span>targets per signal</span></div><div><b>24/7</b><span>alerts, even with the chart closed</span></div></div>
+<p class="used">Used every day by its creator.</p>
 </div>
 <figure class="fig">
 <div class="glass">
@@ -259,7 +267,7 @@ details p{margin:10px 0 0}
 <rect x="326.2" y="339.2" width="48" height="17" rx="3" fill="#C9A45C"/><text x="350.2" y="351.2" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" font-weight="600" fill="#090909">Sweep</text>
 <rect x="398.9" y="191.3" width="76" height="19" rx="3" fill="#26A69A"/><text x="436.9" y="204.3" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10.5" font-weight="600" fill="#fff">S3 BUY</text>
 </svg>
-<div class="mock"><div style="color:var(--gold)">ELITE FINANCE PRO</div><div class="v" style="color:var(--gold)">XAUUSD · 15</div><div>Trend · buy / sell score</div><div class="v up">UP · 5/6 · 1/6</div><div>Trend strength</div><div class="v up">ADX 27.4 · OK</div><div class="st">BUY IN PROGRESS</div><div>Structure</div><div class="v up">bullish · CHoCH</div></div>
+<div class="mock"><div style="color:var(--gold)">ELITE FINANCE PRO</div><div class="v" style="color:var(--gold)">XAUUSD · 15</div><div>Trend</div><div class="v up">UP</div><div>Market filter</div><div class="v up">OK</div><div class="st">BUY IN PROGRESS</div><div>Structure</div><div class="v up">bullish · CHoCH</div></div>
 </div>
 <figcaption>Illustration of how the indicator looks on a TradingView chart.</figcaption>
 </figure>
@@ -267,7 +275,7 @@ details p{margin:10px 0 0}
 
 <section class="blk" id="features">
 <h2>Everything it puts on your chart</h2>
-<div class="grid"><article class="glass card"><span class="n">01</span><h3>SMC structure, drawn live</h3><p>Fractals, BOS and CHoCH are plotted automatically as the market builds its swings.</p></article><article class="glass card"><span class="n">02</span><h3>Order blocks and sweeps</h3><p>Active order blocks stay on the chart until price invalidates them. Liquidity sweeps are marked the moment they happen.</p></article><article class="glass card"><span class="n">03</span><h3>Three signal models</h3><p>S1 pullback to the trend, V2 breakout with momentum, S3 sweep followed by a CHoCH, inspired by the ICT model.</p></article><article class="glass card"><span class="n">04</span><h3>Stop and targets on every signal</h3><p>Stop loss behind the structure, TP1 and TP2 as multiples of the risk, stop moved to entry after TP1.</p></article><article class="glass card"><span class="n">05</span><h3>Range filter</h3><p>ADX or Kaufman efficiency keeps signals away from markets with no clear direction.</p></article><article class="glass card"><span class="n">06</span><h3>Built-in tracking panel</h3><p>Results per model in R on the market you are viewing, so you can see where each model works.</p></article><article class="glass card"><span class="n">07</span><h3>Self-adjusting models</h3><p>A model that is not working on the current market is switched off automatically, and comes back if its results improve.</p></article><article class="glass card"><span class="n">08</span><h3>Alerts and free plan</h3><p>Every TradingView alert includes entry, SL, TP1 and TP2. Works on the free TradingView plan.</p></article></div>
+<div class="grid"><article class="glass card"><span class="n">01</span><h3>SMC structure, drawn live</h3><p>Fractals, BOS and CHoCH appear automatically on your chart.</p></article><article class="glass card"><span class="n">02</span><h3>Order blocks and sweeps</h3><p>Key zones and liquidity sweeps are highlighted as they form.</p></article><article class="glass card"><span class="n">03</span><h3>Three signal models</h3><p>Three complementary models, built for trending markets as well as reversals.</p></article><article class="glass card"><span class="n">04</span><h3>A plan with every signal</h3><p>Each signal shows its entry, its stop loss and two targets, right on the chart.</p></article><article class="glass card"><span class="n">05</span><h3>Market filter</h3><p>A built-in filter keeps signals away from markets with no clear direction.</p></article><article class="glass card"><span class="n">06</span><h3>Clear panel</h3><p>Trend, market status, the signal in progress and your results, at a glance.</p></article><article class="glass card"><span class="n">07</span><h3>Adapts to each market</h3><p>The indicator tracks its own results on the market you are viewing and pauses what does not work there.</p></article><article class="glass card"><span class="n">08</span><h3>Alerts and free plan</h3><p>Receive every signal as a TradingView alert. Works on the free TradingView plan.</p></article></div>
 </section>
 
 <section class="blk">
