@@ -1,0 +1,15 @@
+{"duration":15,"seed":11,"elements":[
+{"kind":"text","text":"THE ELITE FINANCE ACADEMY","y":520,"size":54,"color":"vio","in":0.1,"out":4.6},
+{"kind":"text","text":"Passer un challenge,","y":690,"size":88,"in":0.3,"out":4.6},
+{"kind":"text","text":"ça s'apprend.","y":810,"size":88,"in":0.6,"out":4.6},
+{"kind":"text","text":"De zéro au niveau pro","y":1000,"size":58,"color":"mute","bold":false,"in":2.0,"out":4.6},
+{"kind":"gold","text":"45 modules","count":[0,45,"{:.0f} modules"],"y":700,"size":150,"in":4.8,"out":11.6},
+{"kind":"text","text":"6 académies · Prop Firm et Broker","y":880,"size":54,"color":"mute","bold":false,"in":5.4,"out":11.6},
+{"kind":"text","text":"Trading · risque · structure","y":1040,"size":62,"color":"vio","in":6.6,"out":11.6},
+{"kind":"text","text":"+ le Challenge Blueprint offert","y":1180,"size":62,"in":8.0,"out":11.6},
+{"kind":"text","text":"Accès à vie","y":540,"size":80,"in":11.8},
+{"kind":"gold","text":"100 USDT","y":720,"size":180,"in":12.0},
+{"kind":"text","text":"Paiement unique · lien en bio","y":880,"size":54,"color":"mute","bold":false,"in":12.3},
+{"kind":"logo","brand":"efa","y":1060,"s":1.3,"in":12.5},
+{"kind":"text","text":"Rejoins le groupe Telegram","y":1220,"size":52,"color":"gold1","pill":true,"in":12.9}
+]}

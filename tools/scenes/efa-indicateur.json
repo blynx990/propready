@@ -1,0 +1,16 @@
+{"duration":15,"seed":23,"elements":[
+{"kind":"text","text":"INDICATEUR TRADINGVIEW","y":520,"size":56,"color":"vio","in":0.1,"out":4.6},
+{"kind":"text","text":"BOS, CHoCH, OB, sweeps…","y":690,"size":70,"in":0.3,"out":4.6},
+{"kind":"text","text":"tracés pour toi.","y":810,"size":88,"in":0.6,"out":4.6},
+{"kind":"text","text":"En direct, sur ton graphique","y":1000,"size":56,"color":"mute","bold":false,"in":2.0,"out":4.6},
+{"kind":"text","text":"Chaque signal affiche","y":620,"size":72,"in":4.8,"out":11.6},
+{"kind":"gold","text":"SL + 2 TP","y":800,"size":170,"in":5.2,"out":11.6},
+{"kind":"text","text":"Entrée, stop et objectifs à l'écran","y":970,"size":52,"color":"mute","bold":false,"in":6.2,"out":11.6},
+{"kind":"text","text":"3 modèles de signaux","y":1110,"size":62,"color":"vio","in":7.4,"out":11.6},
+{"kind":"text","text":"Alertes 24/7, graphique fermé","y":1230,"size":62,"in":8.6,"out":11.6},
+{"kind":"text","text":"ELITE FINANCE PRO","y":540,"size":84,"in":11.8},
+{"kind":"gold","text":"500 USDT","y":720,"size":180,"in":12.0},
+{"kind":"text","text":"Paiement unique · lien en bio","y":880,"size":54,"color":"mute","bold":false,"in":12.3},
+{"kind":"logo","brand":"efa","y":1060,"s":1.3,"in":12.5},
+{"kind":"text","text":"Marche avec TradingView gratuit","y":1220,"size":50,"color":"gold1","pill":true,"in":12.9}
+]}

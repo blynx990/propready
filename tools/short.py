@@ -82,6 +82,19 @@ def logo(d, base, cx, cy, s=1.0):
     d.text((cx + 46 * s + w, cy), 'Ready', font=f, fill=(255, 214, 0), anchor='lm')
 
 
+def efa_logo(d, cx, cy, s=1.0):
+    """The Elite Finance Academy wordmark, centred on cx: gold diamond + ELITE FINANCE (ink) + ACADEMY (gold)."""
+    f = font(B, int(40 * s))
+    t1, t2 = 'ELITE FINANCE ', 'ACADEMY'
+    w1, w2 = d.textlength(t1, font=f), d.textlength(t2, font=f)
+    dw, gap = 46 * s, 22 * s
+    x0 = cx - (dw + gap + w1 + w2) / 2
+    mx = x0 + dw / 2
+    d.polygon([(mx, cy - 30 * s), (mx + 23 * s, cy), (mx, cy + 30 * s), (mx - 23 * s, cy)], fill=(255, 214, 0))
+    d.text((x0 + dw + gap, cy), t1, font=f, fill=INK, anchor='lm')
+    d.text((x0 + dw + gap + w1, cy), t2, font=f, fill=(255, 214, 0), anchor='lm')
+
+
 def audio_args(spec, out):
     """Background music: spec['music'] (track name or path) or a track picked from tools/music by file name."""
     import os, zlib
@@ -139,7 +152,10 @@ def render(spec, out):
                 fr.paste(layer, (0, dy), m)
             elif kind == 'logo':
                 lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-                logo(ImageDraw.Draw(lay), lay, x - 150, y, el.get('s', 1.0))
+                if el.get('brand') == 'efa':
+                    efa_logo(ImageDraw.Draw(lay), x, y, el.get('s', 1.0))
+                else:
+                    logo(ImageDraw.Draw(lay), lay, x - 150, y, el.get('s', 1.0))
                 if alpha < 1:
                     lay.putalpha(lay.split()[3].point(lambda v: int(v * alpha)))
                 fr.paste(lay, (0, 0), lay)

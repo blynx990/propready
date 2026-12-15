@@ -1,0 +1,233 @@
+{
+ "academy": "The Elite Finance Academy",
+ "price": "100 USDT, paiement unique, accès à vie",
+ "divisions": [
+  {
+   "division": "Prop Firm",
+   "academies": [
+    {
+     "id": 1,
+     "title": "Fondamentaux & industrie des Prop Firms",
+     "modules": [
+      {
+       "code": "1.1",
+       "title": "Comprendre l'industrie du prop trading"
+      },
+      {
+       "code": "1.2",
+       "title": "Capital personnel et capital évalué"
+      },
+      {
+       "code": "1.3",
+       "title": "Business model et sources de revenus"
+      },
+      {
+       "code": "1.4",
+       "title": "Challenges 1-Step, 2-Step et Instant Funding"
+      },
+      {
+       "code": "1.5",
+       "title": "Profit target, daily drawdown et maximum drawdown"
+      },
+      {
+       "code": "1.6",
+       "title": "Payouts, scaling et règles contractuelles"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "title": "Trading professionnel & gestion du risque",
+     "modules": [
+      {
+       "code": "2.1",
+       "title": "Fonctionnement des marchés : forex, indices, matières premières"
+      },
+      {
+       "code": "2.2",
+       "title": "Structure du marché : tendances, ranges et volatilité"
+      },
+      {
+       "code": "2.3",
+       "title": "Supports, résistances et zones de liquidité"
+      },
+      {
+       "code": "2.4",
+       "title": "Market Structure : BOS, CHoCH et Order Blocks"
+      },
+      {
+       "code": "2.5",
+       "title": "Price action et analyse multi-timeframe"
+      },
+      {
+       "code": "2.6",
+       "title": "Stratégies : breakout, pullback, reversal, trend following"
+      },
+      {
+       "code": "2.7",
+       "title": "Risk/reward, position sizing et gestion du drawdown"
+      },
+      {
+       "code": "2.8",
+       "title": "Psychologie, journal de trading et backtesting"
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "title": "Vente & développement commercial Prop Firm",
+     "modules": [
+      {
+       "code": "3.1",
+       "title": "Comprendre le profil du trader"
+      },
+      {
+       "code": "3.2",
+       "title": "Segmentation des prospects"
+      },
+      {
+       "code": "3.3",
+       "title": "Qualification et discovery"
+      },
+      {
+       "code": "3.4",
+       "title": "Présentation d'un challenge"
+      },
+      {
+       "code": "3.5",
+       "title": "Vendre par la valeur"
+      },
+      {
+       "code": "3.6",
+       "title": "Objections : prix, confiance, règles et payouts"
+      },
+      {
+       "code": "3.7",
+       "title": "Closing avancé"
+      },
+      {
+       "code": "3.8",
+       "title": "Rétention, fidélisation, CRM et performance"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "division": "Broker",
+   "academies": [
+    {
+     "id": 4,
+     "title": "Brokerage & marchés financiers",
+     "modules": [
+      {
+       "code": "4.1",
+       "title": "Qu'est-ce qu'un broker ?"
+      },
+      {
+       "code": "4.2",
+       "title": "Broker traditionnel et broker CFD"
+      },
+      {
+       "code": "4.3",
+       "title": "Forex, indices, actions, matières premières et crypto"
+      },
+      {
+       "code": "4.4",
+       "title": "Fonctionnement des paires de devises"
+      },
+      {
+       "code": "4.5",
+       "title": "Spread, commission, swap et slippage"
+      },
+      {
+       "code": "4.6",
+       "title": "Levier, marge et liquidation"
+      },
+      {
+       "code": "4.7",
+       "title": "Market maker, STP et ECN"
+      },
+      {
+       "code": "4.8",
+       "title": "Exécution des ordres et liquidité"
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "title": "Opérations broker & conformité",
+     "modules": [
+      {
+       "code": "5.1",
+       "title": "Ouverture et vérification de comptes"
+      },
+      {
+       "code": "5.2",
+       "title": "KYC et AML"
+      },
+      {
+       "code": "5.3",
+       "title": "Dépôts et retraits"
+      },
+      {
+       "code": "5.4",
+       "title": "MT4, MT5 et plateformes propriétaires"
+      },
+      {
+       "code": "5.5",
+       "title": "Back office et CRM"
+      },
+      {
+       "code": "5.6",
+       "title": "Réclamations, litiges et protection des clients"
+      },
+      {
+       "code": "5.7",
+       "title": "Réglementation, juridictions et conformité"
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "title": "Vente broker & gestion de clientèle",
+     "modules": [
+      {
+       "code": "6.1",
+       "title": "Acquisition et qualification"
+      },
+      {
+       "code": "6.2",
+       "title": "Analyse des besoins du client"
+      },
+      {
+       "code": "6.3",
+       "title": "Présentation des produits"
+      },
+      {
+       "code": "6.4",
+       "title": "Discovery et psychologie commerciale"
+      },
+      {
+       "code": "6.5",
+       "title": "Gestion des objections"
+      },
+      {
+       "code": "6.6",
+       "title": "Closing éthique"
+      },
+      {
+       "code": "6.7",
+       "title": "Account management et réactivation"
+      },
+      {
+       "code": "6.8",
+       "title": "Leadership d’équipe et KPI"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "modules_total": 45
+}
