@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trailing vs static drawdown: how your prop firm loss floor moves | PropReady</title>
+<meta name="description" content="Static and trailing drawdown explained simply: how each loss floor moves, what balance vs equity trailing changes, and how to size risk around it.">
+<link rel="canonical" href="https://blynx990.github.io/propready/guides/trailing-vs-static-drawdown.html">
+<link rel="alternate" hreflang="en" href="https://blynx990.github.io/propready/guides/trailing-vs-static-drawdown.html">
+<link rel="alternate" hreflang="fr" href="https://blynx990.github.io/propready/guides/drawdown-suiveur-vs-statique.html">
+<link rel="alternate" hreflang="es" href="https://blynx990.github.io/propready/guides/drawdown-dinamico-vs-estatico.html">
+<link rel="alternate" hreflang="x-default" href="https://blynx990.github.io/propready/guides/trailing-vs-static-drawdown.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Trailing vs static drawdown: how your prop firm loss floor moves">
+<meta property="og:description" content="Static and trailing drawdown explained simply: how each loss floor moves, what balance vs equity trailing changes, and how to size risk around it.">
+<meta property="og:image" content="https://blynx990.github.io/propready/img/og.jpg">
+<meta property="og:url" content="https://blynx990.github.io/propready/guides/trailing-vs-static-drawdown.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090909'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='none' stroke='%23C9A45C' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--black:#090909;--black-2:#0e0e0d;--graphite:#242424;--gold:#C9A45C;--gold-l:#E6CF9A;--gold-d:#9C7A3C;--goldg:linear-gradient(135deg,#F1DFB2 0%,#C9A45C 48%,#9C7A3C 100%);--ivory:#F4F0E8;--ivory-2:rgba(244,240,232,.78);--mute:rgba(244,240,232,.6);--line:rgba(244,240,232,.10);--line-2:rgba(244,240,232,.16);--line-gold:rgba(201,164,92,.38);--serif:"Cormorant Garamond","Cardo",Georgia,"Times New Roman",serif;--sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--r:4px;--r2:6px;--pad:clamp(20px,4.5vw,56px)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--ivory);font:17px/1.75 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 700px at 78% -12%,rgba(201,164,92,.12),transparent 62%),radial-gradient(900px 700px at -12% 38%,rgba(201,164,92,.05),transparent 60%),var(--black)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.005em;color:var(--ivory)}
+h1{font-size:clamp(40px,5.6vw,64px);margin:0 0 .45em}
+h2{font-size:clamp(28px,3.2vw,38px);margin:1.7em 0 .45em}
+p,li{color:var(--ivory-2)}
+a{color:var(--gold-l);text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--line-gold)}
+a:hover{color:var(--ivory);text-decoration-color:var(--gold)}
+strong{color:var(--ivory);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.glass{position:relative;background:linear-gradient(180deg,rgba(244,240,232,.04),rgba(244,240,232,.012)),var(--black-2);border:1px solid var(--line);border-radius:var(--r2);padding:clamp(22px,3.4vw,38px)}
+.glass::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.btn{min-height:50px;padding:0 26px;border:1px solid transparent;border-radius:var(--r);background:var(--goldg);color:#090909;font:600 12.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:transform .35s ease,box-shadow .35s ease}
+.btn:hover{color:#090909;transform:translateY(-1px);box-shadow:0 18px 40px -18px rgba(201,164,92,.7)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.78);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:80px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:16px;margin-inline-end:auto}
+.logo{display:flex;align-items:center;min-height:44px}
+.logo img{display:block;height:40px;width:auto}
+.sub{display:flex;flex-direction:column;justify-content:center;min-height:36px;padding-left:16px;border-left:1px solid var(--line-gold);font:600 10px/1.45 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);text-decoration:none;white-space:nowrap}
+.sub b{font-weight:600;color:var(--ivory)}
+.sub:hover{color:var(--ivory)}
+.langs{display:flex;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
+.langs a{min-height:40px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--mute);font:600 12px/1 var(--sans);letter-spacing:.12em;text-decoration:none}
+.langs a:hover{color:var(--ivory)}
+.langs a[aria-current]{background:var(--goldg);color:#090909}
+@media(max-width:560px){header .wrap{gap:6px 12px;padding-block:10px}.brand{flex-direction:column;align-items:flex-start;gap:2px}.brand{flex:1 1 0}.langs{flex:none}.sub{display:block;min-height:0;padding:0;border:0;font-size:9px;letter-spacing:.1em;white-space:normal}.sub b{color:var(--gold-l)}.sub span::before{content:" · "}}
+.art{display:grid;gap:clamp(28px,5vw,56px);grid-template-columns:minmax(0,1fr);max-width:780px;margin:0 auto;padding-block:clamp(40px,7vw,88px)}
+.crumb{font:600 11px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.crumb a{color:var(--gold);text-decoration:none}.crumb a:hover{color:var(--ivory)}
+.meta{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line-gold);border-radius:999px;color:var(--gold-l);font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:6px 0 26px}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.65;color:var(--ivory-2)}
+.check{list-style:none;padding:0;margin:1.2em 0 0;display:grid;border-top:1px solid var(--line)}
+.check li{display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}
+.check li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border:1px solid var(--line-gold);border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' stroke='%23E6CF9A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.cta{margin-top:16px;border-color:var(--line-gold);background:radial-gradient(500px 260px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);box-shadow:0 60px 120px -60px rgba(201,164,92,.4)}
+.cta h2{margin-top:0}
+.offer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-block:20px}
+.code{display:flex;align-items:center;gap:14px;border:1px dashed var(--line-gold);border-radius:var(--r);padding:5px 5px 5px 16px;background:rgba(0,0,0,.3);max-width:100%}
+.code span{font:600 10.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.code strong{flex:none;font:600 19px/1 var(--sans);letter-spacing:.14em;color:var(--gold-l)}
+.code button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:3px;background:var(--ivory);color:#090909;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.code button:hover{background:var(--gold-l)}
+.small{font-size:13px;color:var(--mute)}
+.acad{position:relative;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin:6px 0 10px;padding:20px 22px;border-radius:var(--r2);background:radial-gradient(400px 200px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);border:1px solid var(--line-gold)}
+.acad div{flex:1 1 260px}
+.acad b{display:block;font:500 23px/1.2 var(--serif);color:var(--ivory)}
+.acad p{margin:6px 0 0;font-size:15px;line-height:1.6}
+.acad .btn{min-height:44px;padding:0 18px;font-size:11.5px}
+footer{border-top:1px solid var(--line);padding-block:48px;background:linear-gradient(180deg,transparent,rgba(201,164,92,.03))}
+footer p{font-size:13px;max-width:90ch;color:var(--mute)}
+footer .copy{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);max-width:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.art ul:not(.check):not(.rows) li{margin:.45em 0}
+.ex{margin:1.2em 0}
+.ex h3{font-size:clamp(22px,2.4vw,26px);margin:0 0 .5em}
+.ex h3+.rows{margin-bottom:1.6em}
+.rows{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.rows:last-child{margin-bottom:0}
+.rows li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.rows li b{color:var(--ivory);font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><a class="logo" href="../"><img src="../assets/img/logo.svg" alt="The Elite Finance Academy" width="116" height="40"></a><a class="sub" href="../"><b>PropReady</b><span>Free tools</span></a></div>
+<nav class="langs" aria-label="Language"><a href="trailing-vs-static-drawdown.html" hreflang="en" aria-current="page">EN</a><a href="drawdown-suiveur-vs-statique.html" hreflang="fr">FR</a><a href="drawdown-dinamico-vs-estatico.html" hreflang="es">ES</a></nav>
+</div></header>
+
+<main class="wrap"><article class="art"><div>
+<div class="crumb"><a href="../">Home</a> / <a href="./">Guides</a></div>
+<h1 style="margin-top:18px">Trailing vs static drawdown: how your prop firm loss floor moves</h1>
+<div class="meta">7 min read</div>
+<p class="lead">Two prop firm accounts can both say "10% max loss" and still behave very differently. The difference is whether the loss floor stays put (static) or follows your progress upward (trailing). Once you know which one you have, you can plan around it with a single number each morning. Here is how both work, with a worked example you can reuse.</p>
+<aside class="acad"><div><b>The Elite Finance Academy</b><p>Go further: 6 academies, 45 modules and the Challenge Blueprint included. Lifetime access, 100 USDT.</p></div><a class="btn" href="https://elite-finance-academy.elitefinance.workers.dev/register.html">Join the Academy</a></aside>
+
+<h2>What "the floor" means</h2>
+<p>The max drawdown is easiest to picture as a floor: a balance or equity level the account must stay above. If the account touches it, the challenge or funded account usually ends. The rule only tells you how far below your starting point that floor sits. <strong>Static</strong> and <strong>trailing</strong> describe what the floor does after you start trading.</p>
+
+<h2>Static drawdown: a floor that never moves</h2>
+<p>With a static drawdown, the floor is set once from the starting balance and stays there for the life of the account. On a $50,000 account with a 6% max loss, the floor is $47,000 on day one and still $47,000 after a great month.</p>
+<ul>
+<li><strong>Easy to plan.</strong> Your room is simply your current balance (or equity) minus a fixed number.</li>
+<li><strong>Profits create a cushion.</strong> Every dollar you make widens the gap to the floor.</li>
+<li><strong>The calm habit:</strong> treat the early cushion as protection, not as permission to raise risk.</li>
+</ul>
+
+<h2>Trailing drawdown: a floor that follows your highs</h2>
+<p>With a trailing drawdown, the floor rises when the account makes a new high, keeping the same distance below that high. It never moves back down. Three details decide how it feels in practice, and they vary between firms and programs:</p>
+<ul>
+<li><strong>What it trails.</strong> Some accounts trail the closed balance, sometimes only at the end of the day. Others trail equity in real time, including open profits that have not been banked yet.</li>
+<li><strong>Whether it stops.</strong> On many accounts the floor stops rising once it reaches the starting balance (or another fixed level). From then on it behaves like a static floor.</li>
+<li><strong>When it updates.</strong> Intraday updates react to every tick; end-of-day updates only look at the closing value.</li>
+</ul>
+<p>Your account's rules page states which version applies. Read it once and write it in your journal in one sentence, for example: "Trails end-of-day balance, stops at $50,000."</p>
+
+<h2>A worked example</h2>
+<p>Take a $50,000 account with a 6% max loss ($3,000). These are illustrative numbers, not a specific firm's rules. We follow the same trades under three versions of the rule.</p>
+<div class="glass ex">
+<h3>Step 1: your closed balance reaches $51,200</h3>
+<ul class="rows">
+<li><span>Static floor</span><b>$47,000 · room $4,200</b></li>
+<li><span>Trailing floor (balance)</span><b>$51,200 − $3,000 = $48,200 · room $3,000</b></li>
+</ul>
+<h3>Step 2: a few losses bring the balance to $50,400</h3>
+<ul class="rows">
+<li><span>Static floor</span><b>$47,000 · room $3,400</b></li>
+<li><span>Trailing floor (balance)</span><b>stays $48,200 · room $2,200</b></li>
+</ul>
+<h3>Step 3: a fresh start on equity trailing</h3>
+<ul class="rows">
+<li><span>Open trade peaks at +$1,500</span><b>equity high $51,500</b></li>
+<li><span>Trade closes at +$200</span><b>balance $50,200</b></li>
+<li><span>Equity-trailing floor</span><b>$48,500 · room $1,700</b></li>
+<li><span>Balance-trailing floor</span><b>$47,200 · room $3,000</b></li>
+</ul>
+</div>
+<p>Step 3 is the one worth remembering: on equity trailing, a winning trade that gives back most of its gains can still lift the floor, even though you only banked $200. With a risk of $250 per trade, $3,000 of room absorbs twelve losses while $1,700 absorbs six. Both are workable, as long as you know which number is yours.</p>
+<p>Now imagine the closed balance later reaches $53,000. The trailing floor would be $50,000, the starting balance. If your account stops trailing there, the floor is locked at $50,000 from that day on, and you plan exactly as you would with a static rule.</p>
+
+<h2>How to plan around each type</h2>
+<ul>
+<li><strong>Measure room, not percentages.</strong> Each morning, write the distance from your current balance (or equity) to the floor. That is the only number that matters.</li>
+<li><strong>Size from that room.</strong> Divide it by the number of losses you want to be able to absorb, five to ten is a calm range, then turn the result into a lot size with the <a href="../#ps">position size calculator</a>.</li>
+<li><strong>On equity trailing, decide in advance what you do with open profits.</strong> A partial take-profit or a trailing stop you defined before entry keeps a big floating gain from quietly tightening your floor.</li>
+<li><strong>Keep targets realistic.</strong> Check that each setup still has a sensible reward for its risk with the <a href="../#tools">risk/reward calculator</a>.</li>
+<li><strong>Know your lock level.</strong> If the floor stops at the starting balance, reaching that point is a milestone: from there, planning becomes as simple as on a static account.</li>
+<li><strong>Test before you commit.</strong> Run your risk per trade against your limits in the <a href="../#sim">challenge simulator</a> to see how much room a normal losing streak uses.</li>
+</ul>
+<p>Remember that the max drawdown usually works alongside a daily loss limit. Your real room for the day is the smaller of the two distances, as explained in <a href="daily-vs-max-drawdown.html">daily drawdown vs max drawdown</a>.</p>
+
+<h2>Quick checklist</h2>
+<ul class="check">
+<li>I know whether my max drawdown is static or trailing.</li>
+<li>If trailing: I know whether it follows balance or equity, intraday or end of day.</li>
+<li>I know whether, and where, the floor stops rising.</li>
+<li>I wrote today's room: the distance from my account to the floor.</li>
+<li>My risk per trade leaves room for several losses in a row.</li>
+</ul>
+<p>Static or trailing, the floor is just a number you can see coming. Write it down, size from it, and the rule becomes part of your plan. For the full picture, read our <a href="prop-challenge-risk-plan.html">risk plan for prop firm challenges</a>, and always check the firm's current rules for your exact account.</p>
+
+<section class="glass cta">
+<h2>Ready to start a challenge?</h2>
+<p>Use code BLYNX at checkout on FundedNext.</p>
+<div class="offer">
+<div class="code"><span>Promo code</span><strong>BLYNX</strong><button id="cp" type="button">Copy</button></div>
+<a class="btn" href="https://fundednext.com/?fpr=BLYNX" rel="sponsored noopener" target="_blank">Visit FundedNext</a>
+</div>
+<p class="small">Affiliate link: we may earn a commission at no extra cost to you.</p>
+</section>
+</div></article></main>
+
+<footer><div class="wrap">
+<p>Trading involves a risk of loss. Prop firm challenges are paid evaluations. Content on PropReady is educational and is not financial advice.</p>
+<p>PropReady is an independent site and is not owned by any prop firm or broker.</p>
+<p class="copy">© 2026 The Elite Finance Academy · PropReady</p>
+</div></footer>
+<script>
+{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('BLYNX');b.textContent='Copied';setTimeout(()=>{b.textContent='Copy'},1500)}catch(e){}});
+}
+</script>
+</body>
+</html>

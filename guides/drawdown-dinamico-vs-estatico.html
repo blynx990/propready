@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawdown dinámico vs estático: cómo se mueve tu suelo de pérdida | PropReady</title>
+<meta name="description" content="Drawdown estático y dinámico (trailing) explicados de forma sencilla: cómo se mueve cada suelo, balance o equity, y cómo calcular tu riesgo.">
+<link rel="canonical" href="https://blynx990.github.io/propready/guides/drawdown-dinamico-vs-estatico.html">
+<link rel="alternate" hreflang="en" href="https://blynx990.github.io/propready/guides/trailing-vs-static-drawdown.html">
+<link rel="alternate" hreflang="fr" href="https://blynx990.github.io/propready/guides/drawdown-suiveur-vs-statique.html">
+<link rel="alternate" hreflang="es" href="https://blynx990.github.io/propready/guides/drawdown-dinamico-vs-estatico.html">
+<link rel="alternate" hreflang="x-default" href="https://blynx990.github.io/propready/guides/trailing-vs-static-drawdown.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Drawdown dinámico vs estático: cómo se mueve tu suelo de pérdida">
+<meta property="og:description" content="Drawdown estático y dinámico (trailing) explicados de forma sencilla: cómo se mueve cada suelo, balance o equity, y cómo calcular tu riesgo.">
+<meta property="og:image" content="https://blynx990.github.io/propready/img/og.jpg">
+<meta property="og:url" content="https://blynx990.github.io/propready/guides/drawdown-dinamico-vs-estatico.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090909'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='none' stroke='%23C9A45C' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--black:#090909;--black-2:#0e0e0d;--graphite:#242424;--gold:#C9A45C;--gold-l:#E6CF9A;--gold-d:#9C7A3C;--goldg:linear-gradient(135deg,#F1DFB2 0%,#C9A45C 48%,#9C7A3C 100%);--ivory:#F4F0E8;--ivory-2:rgba(244,240,232,.78);--mute:rgba(244,240,232,.6);--line:rgba(244,240,232,.10);--line-2:rgba(244,240,232,.16);--line-gold:rgba(201,164,92,.38);--serif:"Cormorant Garamond","Cardo",Georgia,"Times New Roman",serif;--sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--r:4px;--r2:6px;--pad:clamp(20px,4.5vw,56px)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--ivory);font:17px/1.75 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 700px at 78% -12%,rgba(201,164,92,.12),transparent 62%),radial-gradient(900px 700px at -12% 38%,rgba(201,164,92,.05),transparent 60%),var(--black)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.005em;color:var(--ivory)}
+h1{font-size:clamp(40px,5.6vw,64px);margin:0 0 .45em}
+h2{font-size:clamp(28px,3.2vw,38px);margin:1.7em 0 .45em}
+p,li{color:var(--ivory-2)}
+a{color:var(--gold-l);text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--line-gold)}
+a:hover{color:var(--ivory);text-decoration-color:var(--gold)}
+strong{color:var(--ivory);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.glass{position:relative;background:linear-gradient(180deg,rgba(244,240,232,.04),rgba(244,240,232,.012)),var(--black-2);border:1px solid var(--line);border-radius:var(--r2);padding:clamp(22px,3.4vw,38px)}
+.glass::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.btn{min-height:50px;padding:0 26px;border:1px solid transparent;border-radius:var(--r);background:var(--goldg);color:#090909;font:600 12.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:transform .35s ease,box-shadow .35s ease}
+.btn:hover{color:#090909;transform:translateY(-1px);box-shadow:0 18px 40px -18px rgba(201,164,92,.7)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.78);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:80px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:16px;margin-inline-end:auto}
+.logo{display:flex;align-items:center;min-height:44px}
+.logo img{display:block;height:40px;width:auto}
+.sub{display:flex;flex-direction:column;justify-content:center;min-height:36px;padding-left:16px;border-left:1px solid var(--line-gold);font:600 10px/1.45 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);text-decoration:none;white-space:nowrap}
+.sub b{font-weight:600;color:var(--ivory)}
+.sub:hover{color:var(--ivory)}
+.langs{display:flex;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
+.langs a{min-height:40px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--mute);font:600 12px/1 var(--sans);letter-spacing:.12em;text-decoration:none}
+.langs a:hover{color:var(--ivory)}
+.langs a[aria-current]{background:var(--goldg);color:#090909}
+@media(max-width:560px){header .wrap{gap:6px 12px;padding-block:10px}.brand{flex-direction:column;align-items:flex-start;gap:2px}.brand{flex:1 1 0}.langs{flex:none}.sub{display:block;min-height:0;padding:0;border:0;font-size:9px;letter-spacing:.1em;white-space:normal}.sub b{color:var(--gold-l)}.sub span::before{content:" · "}}
+.art{display:grid;gap:clamp(28px,5vw,56px);grid-template-columns:minmax(0,1fr);max-width:780px;margin:0 auto;padding-block:clamp(40px,7vw,88px)}
+.crumb{font:600 11px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.crumb a{color:var(--gold);text-decoration:none}.crumb a:hover{color:var(--ivory)}
+.meta{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line-gold);border-radius:999px;color:var(--gold-l);font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:6px 0 26px}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.65;color:var(--ivory-2)}
+.check{list-style:none;padding:0;margin:1.2em 0 0;display:grid;border-top:1px solid var(--line)}
+.check li{display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}
+.check li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border:1px solid var(--line-gold);border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' stroke='%23E6CF9A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.cta{margin-top:16px;border-color:var(--line-gold);background:radial-gradient(500px 260px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);box-shadow:0 60px 120px -60px rgba(201,164,92,.4)}
+.cta h2{margin-top:0}
+.offer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-block:20px}
+.code{display:flex;align-items:center;gap:14px;border:1px dashed var(--line-gold);border-radius:var(--r);padding:5px 5px 5px 16px;background:rgba(0,0,0,.3);max-width:100%}
+.code span{font:600 10.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.code strong{flex:none;font:600 19px/1 var(--sans);letter-spacing:.14em;color:var(--gold-l)}
+.code button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:3px;background:var(--ivory);color:#090909;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.code button:hover{background:var(--gold-l)}
+.small{font-size:13px;color:var(--mute)}
+.acad{position:relative;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin:6px 0 10px;padding:20px 22px;border-radius:var(--r2);background:radial-gradient(400px 200px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);border:1px solid var(--line-gold)}
+.acad div{flex:1 1 260px}
+.acad b{display:block;font:500 23px/1.2 var(--serif);color:var(--ivory)}
+.acad p{margin:6px 0 0;font-size:15px;line-height:1.6}
+.acad .btn{min-height:44px;padding:0 18px;font-size:11.5px}
+footer{border-top:1px solid var(--line);padding-block:48px;background:linear-gradient(180deg,transparent,rgba(201,164,92,.03))}
+footer p{font-size:13px;max-width:90ch;color:var(--mute)}
+footer .copy{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);max-width:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.art ul:not(.check):not(.rows) li{margin:.45em 0}
+.ex{margin:1.2em 0}
+.ex h3{font-size:clamp(22px,2.4vw,26px);margin:0 0 .5em}
+.ex h3+.rows{margin-bottom:1.6em}
+.rows{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.rows:last-child{margin-bottom:0}
+.rows li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.rows li b{color:var(--ivory);font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><a class="logo" href="../"><img src="../assets/img/logo.svg" alt="The Elite Finance Academy" width="116" height="40"></a><a class="sub" href="../"><b>PropReady</b><span>Herramientas gratis</span></a></div>
+<nav class="langs" aria-label="Language"><a href="trailing-vs-static-drawdown.html" hreflang="en">EN</a><a href="drawdown-suiveur-vs-statique.html" hreflang="fr">FR</a><a href="drawdown-dinamico-vs-estatico.html" hreflang="es" aria-current="page">ES</a></nav>
+</div></header>
+
+<main class="wrap"><article class="art"><div>
+<div class="crumb"><a href="../">Inicio</a> / <a href="./">Guías</a></div>
+<h1 style="margin-top:18px">Drawdown dinámico vs estático: cómo se mueve tu suelo de pérdida</h1>
+<div class="meta">7 min de lectura</div>
+<p class="lead">Dos cuentas de prop firm pueden anunciar la misma «pérdida máxima del 10 %» y comportarse de forma muy distinta. La diferencia está en si el suelo de pérdida se queda quieto (drawdown estático) o sigue tu progreso hacia arriba (drawdown dinámico, o <em>trailing</em>). Cuando sabes cuál tiene tu cuenta, te basta un solo número cada mañana para planificar. Así funcionan los dos, con un ejemplo numérico que puedes reutilizar.</p>
+<aside class="acad"><div><b>The Elite Finance Academy</b><p>Ve más allá: 6 academias, 45 módulos y el Challenge Blueprint de regalo. Acceso de por vida, 100 USDT.</p></div><a class="btn" href="https://elite-finance-academy.elitefinance.workers.dev/register.html">Unirme a la Academy</a></aside>
+
+<h2>Qué es «el suelo»</h2>
+<p>El drawdown máximo se entiende mejor como un suelo: un nivel de balance o de equity por encima del cual debe mantenerse la cuenta. Si lo toca, el challenge o la cuenta fondeada suele terminar. La regla te dice a qué distancia de tu punto de partida está ese suelo. <strong>Estático</strong> y <strong>dinámico</strong> describen lo que hace ese suelo una vez que empiezas a operar.</p>
+
+<h2>Drawdown estático: un suelo que nunca se mueve</h2>
+<p>Con un drawdown estático, el suelo se fija una sola vez a partir del balance inicial y se queda ahí durante toda la vida de la cuenta. En una cuenta de 50.000 $ con una pérdida máxima del 6 %, el suelo está en 47.000 $ el primer día y sigue en 47.000 $ después de un gran mes.</p>
+<ul>
+<li><strong>Fácil de planificar.</strong> Tu margen es tu balance (o equity) actual menos una cifra fija.</li>
+<li><strong>Las ganancias crean un colchón.</strong> Cada dólar que ganas te aleja del suelo.</li>
+<li><strong>El buen hábito:</strong> ver ese colchón como protección, no como permiso para subir el riesgo.</li>
+</ul>
+
+<h2>Drawdown dinámico: un suelo que sigue tus máximos</h2>
+<p>Con un drawdown dinámico, el suelo sube cada vez que la cuenta marca un nuevo máximo y mantiene la misma distancia por debajo de él. Nunca vuelve a bajar. En la práctica, tres detalles marcan la diferencia, y cambian según la prop firm y el programa:</p>
+<ul>
+<li><strong>Qué sigue.</strong> Algunas cuentas siguen el balance cerrado, a veces solo al final del día. Otras siguen la equity en tiempo real, incluidas las ganancias abiertas que aún no has cobrado.</li>
+<li><strong>Si se detiene.</strong> En muchas cuentas el suelo deja de subir cuando llega al balance inicial (u otro nivel fijo). A partir de ahí se comporta como un suelo estático.</li>
+<li><strong>Cuándo se actualiza.</strong> En intradía reacciona a cada movimiento; al final del día solo mira el valor de cierre.</li>
+</ul>
+<p>La página de reglas de tu cuenta indica qué versión se aplica. Léela una vez y resúmela en una frase en tu diario, por ejemplo: «Sigue el balance de cierre diario, se detiene en 50.000 $».</p>
+
+<h2>Un ejemplo con números</h2>
+<p>Tomemos una cuenta de 50.000 $ con una pérdida máxima del 6 % (3.000 $). Son cifras ilustrativas, no las reglas de una prop firm concreta. Seguimos las mismas operaciones con tres versiones de la regla.</p>
+<div class="glass ex">
+<h3>Paso 1: tu balance cerrado llega a 51.200 $</h3>
+<ul class="rows">
+<li><span>Suelo estático</span><b>47.000 $ · margen 4.200 $</b></li>
+<li><span>Suelo dinámico (balance)</span><b>51.200 $ − 3.000 $ = 48.200 $ · margen 3.000 $</b></li>
+</ul>
+<h3>Paso 2: unas pérdidas dejan el balance en 50.400 $</h3>
+<ul class="rows">
+<li><span>Suelo estático</span><b>47.000 $ · margen 3.400 $</b></li>
+<li><span>Suelo dinámico (balance)</span><b>sigue en 48.200 $ · margen 2.200 $</b></li>
+</ul>
+<h3>Paso 3: empezando de nuevo, con seguimiento de la equity</h3>
+<ul class="rows">
+<li><span>Una operación abierta llega a +1.500 $</span><b>máximo de equity 51.500 $</b></li>
+<li><span>La operación se cierra en +200 $</span><b>balance 50.200 $</b></li>
+<li><span>Suelo dinámico (equity)</span><b>48.500 $ · margen 1.700 $</b></li>
+<li><span>Suelo dinámico (balance)</span><b>47.200 $ · margen 3.000 $</b></li>
+</ul>
+</div>
+<p>El paso 3 es el que conviene recordar: si el suelo sigue la equity, una operación ganadora que devuelve casi todo lo ganado puede subir el suelo igualmente, aunque solo hayas cobrado 200 $. Con un riesgo de 250 $ por operación, 3.000 $ de margen aguantan doce pérdidas y 1.700 $ aguantan seis. Las dos situaciones son manejables, siempre que sepas cuál es la tuya.</p>
+<p>Imagina ahora que más adelante el balance cerrado llega a 53.000 $. El suelo dinámico quedaría en 50.000 $, el balance inicial. Si tu cuenta deja de seguir en ese punto, el suelo queda fijado en 50.000 $ desde ese día y planificas igual que con una regla estática.</p>
+
+<h2>Cómo planificar con cada tipo</h2>
+<ul>
+<li><strong>Piensa en margen, no en porcentajes.</strong> Cada mañana, anota la distancia entre tu balance (o equity) y el suelo. Es el único número que importa.</li>
+<li><strong>Calcula el riesgo a partir de ese margen.</strong> Divídelo entre el número de pérdidas que quieras poder aguantar (de cinco a diez es un rango tranquilo) y convierte el resultado en lotaje con la <a href="../#ps">calculadora de tamaño de posición</a>.</li>
+<li><strong>Si el suelo sigue la equity, decide de antemano qué harás con las ganancias abiertas.</strong> Un cierre parcial o un stop dinámico definido antes de entrar evita que una gran ganancia flotante apriete el suelo sin que te des cuenta.</li>
+<li><strong>Mantén objetivos realistas.</strong> Comprueba que cada setup tiene una relación beneficio/riesgo razonable con la <a href="../#tools">calculadora de riesgo/beneficio</a>.</li>
+<li><strong>Conoce tu nivel de bloqueo.</strong> Si el suelo se detiene en el balance inicial, llegar ahí es un hito: desde ese momento, planificar es tan sencillo como en una cuenta estática.</li>
+<li><strong>Prueba antes de lanzarte.</strong> Contrasta tu riesgo por operación con tus límites en el <a href="../#sim">simulador de challenge</a> para ver cuánto margen consume una racha de pérdidas normal.</li>
+</ul>
+<p>Recuerda que el drawdown máximo suele convivir con un límite de pérdida diaria. Tu margen real del día es la menor de las dos distancias, como explicamos en <a href="drawdown-diario-vs-maximo.html">drawdown diario vs drawdown máximo</a>.</p>
+
+<h2>Checklist rápida</h2>
+<ul class="check">
+<li>Sé si mi drawdown máximo es estático o dinámico.</li>
+<li>Si es dinámico: sé si sigue el balance o la equity, en intradía o al cierre del día.</li>
+<li>Sé si el suelo deja de subir, y en qué nivel.</li>
+<li>He anotado mi margen de hoy: la distancia entre mi cuenta y el suelo.</li>
+<li>Mi riesgo por operación me deja espacio para varias pérdidas seguidas.</li>
+</ul>
+<p>Estático o dinámico, el suelo es solo un número que puedes ver venir. Anótalo, calcula tu riesgo a partir de él y la regla pasa a formar parte de tu plan. Para la visión completa, lee nuestro <a href="plan-de-riesgo-challenge.html">plan de riesgo para aprobar un challenge</a>, y revisa siempre las reglas actuales de la prop firm para tu cuenta.</p>
+
+<section class="glass cta">
+<h2>¿Listo para empezar un challenge?</h2>
+<p>Usa el código BLYNX al pagar en FundedNext.</p>
+<div class="offer">
+<div class="code"><span>Código promo</span><strong>BLYNX</strong><button id="cp" type="button">Copiar</button></div>
+<a class="btn" href="https://fundednext.com/?fpr=BLYNX" rel="sponsored noopener" target="_blank">Ir a FundedNext</a>
+</div>
+<p class="small">Enlace de afiliado: podemos recibir una comisión sin coste extra para ti.</p>
+</section>
+</div></article></main>
+
+<footer><div class="wrap">
+<p>El trading conlleva riesgo de pérdida. Los challenges de prop firms son evaluaciones de pago. El contenido de PropReady es educativo y no constituye asesoramiento financiero.</p>
+<p>PropReady es un sitio independiente y no pertenece a ninguna prop firm ni broker.</p>
+<p class="copy">© 2026 The Elite Finance Academy · PropReady</p>
+</div></footer>
+<script>
+{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('BLYNX');b.textContent='Copiado';setTimeout(()=>{b.textContent='Copiar'},1500)}catch(e){}});
+}
+</script>
+</body>
+</html>

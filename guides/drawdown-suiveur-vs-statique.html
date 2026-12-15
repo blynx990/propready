@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawdown suiveur vs statique : comment bouge votre plancher de perte | PropReady</title>
+<meta name="description" content="Drawdown statique et drawdown suiveur (trailing) expliqués simplement : comment bouge chaque plancher, solde ou equity, et comment doser votre risque.">
+<link rel="canonical" href="https://blynx990.github.io/propready/guides/drawdown-suiveur-vs-statique.html">
+<link rel="alternate" hreflang="en" href="https://blynx990.github.io/propready/guides/trailing-vs-static-drawdown.html">
+<link rel="alternate" hreflang="fr" href="https://blynx990.github.io/propready/guides/drawdown-suiveur-vs-statique.html">
+<link rel="alternate" hreflang="es" href="https://blynx990.github.io/propready/guides/drawdown-dinamico-vs-estatico.html">
+<link rel="alternate" hreflang="x-default" href="https://blynx990.github.io/propready/guides/trailing-vs-static-drawdown.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Drawdown suiveur vs statique : comment bouge votre plancher de perte">
+<meta property="og:description" content="Drawdown statique et drawdown suiveur (trailing) expliqués simplement : comment bouge chaque plancher, solde ou equity, et comment doser votre risque.">
+<meta property="og:image" content="https://blynx990.github.io/propready/img/og.jpg">
+<meta property="og:url" content="https://blynx990.github.io/propready/guides/drawdown-suiveur-vs-statique.html">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090909'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='none' stroke='%23C9A45C' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--black:#090909;--black-2:#0e0e0d;--graphite:#242424;--gold:#C9A45C;--gold-l:#E6CF9A;--gold-d:#9C7A3C;--goldg:linear-gradient(135deg,#F1DFB2 0%,#C9A45C 48%,#9C7A3C 100%);--ivory:#F4F0E8;--ivory-2:rgba(244,240,232,.78);--mute:rgba(244,240,232,.6);--line:rgba(244,240,232,.10);--line-2:rgba(244,240,232,.16);--line-gold:rgba(201,164,92,.38);--serif:"Cormorant Garamond","Cardo",Georgia,"Times New Roman",serif;--sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--r:4px;--r2:6px;--pad:clamp(20px,4.5vw,56px)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--ivory);font:17px/1.75 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 700px at 78% -12%,rgba(201,164,92,.12),transparent 62%),radial-gradient(900px 700px at -12% 38%,rgba(201,164,92,.05),transparent 60%),var(--black)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.005em;color:var(--ivory)}
+h1{font-size:clamp(40px,5.6vw,64px);margin:0 0 .45em}
+h2{font-size:clamp(28px,3.2vw,38px);margin:1.7em 0 .45em}
+p,li{color:var(--ivory-2)}
+a{color:var(--gold-l);text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--line-gold)}
+a:hover{color:var(--ivory);text-decoration-color:var(--gold)}
+strong{color:var(--ivory);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.glass{position:relative;background:linear-gradient(180deg,rgba(244,240,232,.04),rgba(244,240,232,.012)),var(--black-2);border:1px solid var(--line);border-radius:var(--r2);padding:clamp(22px,3.4vw,38px)}
+.glass::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.btn{min-height:50px;padding:0 26px;border:1px solid transparent;border-radius:var(--r);background:var(--goldg);color:#090909;font:600 12.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:transform .35s ease,box-shadow .35s ease}
+.btn:hover{color:#090909;transform:translateY(-1px);box-shadow:0 18px 40px -18px rgba(201,164,92,.7)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.78);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:80px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:16px;margin-inline-end:auto}
+.logo{display:flex;align-items:center;min-height:44px}
+.logo img{display:block;height:40px;width:auto}
+.sub{display:flex;flex-direction:column;justify-content:center;min-height:36px;padding-left:16px;border-left:1px solid var(--line-gold);font:600 10px/1.45 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);text-decoration:none;white-space:nowrap}
+.sub b{font-weight:600;color:var(--ivory)}
+.sub:hover{color:var(--ivory)}
+.langs{display:flex;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
+.langs a{min-height:40px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--mute);font:600 12px/1 var(--sans);letter-spacing:.12em;text-decoration:none}
+.langs a:hover{color:var(--ivory)}
+.langs a[aria-current]{background:var(--goldg);color:#090909}
+@media(max-width:560px){header .wrap{gap:6px 12px;padding-block:10px}.brand{flex-direction:column;align-items:flex-start;gap:2px}.brand{flex:1 1 0}.langs{flex:none}.sub{display:block;min-height:0;padding:0;border:0;font-size:9px;letter-spacing:.1em;white-space:normal}.sub b{color:var(--gold-l)}.sub span::before{content:" · "}}
+.art{display:grid;gap:clamp(28px,5vw,56px);grid-template-columns:minmax(0,1fr);max-width:780px;margin:0 auto;padding-block:clamp(40px,7vw,88px)}
+.crumb{font:600 11px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.crumb a{color:var(--gold);text-decoration:none}.crumb a:hover{color:var(--ivory)}
+.meta{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line-gold);border-radius:999px;color:var(--gold-l);font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:6px 0 26px}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.65;color:var(--ivory-2)}
+.check{list-style:none;padding:0;margin:1.2em 0 0;display:grid;border-top:1px solid var(--line)}
+.check li{display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}
+.check li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border:1px solid var(--line-gold);border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' stroke='%23E6CF9A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.cta{margin-top:16px;border-color:var(--line-gold);background:radial-gradient(500px 260px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);box-shadow:0 60px 120px -60px rgba(201,164,92,.4)}
+.cta h2{margin-top:0}
+.offer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-block:20px}
+.code{display:flex;align-items:center;gap:14px;border:1px dashed var(--line-gold);border-radius:var(--r);padding:5px 5px 5px 16px;background:rgba(0,0,0,.3);max-width:100%}
+.code span{font:600 10.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.code strong{flex:none;font:600 19px/1 var(--sans);letter-spacing:.14em;color:var(--gold-l)}
+.code button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:3px;background:var(--ivory);color:#090909;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.code button:hover{background:var(--gold-l)}
+.small{font-size:13px;color:var(--mute)}
+.acad{position:relative;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin:6px 0 10px;padding:20px 22px;border-radius:var(--r2);background:radial-gradient(400px 200px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);border:1px solid var(--line-gold)}
+.acad div{flex:1 1 260px}
+.acad b{display:block;font:500 23px/1.2 var(--serif);color:var(--ivory)}
+.acad p{margin:6px 0 0;font-size:15px;line-height:1.6}
+.acad .btn{min-height:44px;padding:0 18px;font-size:11.5px}
+footer{border-top:1px solid var(--line);padding-block:48px;background:linear-gradient(180deg,transparent,rgba(201,164,92,.03))}
+footer p{font-size:13px;max-width:90ch;color:var(--mute)}
+footer .copy{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);max-width:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.art ul:not(.check):not(.rows) li{margin:.45em 0}
+.ex{margin:1.2em 0}
+.ex h3{font-size:clamp(22px,2.4vw,26px);margin:0 0 .5em}
+.ex h3+.rows{margin-bottom:1.6em}
+.rows{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.rows:last-child{margin-bottom:0}
+.rows li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.rows li b{color:var(--ivory);font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><a class="logo" href="../"><img src="../assets/img/logo.svg" alt="The Elite Finance Academy" width="116" height="40"></a><a class="sub" href="../"><b>PropReady</b><span>Outils gratuits</span></a></div>
+<nav class="langs" aria-label="Language"><a href="trailing-vs-static-drawdown.html" hreflang="en">EN</a><a href="drawdown-suiveur-vs-statique.html" hreflang="fr" aria-current="page">FR</a><a href="drawdown-dinamico-vs-estatico.html" hreflang="es">ES</a></nav>
+</div></header>
+
+<main class="wrap"><article class="art"><div>
+<div class="crumb"><a href="../">Accueil</a> / <a href="./">Guides</a></div>
+<h1 style="margin-top:18px">Drawdown suiveur vs statique : comment bouge votre plancher de perte</h1>
+<div class="meta">7 min de lecture</div>
+<p class="lead">Deux comptes de prop firm peuvent afficher la même « perte maximale de 10 % » et pourtant se comporter très différemment. Tout dépend de savoir si le seuil de perte reste fixe (drawdown statique) ou s'il suit votre progression vers le haut (drawdown suiveur, ou <em>trailing</em>). Une fois que vous savez lequel s'applique à votre compte, un seul chiffre chaque matin suffit pour planifier. Voici comment fonctionnent les deux, avec un exemple chiffré à réutiliser.</p>
+<aside class="acad"><div><b>The Elite Finance Academy</b><p>Allez plus loin : 6 académies, 45 modules et le Challenge Blueprint offert. Accès à vie, 100 USDT.</p></div><a class="btn" href="https://elite-finance-academy.elitefinance.workers.dev/register.html">Rejoindre l'Academy</a></aside>
+
+<h2>Ce que l'on appelle « le plancher »</h2>
+<p>Le drawdown maximal se comprend mieux comme un plancher : un niveau de solde ou d'equity au-dessus duquel le compte doit rester. S'il est touché, le challenge ou le compte financé prend généralement fin. La règle indique à quelle distance de votre point de départ se trouve ce plancher. Les mots <strong>statique</strong> et <strong>suiveur</strong> décrivent ce qu'il fait une fois que vous commencez à trader.</p>
+
+<h2>Le drawdown statique : un plancher qui ne bouge jamais</h2>
+<p>Avec un drawdown statique, le plancher est fixé une fois pour toutes à partir du solde de départ. Sur un compte de 50 000 $ avec une perte maximale de 6 %, il est à 47 000 $ le premier jour, et toujours à 47 000 $ après un excellent mois.</p>
+<ul>
+<li><strong>Simple à planifier.</strong> Votre marge correspond à votre solde (ou equity) actuel moins un chiffre fixe.</li>
+<li><strong>Les gains créent un coussin.</strong> Chaque dollar gagné vous éloigne du plancher.</li>
+<li><strong>La bonne habitude :</strong> voir ce coussin comme une protection, pas comme une invitation à augmenter le risque.</li>
+</ul>
+
+<h2>Le drawdown suiveur : un plancher qui suit vos plus hauts</h2>
+<p>Avec un drawdown suiveur, le plancher monte chaque fois que le compte atteint un nouveau plus haut, en gardant la même distance sous ce sommet. Il ne redescend jamais. Trois détails changent tout en pratique, et ils varient selon les prop firms et les programmes :</p>
+<ul>
+<li><strong>Ce qu'il suit.</strong> Certains comptes suivent le solde clôturé, parfois seulement en fin de journée. D'autres suivent l'equity en temps réel, y compris les gains latents pas encore encaissés.</li>
+<li><strong>S'il s'arrête.</strong> Sur beaucoup de comptes, le plancher cesse de monter une fois arrivé au solde de départ (ou à un autre niveau fixe). Il se comporte alors comme un plancher statique.</li>
+<li><strong>Quand il se met à jour.</strong> En intraday, il réagit à chaque mouvement ; en fin de journée, il ne regarde que la valeur de clôture.</li>
+</ul>
+<p>La page des règles de votre compte précise la version appliquée. Lisez-la une fois et résumez-la en une phrase dans votre journal, par exemple : « Suit le solde de fin de journée, s'arrête à 50 000 $. »</p>
+
+<h2>Un exemple chiffré</h2>
+<p>Prenons un compte de 50 000 $ avec une perte maximale de 6 % (3 000 $). Ces chiffres sont illustratifs et ne correspondent pas aux règles d'une prop firm précise. On suit les mêmes trades selon trois versions de la règle.</p>
+<div class="glass ex">
+<h3>Étape 1 : votre solde clôturé atteint 51 200 $</h3>
+<ul class="rows">
+<li><span>Plancher statique</span><b>47 000 $ · marge 4 200 $</b></li>
+<li><span>Plancher suiveur (solde)</span><b>51 200 $ − 3 000 $ = 48 200 $ · marge 3 000 $</b></li>
+</ul>
+<h3>Étape 2 : quelques pertes ramènent le solde à 50 400 $</h3>
+<ul class="rows">
+<li><span>Plancher statique</span><b>47 000 $ · marge 3 400 $</b></li>
+<li><span>Plancher suiveur (solde)</span><b>reste à 48 200 $ · marge 2 200 $</b></li>
+</ul>
+<h3>Étape 3 : nouveau départ, suivi sur l'equity</h3>
+<ul class="rows">
+<li><span>Un trade ouvert monte à +1 500 $</span><b>plus haut d'equity 51 500 $</b></li>
+<li><span>Le trade est clôturé à +200 $</span><b>solde 50 200 $</b></li>
+<li><span>Plancher suiveur (equity)</span><b>48 500 $ · marge 1 700 $</b></li>
+<li><span>Plancher suiveur (solde)</span><b>47 200 $ · marge 3 000 $</b></li>
+</ul>
+</div>
+<p>C'est l'étape 3 qu'il faut retenir : avec un suivi sur l'equity, un trade gagnant qui rend l'essentiel de ses gains peut quand même faire monter le plancher, alors que vous n'avez encaissé que 200 $. Avec un risque de 250 $ par trade, 3 000 $ de marge absorbent douze pertes, 1 700 $ en absorbent six. Les deux restent gérables, à condition de savoir quel chiffre est le vôtre.</p>
+<p>Imaginez maintenant que le solde clôturé atteigne plus tard 53 000 $. Le plancher suiveur arriverait à 50 000 $, soit le solde de départ. Si votre compte cesse de suivre à ce niveau, le plancher est verrouillé à 50 000 $ à partir de ce jour, et vous planifiez exactement comme avec une règle statique.</p>
+
+<h2>Comment planifier avec chaque type</h2>
+<ul>
+<li><strong>Raisonnez en marge, pas en pourcentage.</strong> Chaque matin, notez la distance entre votre solde (ou equity) et le plancher. C'est le seul chiffre qui compte.</li>
+<li><strong>Dosez le risque à partir de cette marge.</strong> Divisez-la par le nombre de pertes que vous voulez pouvoir encaisser (entre cinq et dix, c'est confortable), puis convertissez le résultat en taille de lot avec le <a href="../#ps">calculateur de taille de position</a>.</li>
+<li><strong>Avec un suivi sur l'equity, décidez à l'avance quoi faire des gains latents.</strong> Une prise de profit partielle ou un stop suiveur défini avant l'entrée évite qu'un gros gain flottant ne resserre discrètement votre plancher.</li>
+<li><strong>Gardez des objectifs réalistes.</strong> Vérifiez que chaque setup offre un rapport gain/risque cohérent avec le <a href="../#tools">calculateur risque/rendement</a>.</li>
+<li><strong>Connaissez votre niveau de verrouillage.</strong> Si le plancher s'arrête au solde de départ, l'atteindre est une étape : ensuite, tout devient aussi simple qu'avec un compte statique.</li>
+<li><strong>Testez avant de vous lancer.</strong> Confrontez votre risque par trade à vos limites dans le <a href="../#sim">simulateur de challenge</a> pour voir quelle part de marge consomme une série de pertes ordinaire.</li>
+</ul>
+<p>N'oubliez pas que le drawdown maximal s'accompagne en général d'une limite de perte journalière. Votre vraie marge du jour est la plus petite des deux distances, comme expliqué dans <a href="drawdown-journalier-vs-maximal.html">drawdown journalier vs drawdown maximal</a>.</p>
+
+<h2>Checklist rapide</h2>
+<ul class="check">
+<li>Je sais si mon drawdown maximal est statique ou suiveur.</li>
+<li>S'il est suiveur : je sais s'il suit le solde ou l'equity, en intraday ou en fin de journée.</li>
+<li>Je sais si le plancher cesse de monter, et à quel niveau.</li>
+<li>J'ai noté ma marge du jour : la distance entre mon compte et le plancher.</li>
+<li>Mon risque par trade me laisse de la place pour plusieurs pertes d'affilée.</li>
+</ul>
+<p>Statique ou suiveur, le plancher n'est qu'un chiffre que vous voyez venir. Notez-le, dosez votre risque à partir de lui, et la règle devient une partie de votre plan. Pour une vue d'ensemble, lisez notre <a href="plan-de-risque-challenge.html">plan de risque pour réussir un challenge</a>, et vérifiez toujours les règles actuelles de la prop firm pour votre compte.</p>
+
+<section class="glass cta">
+<h2>Prêt à lancer un challenge&nbsp;?</h2>
+<p>Utilisez le code BLYNX au paiement sur FundedNext.</p>
+<div class="offer">
+<div class="code"><span>Code promo</span><strong>BLYNX</strong><button id="cp" type="button">Copier</button></div>
+<a class="btn" href="https://fundednext.com/?fpr=BLYNX" rel="sponsored noopener" target="_blank">Aller sur FundedNext</a>
+</div>
+<p class="small">Lien affilié : nous pouvons toucher une commission, sans surcoût pour vous.</p>
+</section>
+</div></article></main>
+
+<footer><div class="wrap">
+<p>Le trading comporte un risque de perte en capital. Les challenges de prop firm sont des évaluations payantes. Les contenus de PropReady sont éducatifs et ne constituent pas un conseil financier.</p>
+<p>PropReady est un site indépendant, qui n'appartient à aucune prop firm ni à aucun broker.</p>
+<p class="copy">© 2026 The Elite Finance Academy · PropReady</p>
+</div></footer>
+<script>
+{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('BLYNX');b.textContent='Copié';setTimeout(()=>{b.textContent='Copier'},1500)}catch(e){}});
+}
+</script>
+</body>
+</html>
