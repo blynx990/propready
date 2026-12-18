@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-step vs 2-step prop firm challenges: which one fits your trading? | PropReady</title>
+<meta name="description" content="Compare 1-step and 2-step prop firm challenges calmly: targets, loss limits and room per trade, with a worked example to help you pick the format that fits you.">
+<link rel="canonical" href="https://blynx990.github.io/propready/guides/1-step-vs-2-step-challenge.html">
+<link rel="alternate" hreflang="en" href="https://blynx990.github.io/propready/guides/1-step-vs-2-step-challenge.html">
+<link rel="alternate" hreflang="fr" href="https://blynx990.github.io/propready/guides/challenge-1-etape-vs-2-etapes.html">
+<link rel="alternate" hreflang="es" href="https://blynx990.github.io/propready/guides/challenge-1-fase-vs-2-fases.html">
+<link rel="alternate" hreflang="x-default" href="https://blynx990.github.io/propready/guides/1-step-vs-2-step-challenge.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="1-step vs 2-step prop firm challenges: which one fits your trading?">
+<meta property="og:description" content="Compare 1-step and 2-step prop firm challenges calmly: targets, loss limits and room per trade, with a worked example to help you pick the format that fits you.">
+<meta property="og:image" content="https://blynx990.github.io/propready/img/og.jpg">
+<meta property="og:url" content="https://blynx990.github.io/propready/guides/1-step-vs-2-step-challenge.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090909'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='none' stroke='%23C9A45C' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--black:#090909;--black-2:#0e0e0d;--graphite:#242424;--gold:#C9A45C;--gold-l:#E6CF9A;--gold-d:#9C7A3C;--goldg:linear-gradient(135deg,#F1DFB2 0%,#C9A45C 48%,#9C7A3C 100%);--ivory:#F4F0E8;--ivory-2:rgba(244,240,232,.78);--mute:rgba(244,240,232,.6);--line:rgba(244,240,232,.10);--line-2:rgba(244,240,232,.16);--line-gold:rgba(201,164,92,.38);--serif:"Cormorant Garamond","Cardo",Georgia,"Times New Roman",serif;--sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--r:4px;--r2:6px;--pad:clamp(20px,4.5vw,56px)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--ivory);font:17px/1.75 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 700px at 78% -12%,rgba(201,164,92,.12),transparent 62%),radial-gradient(900px 700px at -12% 38%,rgba(201,164,92,.05),transparent 60%),var(--black)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.005em;color:var(--ivory)}
+h1{font-size:clamp(40px,5.6vw,64px);margin:0 0 .45em}
+h2{font-size:clamp(28px,3.2vw,38px);margin:1.7em 0 .45em}
+p,li{color:var(--ivory-2)}
+a{color:var(--gold-l);text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--line-gold)}
+a:hover{color:var(--ivory);text-decoration-color:var(--gold)}
+strong{color:var(--ivory);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.glass{position:relative;background:linear-gradient(180deg,rgba(244,240,232,.04),rgba(244,240,232,.012)),var(--black-2);border:1px solid var(--line);border-radius:var(--r2);padding:clamp(22px,3.4vw,38px)}
+.glass::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.btn{min-height:50px;padding:0 26px;border:1px solid transparent;border-radius:var(--r);background:var(--goldg);color:#090909;font:600 12.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:transform .35s ease,box-shadow .35s ease}
+.btn:hover{color:#090909;transform:translateY(-1px);box-shadow:0 18px 40px -18px rgba(201,164,92,.7)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.78);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:80px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:16px;margin-inline-end:auto}
+.logo{display:flex;align-items:center;min-height:44px}
+.logo img{display:block;height:40px;width:auto}
+.sub{display:flex;flex-direction:column;justify-content:center;min-height:36px;padding-left:16px;border-left:1px solid var(--line-gold);font:600 10px/1.45 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);text-decoration:none;white-space:nowrap}
+.sub b{font-weight:600;color:var(--ivory)}
+.sub:hover{color:var(--ivory)}
+.langs{display:flex;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
+.langs a{min-height:40px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--mute);font:600 12px/1 var(--sans);letter-spacing:.12em;text-decoration:none}
+.langs a:hover{color:var(--ivory)}
+.langs a[aria-current]{background:var(--goldg);color:#090909}
+@media(max-width:560px){header .wrap{gap:6px 12px;padding-block:10px}.brand{flex-direction:column;align-items:flex-start;gap:2px}.brand{flex:1 1 0}.langs{flex:none}.sub{display:block;min-height:0;padding:0;border:0;font-size:9px;letter-spacing:.1em;white-space:normal}.sub b{color:var(--gold-l)}.sub span::before{content:" · "}}
+.art{display:grid;gap:clamp(28px,5vw,56px);grid-template-columns:minmax(0,1fr);max-width:780px;margin:0 auto;padding-block:clamp(40px,7vw,88px)}
+.crumb{font:600 11px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.crumb a{color:var(--gold);text-decoration:none}.crumb a:hover{color:var(--ivory)}
+.meta{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line-gold);border-radius:999px;color:var(--gold-l);font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:6px 0 26px}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.65;color:var(--ivory-2)}
+.check{list-style:none;padding:0;margin:1.2em 0 0;display:grid;border-top:1px solid var(--line)}
+.check li{display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}
+.check li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border:1px solid var(--line-gold);border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' stroke='%23E6CF9A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.cta{margin-top:16px;border-color:var(--line-gold);background:radial-gradient(500px 260px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);box-shadow:0 60px 120px -60px rgba(201,164,92,.4)}
+.cta h2{margin-top:0}
+.offer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-block:20px}
+.code{display:flex;align-items:center;gap:14px;border:1px dashed var(--line-gold);border-radius:var(--r);padding:5px 5px 5px 16px;background:rgba(0,0,0,.3);max-width:100%}
+.code span{font:600 10.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.code strong{flex:none;font:600 19px/1 var(--sans);letter-spacing:.14em;color:var(--gold-l)}
+.code button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:3px;background:var(--ivory);color:#090909;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.code button:hover{background:var(--gold-l)}
+.small{font-size:13px;color:var(--mute)}
+.acad{position:relative;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin:6px 0 10px;padding:20px 22px;border-radius:var(--r2);background:radial-gradient(400px 200px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);border:1px solid var(--line-gold)}
+.acad div{flex:1 1 260px}
+.acad b{display:block;font:500 23px/1.2 var(--serif);color:var(--ivory)}
+.acad p{margin:6px 0 0;font-size:15px;line-height:1.6}
+.acad .btn{min-height:44px;padding:0 18px;font-size:11.5px}
+footer{border-top:1px solid var(--line);padding-block:48px;background:linear-gradient(180deg,transparent,rgba(201,164,92,.03))}
+footer p{font-size:13px;max-width:90ch;color:var(--mute)}
+footer .copy{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);max-width:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.art ul:not(.check):not(.rows) li{margin:.45em 0}
+.ex{margin:1.2em 0}
+.ex h3{font-size:clamp(22px,2.4vw,26px);margin:0 0 .5em}
+.ex h3+.rows{margin-bottom:1.6em}
+.rows{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.rows:last-child{margin-bottom:0}
+.rows li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.rows li b{color:var(--ivory);font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><a class="logo" href="../"><img src="../assets/img/logo.svg" alt="The Elite Finance Academy" width="116" height="40"></a><a class="sub" href="../"><b>PropReady</b><span>Free tools</span></a></div>
+<nav class="langs" aria-label="Language"><a href="1-step-vs-2-step-challenge.html" hreflang="en" aria-current="page">EN</a><a href="challenge-1-etape-vs-2-etapes.html" hreflang="fr">FR</a><a href="challenge-1-fase-vs-2-fases.html" hreflang="es">ES</a></nav>
+</div></header>
+
+<main class="wrap"><article class="art"><div>
+<div class="crumb"><a href="../">Home</a> / <a href="./">Guides</a></div>
+<h1 style="margin-top:18px">1-step vs 2-step prop firm challenges: which one fits your trading?</h1>
+<div class="meta">7 min read</div>
+<p class="lead">Choosing between a 1-step and a 2-step challenge is one of the first decisions you make with a prop firm, and it shapes everything that follows: your risk per trade, how many trades you need and how much room you have on a slow day. Neither format is "the easy one". Each simply asks for something different. Once you compare both in the same unit, your risk per trade, the choice becomes much clearer.</p>
+<aside class="acad"><div><b>The Elite Finance Academy</b><p>Go further: 6 academies, 45 modules and the Challenge Blueprint included. Lifetime access, 100 USDT.</p></div><a class="btn" href="https://elite-finance-academy.elitefinance.workers.dev/register.html">Join the Academy</a></aside>
+
+<h2>How each format works</h2>
+<p>In a <strong>2-step challenge</strong>, you pass two evaluation phases before you receive a funded account. Phase 1 usually carries the larger profit target, and phase 2 asks for a smaller one under the same kind of loss limits. You show the same discipline twice.</p>
+<p>In a <strong>1-step challenge</strong>, there is a single phase: reach the target while respecting the limits and you move on. To balance the shorter path, a 1-step offer can come with a different mix of conditions, such as a higher single target, tighter daily or overall loss limits, a trailing drawdown or a different profit split. Every firm builds its own version, so check the firm's current rules for the exact account you are considering.</p>
+
+<h2>Compare them in R, not in percent</h2>
+<p>Percentages hide what really matters. Divide every rule by your risk per trade and you get <strong>R</strong>. The target becomes "how many R I need to gain", and each loss limit becomes "how many losing trades I can absorb". Two very different rule sheets turn into the same simple question: <strong>how much room do I have compared with the distance I need to travel?</strong></p>
+
+<h2>A worked example</h2>
+<p>A $100,000 account, risking 0.5% ($500) per trade. Both rule sets are illustrative, not a specific firm's offer.</p>
+<div class="glass ex">
+<h3>Illustrative 2-step: targets 8% then 5%, daily loss 5%, max loss 10%</h3>
+<ul class="rows">
+<li><span>Phase 1 target</span><b>$8,000 = 16 R</b></li>
+<li><span>Phase 2 target</span><b>$5,000 = 10 R</b></li>
+<li><span>Losing trades before the daily limit</span><b>$5,000 ÷ $500 = 10</b></li>
+<li><span>Losing trades before the max limit</span><b>$10,000 ÷ $500 = 20</b></li>
+</ul>
+<h3>Illustrative 1-step: target 10%, daily loss 3%, max loss 6%</h3>
+<ul class="rows">
+<li><span>Target</span><b>$10,000 = 20 R</b></li>
+<li><span>Losing trades before the daily limit</span><b>$3,000 ÷ $500 = 6</b></li>
+<li><span>Losing trades before the max limit</span><b>$6,000 ÷ $500 = 12</b></li>
+<li><span>Same 20-loss cushion at 0.3% ($300) risk</span><b>target = 33.3 R</b></li>
+</ul>
+</div>
+<p>At the same risk, the 1-step asks for 20 R with room for 12 losses, while each 2-step phase asks for less than the 20 losses of room it gives you. To give the 1-step the same cushion, you could lower your risk to 0.3% per trade, and the target then becomes $10,000 ÷ $300 = 33.3 R.</p>
+<p>Now picture a trader who wins half of their trades at 2:1. On average, each trade adds 0.5 R (0.5 × 2 − 0.5 × 1). That is about 32 trades for phase 1 and 20 for phase 2, so 52 trades across the 2-step, against about 67 trades for the 1-step at 0.3%. Real results arrive in streaks rather than neat averages, but the trade-off is clear: the 1-step has a single finish line, while the 2-step tends to give you more room per trade. Try both scenarios in the <a href="../#sim">challenge simulator</a> and see how each one holds up over many attempts.</p>
+
+<h2>When a 1-step can suit you</h2>
+<ul>
+<li>You like one clear objective and a single set of rules to follow.</li>
+<li>Your strategy already works with a small risk per trade, so tighter limits do not force you to change it.</li>
+<li>You are comfortable with the drawdown type on offer. If it trails, read <a href="trailing-vs-static-drawdown.html">trailing vs static drawdown</a> first.</li>
+</ul>
+
+<h2>When a 2-step can suit you</h2>
+<ul>
+<li>You want more breathing room per trade while you build consistency.</li>
+<li>You are happy to show the same discipline twice, with a smaller second target.</li>
+<li>A wider daily limit helps you follow your plan calmly instead of watching every tick.</li>
+</ul>
+
+<h2>Before you choose</h2>
+<ul class="check">
+<li>I know the target and both loss limits for each phase, and whether the drawdown is static or trailing.</li>
+<li><span>I converted them into R with my real risk per trade, using the <a href="../#ps">position size calculator</a>.</span></li>
+<li>I checked any minimum trading days, time limit, news or weekend rules.</li>
+<li>I know the fee, whether it is refundable, and the profit split once funded.</li>
+<li><span>I tested my plan in the simulator with a realistic win rate and a reward-to-risk checked in the <a href="../#tools">risk/reward calculator</a>.</span></li>
+</ul>
+<p>The best format is the one whose rules your plan can respect on an ordinary day, not only on a perfect one. Write your numbers down, choose the challenge that gives your strategy the room it needs, and you start with a clear plan rather than a guess. For the full method, read our <a href="prop-challenge-risk-plan.html">risk plan for prop firm challenges</a> and <a href="daily-vs-max-drawdown.html">daily drawdown vs max drawdown</a>, and always check the firm's current rules for your account.</p>
+
+<section class="glass cta">
+<h2>Ready to start a challenge?</h2>
+<p>Use code BLYNX at checkout on FundedNext.</p>
+<div class="offer">
+<div class="code"><span>Promo code</span><strong>BLYNX</strong><button id="cp" type="button">Copy</button></div>
+<a class="btn" href="https://fundednext.com/?fpr=BLYNX" rel="sponsored noopener" target="_blank">Visit FundedNext</a>
+</div>
+<p class="small">Affiliate link: we may earn a commission at no extra cost to you.</p>
+</section>
+</div></article></main>
+
+<footer><div class="wrap">
+<p>Trading involves a risk of loss. Prop firm challenges are paid evaluations. Content on PropReady is educational and is not financial advice.</p>
+<p>PropReady is an independent site and is not owned by any prop firm or broker.</p>
+<p class="copy">© 2026 The Elite Finance Academy · PropReady</p>
+</div></footer>
+<script>
+{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('BLYNX');b.textContent='Copied';setTimeout(()=>{b.textContent='Copy'},1500)}catch(e){}});
+}
+</script>
+</body>
+</html>
