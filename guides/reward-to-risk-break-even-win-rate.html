@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reward-to-risk and break-even win rate: the numbers behind every trade | PropReady</title>
+<meta name="description" content="How reward-to-risk sets the win rate you need to break even, how trading costs shift it, and how to read expectancy in R for a prop firm challenge, with a worked example.">
+<link rel="canonical" href="https://blynx990.github.io/propready/guides/reward-to-risk-break-even-win-rate.html">
+<link rel="alternate" hreflang="en" href="https://blynx990.github.io/propready/guides/reward-to-risk-break-even-win-rate.html">
+<link rel="alternate" hreflang="fr" href="https://blynx990.github.io/propready/guides/ratio-risque-rendement-taux-de-reussite.html">
+<link rel="alternate" hreflang="es" href="https://blynx990.github.io/propready/guides/ratio-riesgo-beneficio-tasa-de-acierto.html">
+<link rel="alternate" hreflang="x-default" href="https://blynx990.github.io/propready/guides/reward-to-risk-break-even-win-rate.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reward-to-risk and break-even win rate: the numbers behind every trade">
+<meta property="og:description" content="How reward-to-risk sets the win rate you need to break even, how trading costs shift it, and how to read expectancy in R for a prop firm challenge, with a worked example.">
+<meta property="og:image" content="https://blynx990.github.io/propready/img/og.jpg">
+<meta property="og:url" content="https://blynx990.github.io/propready/guides/reward-to-risk-break-even-win-rate.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090909'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='none' stroke='%23C9A45C' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--black:#090909;--black-2:#0e0e0d;--graphite:#242424;--gold:#C9A45C;--gold-l:#E6CF9A;--gold-d:#9C7A3C;--goldg:linear-gradient(135deg,#F1DFB2 0%,#C9A45C 48%,#9C7A3C 100%);--ivory:#F4F0E8;--ivory-2:rgba(244,240,232,.78);--mute:rgba(244,240,232,.6);--line:rgba(244,240,232,.10);--line-2:rgba(244,240,232,.16);--line-gold:rgba(201,164,92,.38);--serif:"Cormorant Garamond","Cardo",Georgia,"Times New Roman",serif;--sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--r:4px;--r2:6px;--pad:clamp(20px,4.5vw,56px)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--ivory);font:17px/1.75 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 700px at 78% -12%,rgba(201,164,92,.12),transparent 62%),radial-gradient(900px 700px at -12% 38%,rgba(201,164,92,.05),transparent 60%),var(--black)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.005em;color:var(--ivory)}
+h1{font-size:clamp(40px,5.6vw,64px);margin:0 0 .45em}
+h2{font-size:clamp(28px,3.2vw,38px);margin:1.7em 0 .45em}
+p,li{color:var(--ivory-2)}
+a{color:var(--gold-l);text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--line-gold)}
+a:hover{color:var(--ivory);text-decoration-color:var(--gold)}
+strong{color:var(--ivory);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.glass{position:relative;background:linear-gradient(180deg,rgba(244,240,232,.04),rgba(244,240,232,.012)),var(--black-2);border:1px solid var(--line);border-radius:var(--r2);padding:clamp(22px,3.4vw,38px)}
+.glass::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.btn{min-height:50px;padding:0 26px;border:1px solid transparent;border-radius:var(--r);background:var(--goldg);color:#090909;font:600 12.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:transform .35s ease,box-shadow .35s ease}
+.btn:hover{color:#090909;transform:translateY(-1px);box-shadow:0 18px 40px -18px rgba(201,164,92,.7)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.78);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:80px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:16px;margin-inline-end:auto}
+.logo{display:flex;align-items:center;min-height:44px}
+.logo img{display:block;height:40px;width:auto}
+.sub{display:flex;flex-direction:column;justify-content:center;min-height:36px;padding-left:16px;border-left:1px solid var(--line-gold);font:600 10px/1.45 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);text-decoration:none;white-space:nowrap}
+.sub b{font-weight:600;color:var(--ivory)}
+.sub:hover{color:var(--ivory)}
+.langs{display:flex;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
+.langs a{min-height:40px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--mute);font:600 12px/1 var(--sans);letter-spacing:.12em;text-decoration:none}
+.langs a:hover{color:var(--ivory)}
+.langs a[aria-current]{background:var(--goldg);color:#090909}
+@media(max-width:560px){header .wrap{gap:6px 12px;padding-block:10px}.brand{flex-direction:column;align-items:flex-start;gap:2px}.brand{flex:1 1 0}.langs{flex:none}.sub{display:block;min-height:0;padding:0;border:0;font-size:9px;letter-spacing:.1em;white-space:normal}.sub b{color:var(--gold-l)}.sub span::before{content:" · "}}
+.art{display:grid;gap:clamp(28px,5vw,56px);grid-template-columns:minmax(0,1fr);max-width:780px;margin:0 auto;padding-block:clamp(40px,7vw,88px)}
+.crumb{font:600 11px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.crumb a{color:var(--gold);text-decoration:none}.crumb a:hover{color:var(--ivory)}
+.meta{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line-gold);border-radius:999px;color:var(--gold-l);font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:6px 0 26px}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.65;color:var(--ivory-2)}
+.check{list-style:none;padding:0;margin:1.2em 0 0;display:grid;border-top:1px solid var(--line)}
+.check li{display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}
+.check li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border:1px solid var(--line-gold);border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' stroke='%23E6CF9A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.cta{margin-top:16px;border-color:var(--line-gold);background:radial-gradient(500px 260px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);box-shadow:0 60px 120px -60px rgba(201,164,92,.4)}
+.cta h2{margin-top:0}
+.offer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-block:20px}
+.code{display:flex;align-items:center;gap:14px;border:1px dashed var(--line-gold);border-radius:var(--r);padding:5px 5px 5px 16px;background:rgba(0,0,0,.3);max-width:100%}
+.code span{font:600 10.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.code strong{flex:none;font:600 19px/1 var(--sans);letter-spacing:.14em;color:var(--gold-l)}
+.code button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:3px;background:var(--ivory);color:#090909;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.code button:hover{background:var(--gold-l)}
+.small{font-size:13px;color:var(--mute)}
+.acad{position:relative;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin:6px 0 10px;padding:20px 22px;border-radius:var(--r2);background:radial-gradient(400px 200px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);border:1px solid var(--line-gold)}
+.acad div{flex:1 1 260px}
+.acad b{display:block;font:500 23px/1.2 var(--serif);color:var(--ivory)}
+.acad p{margin:6px 0 0;font-size:15px;line-height:1.6}
+.acad .btn{min-height:44px;padding:0 18px;font-size:11.5px}
+footer{border-top:1px solid var(--line);padding-block:48px;background:linear-gradient(180deg,transparent,rgba(201,164,92,.03))}
+footer p{font-size:13px;max-width:90ch;color:var(--mute)}
+footer .copy{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);max-width:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.art ul:not(.check):not(.rows) li{margin:.45em 0}
+.ex{margin:1.2em 0}
+.ex h3{font-size:clamp(22px,2.4vw,26px);margin:0 0 .5em}
+.ex h3+.rows{margin-bottom:1.6em}
+.rows{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.rows:last-child{margin-bottom:0}
+.rows li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.rows li b{color:var(--ivory);font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><a class="logo" href="../"><img src="../assets/img/logo.svg" alt="The Elite Finance Academy" width="116" height="40"></a><a class="sub" href="../"><b>PropReady</b><span>Free tools</span></a></div>
+<nav class="langs" aria-label="Language"><a href="reward-to-risk-break-even-win-rate.html" hreflang="en" aria-current="page">EN</a><a href="ratio-risque-rendement-taux-de-reussite.html" hreflang="fr">FR</a><a href="ratio-riesgo-beneficio-tasa-de-acierto.html" hreflang="es">ES</a></nav>
+</div></header>
+
+<main class="wrap"><article class="art"><div>
+<div class="crumb"><a href="../">Home</a> / <a href="./">Guides</a></div>
+<h1 style="margin-top:18px">Reward-to-risk and break-even win rate: the numbers behind every trade</h1>
+<div class="meta">7 min read</div>
+<p class="lead">Two numbers decide whether a trading approach makes money over time: how often you win, and how much you win compared with what you lose. Neither one means much on its own. Once you see how they fit together, you can tell in a few seconds whether a setup is worth taking, and you can judge your results with a calm, clear head instead of trade by trade.</p>
+<aside class="acad"><div><b>The Elite Finance Academy</b><p>Go further: 6 academies, 45 modules and the Challenge Blueprint included. Lifetime access, 100 USDT.</p></div><a class="btn" href="https://elite-finance-academy.elitefinance.workers.dev/register.html">Join the Academy</a></aside>
+
+<h2>What reward-to-risk really means</h2>
+<p>Reward-to-risk compares the distance to your target with the distance to your stop. If you risk $500 to make $1,000, your reward-to-risk is 2:1, often written 2 R, where R is the amount you risk on the trade. A trade that hits its stop costs 1 R; a trade that hits a 2:1 target earns 2 R.</p>
+<p>Thinking in R keeps things simple across instruments and account sizes. A loss on gold and a loss on EUR/USD look different in points, but if both were sized to the same risk, each is simply −1 R. You can get the lot size that matches your risk from the <a href="../#ps">position size calculator</a>.</p>
+
+<h2>The break-even win rate</h2>
+<p>For any reward-to-risk, there is a win rate at which you neither make nor lose money over many trades. The formula is short:</p>
+<p><strong>Break-even win rate = 1 ÷ (1 + reward-to-risk)</strong></p>
+<div class="glass ex">
+<h3>Break-even win rate by ratio (before costs)</h3>
+<ul class="rows">
+<li><span>1:1</span><b>50%</b></li>
+<li><span>1.5:1</span><b>40%</b></li>
+<li><span>2:1</span><b>33.3%</b></li>
+<li><span>3:1</span><b>25%</b></li>
+</ul>
+</div>
+<p>This is reassuring: with a 2:1 ratio, you can be wrong on two trades out of three and still be at break-even. It also shows the trade-off. A farther target is usually reached less often, so a higher ratio tends to come with a lower win rate. What matters is the pair, never one number alone.</p>
+
+<h2>Expectancy: the average result per trade</h2>
+<p>Expectancy tells you what one trade is worth on average, in R:</p>
+<p><strong>Expectancy = (win rate × average win in R) − (loss rate × 1 R)</strong></p>
+<p>With a 45% win rate at 2:1, expectancy is 0.45 × 2 − 0.55 × 1 = <strong>+0.35 R</strong> per trade. With the same 45% at 1:1, it becomes 0.45 − 0.55 = −0.10 R. Same trader, same accuracy, a very different outcome. Your exits matter as much as your entries.</p>
+
+<h2>A worked example, with trading costs</h2>
+<p>A $100,000 account risking 0.5% ($500) per trade, aiming for 2:1, with an assumed $40 per trade in spread and commission. Costs depend on the instrument, the account and the firm, so check the current conditions for your own account.</p>
+<div class="glass ex">
+<h3>Before costs</h3>
+<ul class="rows">
+<li><span>Win at target</span><b>+$1,000 (2 R)</b></li>
+<li><span>Loss at stop</span><b>−$500 (1 R)</b></li>
+<li><span>Break-even win rate</span><b>33.3%</b></li>
+</ul>
+<h3>After $40 of costs per trade</h3>
+<ul class="rows">
+<li><span>Net win</span><b>+$960</b></li>
+<li><span>Net loss</span><b>−$540</b></li>
+<li><span>Break-even win rate = 540 ÷ (960 + 540)</span><b>36%</b></li>
+<li><span>Expectancy at a 45% win rate</span><b>0.45 × 960 − 0.55 × 540 = +$135</b></li>
+</ul>
+</div>
+<p>Costs move the break-even point from 33.3% to 36% and turn an average of $175 per trade into $135. That is still healthy, but it shows why small costs deserve attention, especially with tight stops where they take a larger share of each trade. At $135 per trade on average, a $10,000 target would take around 74 trades; real sequences vary a lot around that average, which is why a calm, steady pace helps.</p>
+
+<h2>Use your real numbers, not your planned ones</h2>
+<p>The ratio you plan is not always the ratio you get. Closing early, taking partial profits or moving your stop to break-even all change your average win and your average loss. Once you have a few dozen trades in your journal, calculate your realised average win in R and your realised win rate, then run them through the formulas above.</p>
+<p>The <a href="../#tools">risk/reward calculator</a> shows the ratio of a setup before you enter. The <a href="../#sim">challenge simulator</a> lets you enter a win rate and a ratio and see how many possible sequences reach the target before the loss limits. Seeing the range in advance makes the day-to-day swings feel much more normal.</p>
+
+<h2>Your quick checklist</h2>
+<ul class="check">
+<li>I know my planned reward-to-risk before each trade.</li>
+<li>I know the break-even win rate for that ratio, including costs.</li>
+<li>I track my realised average win and loss in R in my journal.</li>
+<li>I judge my approach by its expectancy over many trades, not by the last one.</li>
+<li>I accept that a higher ratio usually means a lower win rate.</li>
+</ul>
+<p>Once you know your break-even line, each trade becomes one small step in a plan you understand, and a single loss no longer says much. To go further, read <a href="trades-needed-for-challenge-target.html">how many trades a challenge target really needs</a> and our <a href="prop-challenge-risk-plan.html">risk plan for prop firm challenges</a>.</p>
+
+<section class="glass cta">
+<h2>Ready to start a challenge?</h2>
+<p>Use code BLYNX at checkout on FundedNext.</p>
+<div class="offer">
+<div class="code"><span>Promo code</span><strong>BLYNX</strong><button id="cp" type="button">Copy</button></div>
+<a class="btn" href="https://fundednext.com/?fpr=BLYNX" rel="sponsored noopener" target="_blank">Visit FundedNext</a>
+</div>
+<p class="small">Affiliate link: we may earn a commission at no extra cost to you.</p>
+</section>
+</div></article></main>
+
+<footer><div class="wrap">
+<p>Trading involves a risk of loss. Prop firm challenges are paid evaluations. Content on PropReady is educational and is not financial advice.</p>
+<p>PropReady is an independent site and is not owned by any prop firm or broker.</p>
+<p class="copy">© 2026 The Elite Finance Academy · PropReady</p>
+</div></footer>
+<script>
+{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('BLYNX');b.textContent='Copied';setTimeout(()=>{b.textContent='Copy'},1500)}catch(e){}});
+}
+</script>
+</body>
+</html>

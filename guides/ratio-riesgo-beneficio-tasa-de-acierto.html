@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratio riesgo-beneficio y tasa de acierto de equilibrio: los números detrás de cada operación | PropReady</title>
+<meta name="description" content="Cómo el ratio riesgo-beneficio fija la tasa de acierto que necesitas para quedar en equilibrio, cómo la mueven los costes y cómo leer la esperanza en R en un challenge de prop firm, con un ejemplo.">
+<link rel="canonical" href="https://blynx990.github.io/propready/guides/ratio-riesgo-beneficio-tasa-de-acierto.html">
+<link rel="alternate" hreflang="en" href="https://blynx990.github.io/propready/guides/reward-to-risk-break-even-win-rate.html">
+<link rel="alternate" hreflang="fr" href="https://blynx990.github.io/propready/guides/ratio-risque-rendement-taux-de-reussite.html">
+<link rel="alternate" hreflang="es" href="https://blynx990.github.io/propready/guides/ratio-riesgo-beneficio-tasa-de-acierto.html">
+<link rel="alternate" hreflang="x-default" href="https://blynx990.github.io/propready/guides/reward-to-risk-break-even-win-rate.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ratio riesgo-beneficio y tasa de acierto de equilibrio: los números detrás de cada operación">
+<meta property="og:description" content="Cómo el ratio riesgo-beneficio fija la tasa de acierto que necesitas para quedar en equilibrio, cómo la mueven los costes y cómo leer la esperanza en R en un challenge de prop firm, con un ejemplo.">
+<meta property="og:image" content="https://blynx990.github.io/propready/img/og.jpg">
+<meta property="og:url" content="https://blynx990.github.io/propready/guides/ratio-riesgo-beneficio-tasa-de-acierto.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090909'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='none' stroke='%23C9A45C' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--black:#090909;--black-2:#0e0e0d;--graphite:#242424;--gold:#C9A45C;--gold-l:#E6CF9A;--gold-d:#9C7A3C;--goldg:linear-gradient(135deg,#F1DFB2 0%,#C9A45C 48%,#9C7A3C 100%);--ivory:#F4F0E8;--ivory-2:rgba(244,240,232,.78);--mute:rgba(244,240,232,.6);--line:rgba(244,240,232,.10);--line-2:rgba(244,240,232,.16);--line-gold:rgba(201,164,92,.38);--serif:"Cormorant Garamond","Cardo",Georgia,"Times New Roman",serif;--sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--r:4px;--r2:6px;--pad:clamp(20px,4.5vw,56px)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--ivory);font:17px/1.75 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 700px at 78% -12%,rgba(201,164,92,.12),transparent 62%),radial-gradient(900px 700px at -12% 38%,rgba(201,164,92,.05),transparent 60%),var(--black)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.005em;color:var(--ivory)}
+h1{font-size:clamp(40px,5.6vw,64px);margin:0 0 .45em}
+h2{font-size:clamp(28px,3.2vw,38px);margin:1.7em 0 .45em}
+p,li{color:var(--ivory-2)}
+a{color:var(--gold-l);text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--line-gold)}
+a:hover{color:var(--ivory);text-decoration-color:var(--gold)}
+strong{color:var(--ivory);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.glass{position:relative;background:linear-gradient(180deg,rgba(244,240,232,.04),rgba(244,240,232,.012)),var(--black-2);border:1px solid var(--line);border-radius:var(--r2);padding:clamp(22px,3.4vw,38px)}
+.glass::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.btn{min-height:50px;padding:0 26px;border:1px solid transparent;border-radius:var(--r);background:var(--goldg);color:#090909;font:600 12.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:transform .35s ease,box-shadow .35s ease}
+.btn:hover{color:#090909;transform:translateY(-1px);box-shadow:0 18px 40px -18px rgba(201,164,92,.7)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.78);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:80px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:16px;margin-inline-end:auto}
+.logo{display:flex;align-items:center;min-height:44px}
+.logo img{display:block;height:40px;width:auto}
+.sub{display:flex;flex-direction:column;justify-content:center;min-height:36px;padding-left:16px;border-left:1px solid var(--line-gold);font:600 10px/1.45 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);text-decoration:none;white-space:nowrap}
+.sub b{font-weight:600;color:var(--ivory)}
+.sub:hover{color:var(--ivory)}
+.langs{display:flex;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
+.langs a{min-height:40px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--mute);font:600 12px/1 var(--sans);letter-spacing:.12em;text-decoration:none}
+.langs a:hover{color:var(--ivory)}
+.langs a[aria-current]{background:var(--goldg);color:#090909}
+@media(max-width:560px){header .wrap{gap:6px 12px;padding-block:10px}.brand{flex-direction:column;align-items:flex-start;gap:2px}.brand{flex:1 1 0}.langs{flex:none}.sub{display:block;min-height:0;padding:0;border:0;font-size:9px;letter-spacing:.1em;white-space:normal}.sub b{color:var(--gold-l)}.sub span::before{content:" · "}}
+.art{display:grid;gap:clamp(28px,5vw,56px);grid-template-columns:minmax(0,1fr);max-width:780px;margin:0 auto;padding-block:clamp(40px,7vw,88px)}
+.crumb{font:600 11px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.crumb a{color:var(--gold);text-decoration:none}.crumb a:hover{color:var(--ivory)}
+.meta{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line-gold);border-radius:999px;color:var(--gold-l);font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:6px 0 26px}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.65;color:var(--ivory-2)}
+.check{list-style:none;padding:0;margin:1.2em 0 0;display:grid;border-top:1px solid var(--line)}
+.check li{display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}
+.check li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border:1px solid var(--line-gold);border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' stroke='%23E6CF9A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.cta{margin-top:16px;border-color:var(--line-gold);background:radial-gradient(500px 260px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);box-shadow:0 60px 120px -60px rgba(201,164,92,.4)}
+.cta h2{margin-top:0}
+.offer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-block:20px}
+.code{display:flex;align-items:center;gap:14px;border:1px dashed var(--line-gold);border-radius:var(--r);padding:5px 5px 5px 16px;background:rgba(0,0,0,.3);max-width:100%}
+.code span{font:600 10.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.code strong{flex:none;font:600 19px/1 var(--sans);letter-spacing:.14em;color:var(--gold-l)}
+.code button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:3px;background:var(--ivory);color:#090909;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.code button:hover{background:var(--gold-l)}
+.small{font-size:13px;color:var(--mute)}
+.acad{position:relative;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin:6px 0 10px;padding:20px 22px;border-radius:var(--r2);background:radial-gradient(400px 200px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);border:1px solid var(--line-gold)}
+.acad div{flex:1 1 260px}
+.acad b{display:block;font:500 23px/1.2 var(--serif);color:var(--ivory)}
+.acad p{margin:6px 0 0;font-size:15px;line-height:1.6}
+.acad .btn{min-height:44px;padding:0 18px;font-size:11.5px}
+footer{border-top:1px solid var(--line);padding-block:48px;background:linear-gradient(180deg,transparent,rgba(201,164,92,.03))}
+footer p{font-size:13px;max-width:90ch;color:var(--mute)}
+footer .copy{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);max-width:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.art ul:not(.check):not(.rows) li{margin:.45em 0}
+.ex{margin:1.2em 0}
+.ex h3{font-size:clamp(22px,2.4vw,26px);margin:0 0 .5em}
+.ex h3+.rows{margin-bottom:1.6em}
+.rows{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.rows:last-child{margin-bottom:0}
+.rows li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.rows li b{color:var(--ivory);font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><a class="logo" href="../"><img src="../assets/img/logo.svg" alt="The Elite Finance Academy" width="116" height="40"></a><a class="sub" href="../"><b>PropReady</b><span>Free tools</span></a></div>
+<nav class="langs" aria-label="Language"><a href="reward-to-risk-break-even-win-rate.html" hreflang="en">EN</a><a href="ratio-risque-rendement-taux-de-reussite.html" hreflang="fr">FR</a><a href="ratio-riesgo-beneficio-tasa-de-acierto.html" hreflang="es" aria-current="page">ES</a></nav>
+</div></header>
+
+<main class="wrap"><article class="art"><div>
+<div class="crumb"><a href="../">Inicio</a> / <a href="./">Guides</a></div>
+<h1 style="margin-top:18px">Ratio riesgo-beneficio y tasa de acierto de equilibrio: los números detrás de cada operación</h1>
+<div class="meta">7 min de lectura</div>
+<p class="lead">Dos números deciden si una forma de operar gana dinero con el tiempo: con qué frecuencia ganas y cuánto ganas en comparación con lo que pierdes. Ninguno de los dos significa mucho por sí solo. Cuando ves cómo encajan, puedes saber en segundos si un setup merece la pena y valorar tus resultados con calma, en lugar de operación por operación.</p>
+<aside class="acad"><div><b>The Elite Finance Academy</b><p>Ve más allá: 6 academias, 45 módulos y el Challenge Blueprint de regalo. Acceso de por vida, 100 USDT.</p></div><a class="btn" href="https://elite-finance-academy.elitefinance.workers.dev/register.html">Unirme a la Academy</a></aside>
+
+<h2>Qué mide de verdad el ratio riesgo-beneficio</h2>
+<p>El ratio compara la distancia hasta tu objetivo con la distancia hasta tu stop. Si arriesgas 500 $ para buscar 1.000 $, tu ratio es de 2 a 1, a menudo escrito 2 R, donde R es la cantidad que arriesgas en la operación. Una operación que toca el stop cuesta 1 R; una que alcanza un objetivo de 2 a 1 gana 2 R.</p>
+<p>Pensar en R lo simplifica todo, sea cual sea el activo o el tamaño de la cuenta. Una pérdida en oro y otra en EUR/USD no tienen los mismos puntos, pero si ambas se dimensionaron con el mismo riesgo, cada una es simplemente −1 R. La <a href="../#ps">calculadora de tamaño de posición</a> te da el lotaje que corresponde a tu riesgo.</p>
+
+<h2>La tasa de acierto de equilibrio</h2>
+<p>Para cada ratio existe una tasa de acierto con la que, a lo largo de muchas operaciones, ni ganas ni pierdes dinero. La fórmula es corta:</p>
+<p><strong>Tasa de equilibrio = 1 ÷ (1 + ratio riesgo-beneficio)</strong></p>
+<div class="glass ex">
+<h3>Tasa de equilibrio según el ratio (sin costes)</h3>
+<ul class="rows">
+<li><span>1 a 1</span><b>50 %</b></li>
+<li><span>1,5 a 1</span><b>40 %</b></li>
+<li><span>2 a 1</span><b>33,3 %</b></li>
+<li><span>3 a 1</span><b>25 %</b></li>
+</ul>
+</div>
+<p>Es tranquilizador: con un ratio de 2 a 1 puedes equivocarte en dos de cada tres operaciones y seguir en equilibrio. La tabla también muestra el compromiso. Un objetivo más lejano suele alcanzarse con menos frecuencia, así que un ratio más alto tiende a venir con una tasa de acierto más baja. Lo que importa es la pareja de números, nunca uno solo.</p>
+
+<h2>La esperanza: el resultado medio por operación</h2>
+<p>La esperanza te dice cuánto vale de media una operación, en R:</p>
+<p><strong>Esperanza = (tasa de acierto × ganancia media en R) − (tasa de pérdidas × 1 R)</strong></p>
+<p>Con un 45 % de acierto a 2 a 1, la esperanza es 0,45 × 2 − 0,55 × 1 = <strong>+0,35 R</strong> por operación. Con el mismo 45 % a 1 a 1, pasa a 0,45 − 0,55 = −0,10 R. Mismo trader, misma precisión, resultado muy distinto: tus salidas importan tanto como tus entradas.</p>
+
+<h2>Un ejemplo con números, costes incluidos</h2>
+<p>Una cuenta de 100.000 $ que arriesga un 0,5 % (500 $) por operación, busca 2 a 1 y paga, como supuesto, 40 $ de spread y comisión por operación. Los costes dependen del activo, de la cuenta y de la prop firm, así que revisa las condiciones actuales de tu propia cuenta.</p>
+<div class="glass ex">
+<h3>Sin costes</h3>
+<ul class="rows">
+<li><span>Ganancia en el objetivo</span><b>+1.000 $ (2 R)</b></li>
+<li><span>Pérdida en el stop</span><b>−500 $ (1 R)</b></li>
+<li><span>Tasa de equilibrio</span><b>33,3 %</b></li>
+</ul>
+<h3>Con 40 $ de costes por operación</h3>
+<ul class="rows">
+<li><span>Ganancia neta</span><b>+960 $</b></li>
+<li><span>Pérdida neta</span><b>−540 $</b></li>
+<li><span>Tasa de equilibrio = 540 ÷ (960 + 540)</span><b>36 %</b></li>
+<li><span>Esperanza con un 45 % de acierto</span><b>0,45 × 960 − 0,55 × 540 = +135 $</b></li>
+</ul>
+</div>
+<p>Los costes mueven el punto de equilibrio del 33,3 % al 36 % y reducen la media de 175 $ a 135 $ por operación. Sigue siendo sano, pero muestra por qué los costes pequeños merecen atención, sobre todo con stops ajustados, donde pesan más en cada operación. Con 135 $ de media por operación, un objetivo de 10.000 $ llevaría unas 74 operaciones; las secuencias reales varían mucho alrededor de esa media, por eso ayuda un ritmo tranquilo y constante.</p>
+
+<h2>Usa tus números reales, no los del plan</h2>
+<p>El ratio que planeas no siempre es el que obtienes. Cerrar antes, tomar beneficios parciales o mover el stop al punto de entrada cambian tu ganancia media y tu pérdida media. Cuando tu diario tenga unas cuantas decenas de operaciones, calcula tu ganancia media real en R y tu tasa de acierto real, y aplica las fórmulas anteriores.</p>
+<p>La <a href="../#tools">calculadora de riesgo/beneficio</a> muestra el ratio de un setup antes de entrar. El <a href="../#sim">simulador de challenge</a> te permite introducir una tasa de acierto y un ratio para ver cuántas secuencias posibles alcanzan el objetivo antes de los límites de pérdida. Ver ese abanico de antemano hace que las oscilaciones del día a día se sientan mucho más normales.</p>
+
+<h2>Tu checklist rápida</h2>
+<ul class="check">
+<li>Conozco mi ratio riesgo-beneficio previsto antes de cada operación.</li>
+<li>Conozco la tasa de equilibrio de ese ratio, con costes incluidos.</li>
+<li>Registro mi ganancia y pérdida medias reales en R en mi diario.</li>
+<li>Valoro mi método por su esperanza en muchas operaciones, no por la última.</li>
+<li>Acepto que un ratio más alto suele implicar una tasa de acierto más baja.</li>
+</ul>
+<p>Cuando conoces tu línea de equilibrio, cada operación se convierte en un pequeño paso de un plan que entiendes, y una pérdida aislada ya no dice mucho. Para ir más allá, lee <a href="numero-de-operaciones-objetivo-challenge.html">cuántas operaciones necesita de verdad el objetivo de un challenge</a> y nuestro <a href="plan-de-riesgo-challenge.html">plan de riesgo para challenges de prop firm</a>.</p>
+
+<section class="glass cta">
+<h2>¿Listo para empezar un challenge?</h2>
+<p>Usa el código BLYNX al pagar en FundedNext.</p>
+<div class="offer">
+<div class="code"><span>Código promo</span><strong>BLYNX</strong><button id="cp" type="button">Copiar</button></div>
+<a class="btn" href="https://fundednext.com/?fpr=BLYNX" rel="sponsored noopener" target="_blank">Ir a FundedNext</a>
+</div>
+<p class="small">Enlace de afiliado: podemos recibir una comisión sin coste extra para ti.</p>
+</section>
+</div></article></main>
+
+<footer><div class="wrap">
+<p>El trading conlleva riesgo de pérdida. Los challenges de prop firms son evaluaciones de pago. El contenido de PropReady es educativo y no constituye asesoramiento financiero.</p>
+<p>PropReady es un sitio independiente y no pertenece a ninguna prop firm ni broker.</p>
+<p class="copy">© 2026 The Elite Finance Academy · PropReady</p>
+</div></footer>
+<script>
+{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('BLYNX');b.textContent='Copiado';setTimeout(()=>{b.textContent='Copiar'},1500)}catch(e){}});
+}
+</script>
+</body>
+</html>
