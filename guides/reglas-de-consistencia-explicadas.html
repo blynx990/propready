@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las reglas de consistencia en un challenge de prop firm explicadas: un plan tranquilo | PropReady</title>
+<meta name="description" content="Cómo funcionan las reglas de consistencia de las prop firms: la regla del mejor día, el tamaño de lote estable y los días mínimos, con un ejemplo práctico y un plan tranquilo.">
+<link rel="canonical" href="https://blynx990.github.io/propready/guides/reglas-de-consistencia-explicadas.html">
+<link rel="alternate" hreflang="en" href="https://blynx990.github.io/propready/guides/consistency-rules-explained.html">
+<link rel="alternate" hreflang="fr" href="https://blynx990.github.io/propready/guides/regles-de-consistance-expliquees.html">
+<link rel="alternate" hreflang="es" href="https://blynx990.github.io/propready/guides/reglas-de-consistencia-explicadas.html">
+<link rel="alternate" hreflang="x-default" href="https://blynx990.github.io/propready/guides/consistency-rules-explained.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Las reglas de consistencia en un challenge de prop firm explicadas: un plan tranquilo">
+<meta property="og:description" content="Cómo funcionan las reglas de consistencia de las prop firms: la regla del mejor día, el tamaño de lote estable y los días mínimos, con un ejemplo práctico y un plan tranquilo.">
+<meta property="og:image" content="https://blynx990.github.io/propready/img/og.jpg">
+<meta property="og:url" content="https://blynx990.github.io/propready/guides/reglas-de-consistencia-explicadas.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090909'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='none' stroke='%23C9A45C' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--black:#090909;--black-2:#0e0e0d;--graphite:#242424;--gold:#C9A45C;--gold-l:#E6CF9A;--gold-d:#9C7A3C;--goldg:linear-gradient(135deg,#F1DFB2 0%,#C9A45C 48%,#9C7A3C 100%);--ivory:#F4F0E8;--ivory-2:rgba(244,240,232,.78);--mute:rgba(244,240,232,.6);--line:rgba(244,240,232,.10);--line-2:rgba(244,240,232,.16);--line-gold:rgba(201,164,92,.38);--serif:"Cormorant Garamond","Cardo",Georgia,"Times New Roman",serif;--sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--r:4px;--r2:6px;--pad:clamp(20px,4.5vw,56px)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--ivory);font:17px/1.75 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 700px at 78% -12%,rgba(201,164,92,.12),transparent 62%),radial-gradient(900px 700px at -12% 38%,rgba(201,164,92,.05),transparent 60%),var(--black)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.005em;color:var(--ivory)}
+h1{font-size:clamp(40px,5.6vw,64px);margin:0 0 .45em}
+h2{font-size:clamp(28px,3.2vw,38px);margin:1.7em 0 .45em}
+p,li{color:var(--ivory-2)}
+a{color:var(--gold-l);text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--line-gold)}
+a:hover{color:var(--ivory);text-decoration-color:var(--gold)}
+strong{color:var(--ivory);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.glass{position:relative;background:linear-gradient(180deg,rgba(244,240,232,.04),rgba(244,240,232,.012)),var(--black-2);border:1px solid var(--line);border-radius:var(--r2);padding:clamp(22px,3.4vw,38px)}
+.glass::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.btn{min-height:50px;padding:0 26px;border:1px solid transparent;border-radius:var(--r);background:var(--goldg);color:#090909;font:600 12.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:transform .35s ease,box-shadow .35s ease}
+.btn:hover{color:#090909;transform:translateY(-1px);box-shadow:0 18px 40px -18px rgba(201,164,92,.7)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.78);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:80px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:16px;margin-inline-end:auto}
+.logo{display:flex;align-items:center;min-height:44px}
+.logo img{display:block;height:40px;width:auto}
+.sub{display:flex;flex-direction:column;justify-content:center;min-height:36px;padding-left:16px;border-left:1px solid var(--line-gold);font:600 10px/1.45 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);text-decoration:none;white-space:nowrap}
+.sub b{font-weight:600;color:var(--ivory)}
+.sub:hover{color:var(--ivory)}
+.langs{display:flex;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
+.langs a{min-height:40px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--mute);font:600 12px/1 var(--sans);letter-spacing:.12em;text-decoration:none}
+.langs a:hover{color:var(--ivory)}
+.langs a[aria-current]{background:var(--goldg);color:#090909}
+@media(max-width:560px){header .wrap{gap:6px 12px;padding-block:10px}.brand{flex-direction:column;align-items:flex-start;gap:2px}.brand{flex:1 1 0}.langs{flex:none}.sub{display:block;min-height:0;padding:0;border:0;font-size:9px;letter-spacing:.1em;white-space:normal}.sub b{color:var(--gold-l)}.sub span::before{content:" · "}}
+.art{display:grid;gap:clamp(28px,5vw,56px);grid-template-columns:minmax(0,1fr);max-width:780px;margin:0 auto;padding-block:clamp(40px,7vw,88px)}
+.crumb{font:600 11px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.crumb a{color:var(--gold);text-decoration:none}.crumb a:hover{color:var(--ivory)}
+.meta{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line-gold);border-radius:999px;color:var(--gold-l);font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:6px 0 26px}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.65;color:var(--ivory-2)}
+.check{list-style:none;padding:0;margin:1.2em 0 0;display:grid;border-top:1px solid var(--line)}
+.check li{display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}
+.check li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border:1px solid var(--line-gold);border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' stroke='%23E6CF9A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.cta{margin-top:16px;border-color:var(--line-gold);background:radial-gradient(500px 260px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);box-shadow:0 60px 120px -60px rgba(201,164,92,.4)}
+.cta h2{margin-top:0}
+.offer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-block:20px}
+.code{display:flex;align-items:center;gap:14px;border:1px dashed var(--line-gold);border-radius:var(--r);padding:5px 5px 5px 16px;background:rgba(0,0,0,.3);max-width:100%}
+.code span{font:600 10.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.code strong{flex:none;font:600 19px/1 var(--sans);letter-spacing:.14em;color:var(--gold-l)}
+.code button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:3px;background:var(--ivory);color:#090909;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.code button:hover{background:var(--gold-l)}
+.small{font-size:13px;color:var(--mute)}
+.acad{position:relative;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin:6px 0 10px;padding:20px 22px;border-radius:var(--r2);background:radial-gradient(400px 200px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);border:1px solid var(--line-gold)}
+.acad div{flex:1 1 260px}
+.acad b{display:block;font:500 23px/1.2 var(--serif);color:var(--ivory)}
+.acad p{margin:6px 0 0;font-size:15px;line-height:1.6}
+.acad .btn{min-height:44px;padding:0 18px;font-size:11.5px}
+footer{border-top:1px solid var(--line);padding-block:48px;background:linear-gradient(180deg,transparent,rgba(201,164,92,.03))}
+footer p{font-size:13px;max-width:90ch;color:var(--mute)}
+footer .copy{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);max-width:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.art ul:not(.check):not(.rows) li{margin:.45em 0}
+.ex{margin:1.2em 0}
+.ex h3{font-size:clamp(22px,2.4vw,26px);margin:0 0 .5em}
+.ex h3+.rows{margin-bottom:1.6em}
+.rows{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.rows:last-child{margin-bottom:0}
+.rows li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.rows li b{color:var(--ivory);font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><a class="logo" href="../"><img src="../assets/img/logo.svg" alt="The Elite Finance Academy" width="116" height="40"></a><a class="sub" href="../"><b>PropReady</b><span>Free tools</span></a></div>
+<nav class="langs" aria-label="Language"><a href="consistency-rules-explained.html" hreflang="en">EN</a><a href="regles-de-consistance-expliquees.html" hreflang="fr">FR</a><a href="reglas-de-consistencia-explicadas.html" hreflang="es" aria-current="page">ES</a></nav>
+</div></header>
+
+<main class="wrap"><article class="art"><div>
+<div class="crumb"><a href="../">Inicio</a> / <a href="./">Guides</a></div>
+<h1 style="margin-top:18px">Las reglas de consistencia en un challenge de prop firm explicadas: un plan tranquilo</h1>
+<div class="meta">7 min de lectura</div>
+<p class="lead">Puedes alcanzar el objetivo de beneficio, respetar todos los límites de pérdida y, aun así, tener que operar un poco más. Muchas veces el motivo es una regla de consistencia. No es una trampa: le permite a la firma ver un proceso repetible y no un solo día con suerte. Cuando entiendes cómo se mide, puedes tenerla en cuenta desde el primer día y convertirla en un número más de tu plan de trading.</p>
+<aside class="acad"><div><b>The Elite Finance Academy</b><p>Ve más lejos: 6 academias, 45 módulos y el Challenge Blueprint incluido. Acceso de por vida, 100 USDT.</p></div><a class="btn" href="https://elite-finance-academy.elitefinance.workers.dev/register.html">Unirme a la Academy</a></aside>
+
+<h2>Qué es una regla de consistencia</h2>
+<p>Una regla de consistencia limita lo desigual que puede ser el reparto de tus resultados o del tamaño de tus operaciones. La firma no mira solo dónde termina tu saldo, sino también cómo llegaste ahí. La idea es sencilla: resultados regulares, con operaciones de tamaño parecido, dicen más de tu método que una sola ganancia enorme.</p>
+<p>No todas las firmas la usan, y las que lo hacen la aplican de formas distintas. Algunas la aplican durante la evaluación, otras solo en la cuenta fondeada o antes de un retiro, y hay tipos de cuenta sin ninguna regla de este tipo. Además, las reglas cambian con el tiempo: lee siempre las reglas vigentes de tu cuenta concreta antes de empezar.</p>
+
+<h2>Las versiones más habituales</h2>
+<ul>
+<li><strong>Regla del mejor día.</strong> Tu día más rentable no puede superar cierto porcentaje de tu beneficio total, por ejemplo un 30 %, un 40 % o un 50 %. Es la versión más frecuente.</li>
+<li><strong>Consistencia del tamaño de lote.</strong> El tamaño de cada operación debe quedarse dentro de un rango alrededor de tu tamaño medio, para que unas pocas posiciones muy grandes no decidan el resultado.</li>
+<li><strong>Mínimo de días de trading.</strong> Un número de días con al menos una operación. No siempre se llama regla de consistencia, pero cumple la misma función: repartir los resultados en el tiempo.</li>
+</ul>
+<p>El porcentaje exacto, cómo se cuenta un «día» (a menudo según la hora del servidor) y si se comprueba al llegar al objetivo o al pedir un retiro son detalles que aparecen en las reglas de tu firma. Anótalos junto a tus límites de pérdida diaria y máxima.</p>
+
+<h2>Ejemplo práctico: la regla del mejor día en números</h2>
+<p>Toma una cuenta de 100.000 $ con un objetivo de beneficio de 10.000 $. El límite del 40 % que usamos aquí es una suposición para ilustrar; utiliza la cifra de las reglas de tu firma.</p>
+<div class="glass ex">
+<h3>Dónde estás ahora</h3>
+<ul class="rows">
+<li><span>Beneficio total hasta ahora</span><b>6.000 $</b></li>
+<li><span>Mejor día</span><b>3.000 $</b></li>
+<li><span>Mejor día ÷ beneficio total = 3.000 ÷ 6.000</span><b>50 % (por encima del 40 %)</b></li>
+</ul>
+<h3>Qué hace falta para volver a cumplir</h3>
+<ul class="rows">
+<li><span>Beneficio total necesario = mejor día ÷ límite = 3.000 ÷ 0,40</span><b>7.500 $</b></li>
+<li><span>Beneficio adicional, sin ningún día por encima de 3.000 $</span><b>1.500 $</b></li>
+<li><span>Techo diario para un plan tranquilo = 40 % × objetivo de 10.000 $</span><b>4.000 $</b></li>
+</ul>
+</div>
+<p>Fíjate en la forma del problema: no se ha perdido nada. Solo hacen falta algunos días normales más para equilibrar un día muy bueno. Si el mejor día hubiera sido de 4.500 $ al alcanzar los 10.000 $, el ratio sería del 45 %, y el beneficio total tendría que llegar a 4.500 ÷ 0,40 = 11.250 $ para cumplir la regla. Por eso un gran día al principio del challenge puede mover la meta sin que te des cuenta.</p>
+<p>De la misma cuenta sale una protección sencilla: mantén el beneficio de cada día claramente por debajo del límite multiplicado por el objetivo. Con una regla del 40 % y un objetivo de 10.000 $, muchos traders se fijan un techo personal bastante inferior a 4.000 $, por ejemplo entre 2.500 y 3.000 $, y paran el día al alcanzarlo.</p>
+
+<h2>Consistencia del lote: un riesgo estable</h2>
+<p>La forma más fácil de respetar una regla de tamaño de lote es calcular cada operación con el mismo porcentaje de riesgo. Si siempre arriesgas el 0,5 % de la cuenta (500 $ en 100.000 $), tu lotaje solo cambia con la distancia del stop y se mantiene en un rango estrecho y previsible. Los problemas suelen aparecer al subir el tamaño después de una pérdida para «recuperar», o al duplicarlo en una operación que parece segura. Un riesgo fijo evita ambas cosas. La <a href="../#ps">calculadora de tamaño de posición</a> te da los lotes exactos para cada stop, así cada operación encaja en el mismo plan.</p>
+
+<h2>Un plan tranquilo construido sobre la consistencia</h2>
+<ul class="check">
+<li>Sé si mi cuenta tiene regla de consistencia, su porcentaje exacto y cuándo se comprueba.</li>
+<li>Arriesgo el mismo porcentaje en cada operación y calculo el tamaño con una calculadora.</li>
+<li>Tengo un techo personal de beneficio diario por debajo del límite de la regla, y paro al alcanzarlo.</li>
+<li>Después de un gran día, calculo el beneficio total que ahora necesito y planifico días normales, no uno más grande.</li>
+<li>Elijo operaciones con una relación riesgo/beneficio en la que confío, para avanzar con pasos pequeños.</li>
+</ul>
+<p>Repartir los resultados entre varios días tiene otra ventaja: te mantiene lejos del límite de pérdida diaria y hace que cada sesión sea más ligera. Para saber cuántas operaciones necesita tu objetivo, lee <a href="numero-de-operaciones-objetivo-challenge.html">cuántas operaciones necesita realmente el objetivo de un challenge</a>, revisa tu ratio en la <a href="../#tools">calculadora de riesgo/beneficio</a> y prueba un challenge completo con riesgo estable en el <a href="../#sim">simulador de challenge</a>. Para la parte de las pérdidas, consulta <a href="drawdown-diario-vs-maximo.html">drawdown diario vs máximo</a>.</p>
+<p>Una regla de consistencia premia justo lo que ya hace un buen plan: tamaño estable, días regulares y nada de prisas. Tómala como un ritmo y no como un obstáculo, y el objetivo llegará a su tiempo.</p>
+
+<section class="glass cta">
+<h2>¿Listo para empezar un challenge?</h2>
+<p>Usa el código BLYNX al pagar en FundedNext.</p>
+<div class="offer">
+<div class="code"><span>Código promo</span><strong>BLYNX</strong><button id="cp" type="button">Copiar</button></div>
+<a class="btn" href="https://fundednext.com/?fpr=BLYNX" rel="sponsored noopener" target="_blank">Visitar FundedNext</a>
+</div>
+<p class="small">Enlace de afiliado: podemos recibir una comisión sin coste extra para ti.</p>
+</section>
+</div></article></main>
+
+<footer><div class="wrap">
+<p>El trading conlleva riesgo de pérdida. Los challenges de prop firms son evaluaciones de pago. El contenido de PropReady es educativo y no constituye asesoramiento financiero.</p>
+<p>PropReady es un sitio independiente y no pertenece a ninguna prop firm ni broker.</p>
+<p class="copy">© 2026 The Elite Finance Academy · PropReady</p>
+</div></footer>
+<script>
+{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('BLYNX');b.textContent='Copiado';setTimeout(()=>{b.textContent='Copiar'},1500)}catch(e){}});
+}
+</script>
+</body>
+</html>
