@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to journal your trades in a prop firm challenge: a calm weekly routine | PropReady</title>
+<meta name="description" content="What to record in a trading journal for a prop firm challenge, how to measure results in R and review them each week, with a worked example and a simple checklist.">
+<link rel="canonical" href="https://blynx990.github.io/propready/guides/trading-journal-prop-challenge.html">
+<link rel="alternate" hreflang="en" href="https://blynx990.github.io/propready/guides/trading-journal-prop-challenge.html">
+<link rel="alternate" hreflang="fr" href="https://blynx990.github.io/propready/guides/journal-de-trading-challenge.html">
+<link rel="alternate" hreflang="es" href="https://blynx990.github.io/propready/guides/diario-de-trading-challenge.html">
+<link rel="alternate" hreflang="x-default" href="https://blynx990.github.io/propready/guides/trading-journal-prop-challenge.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to journal your trades in a prop firm challenge: a calm weekly routine">
+<meta property="og:description" content="What to record in a trading journal for a prop firm challenge, how to measure results in R and review them each week, with a worked example and a simple checklist.">
+<meta property="og:image" content="https://blynx990.github.io/propready/img/og.jpg">
+<meta property="og:url" content="https://blynx990.github.io/propready/guides/trading-journal-prop-challenge.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090909'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='none' stroke='%23C9A45C' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--black:#090909;--black-2:#0e0e0d;--graphite:#242424;--gold:#C9A45C;--gold-l:#E6CF9A;--gold-d:#9C7A3C;--goldg:linear-gradient(135deg,#F1DFB2 0%,#C9A45C 48%,#9C7A3C 100%);--ivory:#F4F0E8;--ivory-2:rgba(244,240,232,.78);--mute:rgba(244,240,232,.6);--line:rgba(244,240,232,.10);--line-2:rgba(244,240,232,.16);--line-gold:rgba(201,164,92,.38);--serif:"Cormorant Garamond","Cardo",Georgia,"Times New Roman",serif;--sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--r:4px;--r2:6px;--pad:clamp(20px,4.5vw,56px)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--ivory);font:17px/1.75 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 700px at 78% -12%,rgba(201,164,92,.12),transparent 62%),radial-gradient(900px 700px at -12% 38%,rgba(201,164,92,.05),transparent 60%),var(--black)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.005em;color:var(--ivory)}
+h1{font-size:clamp(40px,5.6vw,64px);margin:0 0 .45em}
+h2{font-size:clamp(28px,3.2vw,38px);margin:1.7em 0 .45em}
+p,li{color:var(--ivory-2)}
+a{color:var(--gold-l);text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--line-gold)}
+a:hover{color:var(--ivory);text-decoration-color:var(--gold)}
+strong{color:var(--ivory);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.glass{position:relative;background:linear-gradient(180deg,rgba(244,240,232,.04),rgba(244,240,232,.012)),var(--black-2);border:1px solid var(--line);border-radius:var(--r2);padding:clamp(22px,3.4vw,38px)}
+.glass::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.btn{min-height:50px;padding:0 26px;border:1px solid transparent;border-radius:var(--r);background:var(--goldg);color:#090909;font:600 12.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:transform .35s ease,box-shadow .35s ease}
+.btn:hover{color:#090909;transform:translateY(-1px);box-shadow:0 18px 40px -18px rgba(201,164,92,.7)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.78);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:80px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:16px;margin-inline-end:auto}
+.logo{display:flex;align-items:center;min-height:44px}
+.logo img{display:block;height:40px;width:auto}
+.sub{display:flex;flex-direction:column;justify-content:center;min-height:36px;padding-left:16px;border-left:1px solid var(--line-gold);font:600 10px/1.45 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);text-decoration:none;white-space:nowrap}
+.sub b{font-weight:600;color:var(--ivory)}
+.sub:hover{color:var(--ivory)}
+.langs{display:flex;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
+.langs a{min-height:40px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--mute);font:600 12px/1 var(--sans);letter-spacing:.12em;text-decoration:none}
+.langs a:hover{color:var(--ivory)}
+.langs a[aria-current]{background:var(--goldg);color:#090909}
+@media(max-width:560px){header .wrap{gap:6px 12px;padding-block:10px}.brand{flex-direction:column;align-items:flex-start;gap:2px}.brand{flex:1 1 0}.langs{flex:none}.sub{display:block;min-height:0;padding:0;border:0;font-size:9px;letter-spacing:.1em;white-space:normal}.sub b{color:var(--gold-l)}.sub span::before{content:" · "}}
+.art{display:grid;gap:clamp(28px,5vw,56px);grid-template-columns:minmax(0,1fr);max-width:780px;margin:0 auto;padding-block:clamp(40px,7vw,88px)}
+.crumb{font:600 11px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.crumb a{color:var(--gold);text-decoration:none}.crumb a:hover{color:var(--ivory)}
+.meta{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line-gold);border-radius:999px;color:var(--gold-l);font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:6px 0 26px}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.65;color:var(--ivory-2)}
+.check{list-style:none;padding:0;margin:1.2em 0 0;display:grid;border-top:1px solid var(--line)}
+.check li{display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}
+.check li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border:1px solid var(--line-gold);border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' stroke='%23E6CF9A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.cta{margin-top:16px;border-color:var(--line-gold);background:radial-gradient(500px 260px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);box-shadow:0 60px 120px -60px rgba(201,164,92,.4)}
+.cta h2{margin-top:0}
+.offer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-block:20px}
+.code{display:flex;align-items:center;gap:14px;border:1px dashed var(--line-gold);border-radius:var(--r);padding:5px 5px 5px 16px;background:rgba(0,0,0,.3);max-width:100%}
+.code span{font:600 10.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.code strong{flex:none;font:600 19px/1 var(--sans);letter-spacing:.14em;color:var(--gold-l)}
+.code button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:3px;background:var(--ivory);color:#090909;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.code button:hover{background:var(--gold-l)}
+.small{font-size:13px;color:var(--mute)}
+.acad{position:relative;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin:6px 0 10px;padding:20px 22px;border-radius:var(--r2);background:radial-gradient(400px 200px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);border:1px solid var(--line-gold)}
+.acad div{flex:1 1 260px}
+.acad b{display:block;font:500 23px/1.2 var(--serif);color:var(--ivory)}
+.acad p{margin:6px 0 0;font-size:15px;line-height:1.6}
+.acad .btn{min-height:44px;padding:0 18px;font-size:11.5px}
+footer{border-top:1px solid var(--line);padding-block:48px;background:linear-gradient(180deg,transparent,rgba(201,164,92,.03))}
+footer p{font-size:13px;max-width:90ch;color:var(--mute)}
+footer .copy{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);max-width:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.art ul:not(.check):not(.rows) li{margin:.45em 0}
+.ex{margin:1.2em 0}
+.ex h3{font-size:clamp(22px,2.4vw,26px);margin:0 0 .5em}
+.ex h3+.rows{margin-bottom:1.6em}
+.rows{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.rows:last-child{margin-bottom:0}
+.rows li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.rows li b{color:var(--ivory);font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><a class="logo" href="../"><img src="../assets/img/logo.svg" alt="The Elite Finance Academy" width="116" height="40"></a><a class="sub" href="../"><b>PropReady</b><span>Free tools</span></a></div>
+<nav class="langs" aria-label="Language"><a href="trading-journal-prop-challenge.html" hreflang="en" aria-current="page">EN</a><a href="journal-de-trading-challenge.html" hreflang="fr">FR</a><a href="diario-de-trading-challenge.html" hreflang="es">ES</a></nav>
+</div></header>
+
+<main class="wrap"><article class="art"><div>
+<div class="crumb"><a href="../">Home</a> / <a href="./">Guides</a></div>
+<h1 style="margin-top:18px">How to journal your trades in a prop firm challenge: a calm weekly routine</h1>
+<div class="meta">7 min read</div>
+<p class="lead">A challenge goes by fast. After a few weeks, memory keeps the big wins and the painful losses, and quietly blurs everything in between. A trading journal keeps the full picture. It turns each trade into a small piece of data, and after a handful of reviews it shows you, in your own numbers, what works for you and what you can let go. The goal is not paperwork; it is a clear view that helps you feel in control.</p>
+<aside class="acad"><div><b>The Elite Finance Academy</b><p>Go further: 6 academies, 45 modules and the Challenge Blueprint included. Lifetime access, 100 USDT.</p></div><a class="btn" href="https://elite-finance-academy.elitefinance.workers.dev/register.html">Join the Academy</a></aside>
+
+<h2>Why a journal helps in a challenge</h2>
+<p>A prop firm challenge is measured with rules: a daily loss limit, a max loss, sometimes a minimum number of trading days or a consistency rule. A journal lets you see how each trade sits inside those rules. It also separates two questions that are easy to mix up: <em>was the idea good?</em> and <em>did I follow my plan?</em> A losing trade taken exactly as planned is part of the process. A winning trade taken on impulse is worth noticing too, because it can encourage a habit you do not actually want.</p>
+
+<h2>What to record for every trade</h2>
+<p>Keep it short enough that you will actually fill it in. A spreadsheet or a notebook both work. One line per trade:</p>
+<ul>
+<li><strong>Date, time and instrument.</strong> For example EUR/USD, XAU/USD or NAS100.</li>
+<li><strong>Setup tag.</strong> A short name for the pattern you traded, always written the same way so you can group trades later.</li>
+<li><strong>Entry, stop, target and lot size.</strong> The <a href="../#ps">position size calculator</a> gives you the lots for your stop.</li>
+<li><strong>Risk in money and in percent.</strong> For example $500, or 0.5% of the account.</li>
+<li><strong>Result in R.</strong> R is your planned risk. A trade that makes twice the risk is +2R, a full stop-out is −1R.</li>
+<li><strong>Plan followed: yes or no.</strong> The most useful column in the whole journal.</li>
+<li><strong>A short note and a screenshot.</strong> One sentence on why you took it, and how you felt (for example calm, rushed, tired).</li>
+</ul>
+<p>At the end of each day, add one line: how much room you had left before the daily loss limit, and whether you stopped when your plan said to stop.</p>
+
+<h2>Measure in R, not only in dollars</h2>
+<p>Recording results in R makes your trades comparable even when your lot sizes change. It also links your journal directly to your plan: if you know your average win in R and your win rate, you know whether your approach has an edge. The guide on <a href="reward-to-risk-break-even-win-rate.html">reward-to-risk and break-even win rate</a> shows the formula, and the <a href="../#tools">risk/reward calculator</a> does the arithmetic for you.</p>
+
+<h2>A worked example: reviewing 20 trades</h2>
+<p>Take a $100,000 challenge account with a risk of 0.5% per trade, so 1R = $500. After two weeks the journal holds 20 trades. These numbers are an illustration; your own journal will tell its own story.</p>
+<div class="glass ex">
+<h3>Trades that followed the plan (12)</h3>
+<ul class="rows">
+<li><span>6 wins × +2R</span><b>+12R</b></li>
+<li><span>6 losses × −1R</span><b>−6R</b></li>
+<li><span>Total</span><b>+6R = +$3,000</b></li>
+<li><span>Average per trade = 6R ÷ 12</span><b>+0.5R</b></li>
+</ul>
+<h3>Trades outside the plan (8)</h3>
+<ul class="rows">
+<li><span>2 wins × +1.5R</span><b>+3R</b></li>
+<li><span>6 losses × −1R</span><b>−6R</b></li>
+<li><span>Total</span><b>−3R = −$1,500</b></li>
+<li><span>Whole period = +6R − 3R</span><b>+3R = +$1,500</b></li>
+</ul>
+</div>
+<p>The account is up $1,500, which looks fine on its own. The journal shows more: the planned trades won 50% of the time at 2R, well above the 33% break-even win rate for a 2R target, while the off-plan trades gave back half of the progress. The calm conclusion is not "trade more" or "change everything". It is simply: keep the planned setup, and add one rule that filters out the off-plan trades, for example no new trade within 15 minutes of a stop-out. Next week's review will show whether that rule helps.</p>
+
+<h2>A 20-minute weekly review</h2>
+<p>Pick a fixed moment, for example Saturday morning, and go through the same questions each time:</p>
+<ul>
+<li>Total result in R, and result per setup tag.</li>
+<li>How many trades followed the plan, and how the others did.</li>
+<li>The closest you came to the daily loss limit, and why.</li>
+<li>One thing to keep and one thing to adjust. Only one, so you can see its effect.</li>
+</ul>
+<p>Before a change goes live, you can test it with steady risk in the <a href="../#sim">challenge simulator</a>.</p>
+
+<h2>A calm journaling checklist</h2>
+<ul class="check">
+<li>I log every trade the same day, including the ones I would rather forget.</li>
+<li>Each line has a setup tag, the risk in percent, the result in R and "plan followed: yes or no".</li>
+<li>I note my room before the daily loss limit at the end of each day.</li>
+<li>I review the week at a fixed time and change one thing at most.</li>
+<li>I check my firm's current rules for my account before I adjust my plan around them.</li>
+</ul>
+<p>To build the plan your journal measures, start with <a href="prop-challenge-risk-plan.html">a risk plan that survives the rules</a>. If a review lands after a rough week, <a href="staying-calm-losing-streak.html">staying calm through a losing streak</a> can help you read it with perspective.</p>
+<p>A journal is a quiet habit: a few lines a day, twenty minutes a week. Over time it becomes the most honest coach you have, and it is entirely yours.</p>
+
+<section class="glass cta">
+<h2>Ready to start a challenge?</h2>
+<p>Use code BLYNX at checkout on FundedNext.</p>
+<div class="offer">
+<div class="code"><span>Promo code</span><strong>BLYNX</strong><button id="cp" type="button">Copy</button></div>
+<a class="btn" href="https://fundednext.com/?fpr=BLYNX" rel="sponsored noopener" target="_blank">Visit FundedNext</a>
+</div>
+<p class="small">Affiliate link: we may earn a commission at no extra cost to you.</p>
+</section>
+</div></article></main>
+
+<footer><div class="wrap">
+<p>Trading involves a risk of loss. Prop firm challenges are paid evaluations. Content on PropReady is educational and is not financial advice.</p>
+<p>PropReady is an independent site and is not owned by any prop firm or broker.</p>
+<p class="copy">© 2026 The Elite Finance Academy · PropReady</p>
+</div></footer>
+<script>
+{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('BLYNX');b.textContent='Copied';setTimeout(()=>{b.textContent='Copy'},1500)}catch(e){}});
+}
+</script>
+</body>
+</html>

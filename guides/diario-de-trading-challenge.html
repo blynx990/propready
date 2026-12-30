@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo llevar un diario de trading en un challenge de prop firm: una rutina tranquila | PropReady</title>
+<meta name="description" content="Qué anotar en un diario de trading durante un challenge de prop firm, cómo medir en R y revisarlo cada semana, con un ejemplo numérico y una lista de control sencilla.">
+<link rel="canonical" href="https://blynx990.github.io/propready/guides/diario-de-trading-challenge.html">
+<link rel="alternate" hreflang="en" href="https://blynx990.github.io/propready/guides/trading-journal-prop-challenge.html">
+<link rel="alternate" hreflang="fr" href="https://blynx990.github.io/propready/guides/journal-de-trading-challenge.html">
+<link rel="alternate" hreflang="es" href="https://blynx990.github.io/propready/guides/diario-de-trading-challenge.html">
+<link rel="alternate" hreflang="x-default" href="https://blynx990.github.io/propready/guides/trading-journal-prop-challenge.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cómo llevar un diario de trading en un challenge de prop firm: una rutina tranquila">
+<meta property="og:description" content="Qué anotar en un diario de trading durante un challenge de prop firm, cómo medir en R y revisarlo cada semana, con un ejemplo numérico y una lista de control sencilla.">
+<meta property="og:image" content="https://blynx990.github.io/propready/img/og.jpg">
+<meta property="og:url" content="https://blynx990.github.io/propready/guides/diario-de-trading-challenge.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090909'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='none' stroke='%23C9A45C' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--black:#090909;--black-2:#0e0e0d;--graphite:#242424;--gold:#C9A45C;--gold-l:#E6CF9A;--gold-d:#9C7A3C;--goldg:linear-gradient(135deg,#F1DFB2 0%,#C9A45C 48%,#9C7A3C 100%);--ivory:#F4F0E8;--ivory-2:rgba(244,240,232,.78);--mute:rgba(244,240,232,.6);--line:rgba(244,240,232,.10);--line-2:rgba(244,240,232,.16);--line-gold:rgba(201,164,92,.38);--serif:"Cormorant Garamond","Cardo",Georgia,"Times New Roman",serif;--sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--r:4px;--r2:6px;--pad:clamp(20px,4.5vw,56px)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--ivory);font:17px/1.75 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 700px at 78% -12%,rgba(201,164,92,.12),transparent 62%),radial-gradient(900px 700px at -12% 38%,rgba(201,164,92,.05),transparent 60%),var(--black)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.005em;color:var(--ivory)}
+h1{font-size:clamp(40px,5.6vw,64px);margin:0 0 .45em}
+h2{font-size:clamp(28px,3.2vw,38px);margin:1.7em 0 .45em}
+p,li{color:var(--ivory-2)}
+a{color:var(--gold-l);text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--line-gold)}
+a:hover{color:var(--ivory);text-decoration-color:var(--gold)}
+strong{color:var(--ivory);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.glass{position:relative;background:linear-gradient(180deg,rgba(244,240,232,.04),rgba(244,240,232,.012)),var(--black-2);border:1px solid var(--line);border-radius:var(--r2);padding:clamp(22px,3.4vw,38px)}
+.glass::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.btn{min-height:50px;padding:0 26px;border:1px solid transparent;border-radius:var(--r);background:var(--goldg);color:#090909;font:600 12.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:transform .35s ease,box-shadow .35s ease}
+.btn:hover{color:#090909;transform:translateY(-1px);box-shadow:0 18px 40px -18px rgba(201,164,92,.7)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.78);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:80px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:16px;margin-inline-end:auto}
+.logo{display:flex;align-items:center;min-height:44px}
+.logo img{display:block;height:40px;width:auto}
+.sub{display:flex;flex-direction:column;justify-content:center;min-height:36px;padding-left:16px;border-left:1px solid var(--line-gold);font:600 10px/1.45 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);text-decoration:none;white-space:nowrap}
+.sub b{font-weight:600;color:var(--ivory)}
+.sub:hover{color:var(--ivory)}
+.langs{display:flex;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
+.langs a{min-height:40px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--mute);font:600 12px/1 var(--sans);letter-spacing:.12em;text-decoration:none}
+.langs a:hover{color:var(--ivory)}
+.langs a[aria-current]{background:var(--goldg);color:#090909}
+@media(max-width:560px){header .wrap{gap:6px 12px;padding-block:10px}.brand{flex-direction:column;align-items:flex-start;gap:2px}.brand{flex:1 1 0}.langs{flex:none}.sub{display:block;min-height:0;padding:0;border:0;font-size:9px;letter-spacing:.1em;white-space:normal}.sub b{color:var(--gold-l)}.sub span::before{content:" · "}}
+.art{display:grid;gap:clamp(28px,5vw,56px);grid-template-columns:minmax(0,1fr);max-width:780px;margin:0 auto;padding-block:clamp(40px,7vw,88px)}
+.crumb{font:600 11px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.crumb a{color:var(--gold);text-decoration:none}.crumb a:hover{color:var(--ivory)}
+.meta{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line-gold);border-radius:999px;color:var(--gold-l);font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:6px 0 26px}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.65;color:var(--ivory-2)}
+.check{list-style:none;padding:0;margin:1.2em 0 0;display:grid;border-top:1px solid var(--line)}
+.check li{display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}
+.check li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border:1px solid var(--line-gold);border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' stroke='%23E6CF9A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.cta{margin-top:16px;border-color:var(--line-gold);background:radial-gradient(500px 260px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);box-shadow:0 60px 120px -60px rgba(201,164,92,.4)}
+.cta h2{margin-top:0}
+.offer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-block:20px}
+.code{display:flex;align-items:center;gap:14px;border:1px dashed var(--line-gold);border-radius:var(--r);padding:5px 5px 5px 16px;background:rgba(0,0,0,.3);max-width:100%}
+.code span{font:600 10.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.code strong{flex:none;font:600 19px/1 var(--sans);letter-spacing:.14em;color:var(--gold-l)}
+.code button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:3px;background:var(--ivory);color:#090909;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.code button:hover{background:var(--gold-l)}
+.small{font-size:13px;color:var(--mute)}
+.acad{position:relative;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin:6px 0 10px;padding:20px 22px;border-radius:var(--r2);background:radial-gradient(400px 200px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);border:1px solid var(--line-gold)}
+.acad div{flex:1 1 260px}
+.acad b{display:block;font:500 23px/1.2 var(--serif);color:var(--ivory)}
+.acad p{margin:6px 0 0;font-size:15px;line-height:1.6}
+.acad .btn{min-height:44px;padding:0 18px;font-size:11.5px}
+footer{border-top:1px solid var(--line);padding-block:48px;background:linear-gradient(180deg,transparent,rgba(201,164,92,.03))}
+footer p{font-size:13px;max-width:90ch;color:var(--mute)}
+footer .copy{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);max-width:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.art ul:not(.check):not(.rows) li{margin:.45em 0}
+.ex{margin:1.2em 0}
+.ex h3{font-size:clamp(22px,2.4vw,26px);margin:0 0 .5em}
+.ex h3+.rows{margin-bottom:1.6em}
+.rows{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.rows:last-child{margin-bottom:0}
+.rows li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.rows li b{color:var(--ivory);font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><a class="logo" href="../"><img src="../assets/img/logo.svg" alt="The Elite Finance Academy" width="116" height="40"></a><a class="sub" href="../"><b>PropReady</b><span>Free tools</span></a></div>
+<nav class="langs" aria-label="Language"><a href="trading-journal-prop-challenge.html" hreflang="en">EN</a><a href="journal-de-trading-challenge.html" hreflang="fr">FR</a><a href="diario-de-trading-challenge.html" hreflang="es" aria-current="page">ES</a></nav>
+</div></header>
+
+<main class="wrap"><article class="art"><div>
+<div class="crumb"><a href="../">Inicio</a> / <a href="./">Guides</a></div>
+<h1 style="margin-top:18px">Cómo llevar un diario de trading en un challenge de prop firm: una rutina tranquila</h1>
+<div class="meta">7 min de lectura</div>
+<p class="lead">Un challenge pasa rápido. Al cabo de unas semanas, la memoria se queda con las grandes ganancias y las pérdidas que duelen, y difumina todo lo demás. Un diario de trading conserva la imagen completa. Cada operación se convierte en un pequeño dato y, tras unas cuantas revisiones, ves con tus propios números qué te funciona y qué puedes dejar atrás. El objetivo no es el papeleo: es una visión clara que te ayude a sentir que tienes el control.</p>
+<aside class="acad"><div><b>The Elite Finance Academy</b><p>Ve más lejos: 6 academias, 45 módulos y el Challenge Blueprint incluido. Acceso de por vida, 100 USDT.</p></div><a class="btn" href="https://elite-finance-academy.elitefinance.workers.dev/register.html">Unirme a la Academy</a></aside>
+
+<h2>Por qué un diario ayuda en un challenge</h2>
+<p>Un challenge de prop firm se mide con reglas: un límite de pérdida diaria, una pérdida máxima y, a veces, un mínimo de días de trading o una regla de consistencia. El diario te muestra dónde queda cada operación respecto a esas reglas. También separa dos preguntas que se mezclan con facilidad: <em>¿la idea era buena?</em> y <em>¿seguí mi plan?</em> Una operación perdedora tomada tal como estaba prevista forma parte del proceso. Una operación ganadora tomada por impulso también merece atención, porque puede reforzar un hábito que en realidad no quieres.</p>
+
+<h2>Qué anotar en cada operación</h2>
+<p>Mantenlo lo bastante breve como para rellenarlo de verdad. Una hoja de cálculo o una libreta sirven igual. Una línea por operación:</p>
+<ul>
+<li><strong>Fecha, hora e instrumento.</strong> Por ejemplo EUR/USD, XAU/USD o NAS100.</li>
+<li><strong>Etiqueta del setup.</strong> Un nombre corto para el patrón que operaste, escrito siempre igual para poder agrupar las operaciones después.</li>
+<li><strong>Entrada, stop, objetivo y tamaño en lotes.</strong> La <a href="../#ps">calculadora de tamaño de posición</a> te da los lotes para tu stop.</li>
+<li><strong>Riesgo en dinero y en porcentaje.</strong> Por ejemplo 500 $, o el 0,5 % de la cuenta.</li>
+<li><strong>Resultado en R.</strong> R es tu riesgo previsto. Una operación que gana el doble del riesgo es +2R; un stop completo es −1R.</li>
+<li><strong>Plan seguido: sí o no.</strong> La columna más útil de todo el diario.</li>
+<li><strong>Una nota breve y una captura.</strong> Una frase sobre por qué la tomaste y cómo te sentías (tranquilo, con prisa, cansado…).</li>
+</ul>
+<p>Al final de cada día, añade una línea: cuánto margen te quedaba antes del límite de pérdida diaria y si paraste cuando tu plan decía que pararas.</p>
+
+<h2>Mide en R, no solo en dólares</h2>
+<p>Anotar los resultados en R hace que tus operaciones sean comparables aunque cambie el tamaño de los lotes. Además conecta el diario directamente con tu plan: si conoces tu ganancia media en R y tu tasa de acierto, sabes si tu enfoque tiene ventaja. La guía sobre el <a href="ratio-riesgo-beneficio-tasa-de-acierto.html">ratio riesgo-beneficio y la tasa de acierto de equilibrio</a> explica la fórmula, y la <a href="../#tools">calculadora de riesgo/beneficio</a> hace las cuentas por ti.</p>
+
+<h2>Un ejemplo numérico: revisar 20 operaciones</h2>
+<p>Toma una cuenta de challenge de 100.000 $ con un riesgo del 0,5 % por operación, es decir, 1R = 500 $. Tras dos semanas, el diario reúne 20 operaciones. Estas cifras son una ilustración; tu diario contará su propia historia.</p>
+<div class="glass ex">
+<h3>Operaciones dentro del plan (12)</h3>
+<ul class="rows">
+<li><span>6 ganancias × +2R</span><b>+12R</b></li>
+<li><span>6 pérdidas × −1R</span><b>−6R</b></li>
+<li><span>Total</span><b>+6R = +3.000 $</b></li>
+<li><span>Media por operación = 6R ÷ 12</span><b>+0,5R</b></li>
+</ul>
+<h3>Operaciones fuera del plan (8)</h3>
+<ul class="rows">
+<li><span>2 ganancias × +1,5R</span><b>+3R</b></li>
+<li><span>6 pérdidas × −1R</span><b>−6R</b></li>
+<li><span>Total</span><b>−3R = −1.500 $</b></li>
+<li><span>Periodo completo = +6R − 3R</span><b>+3R = +1.500 $</b></li>
+</ul>
+</div>
+<p>La cuenta sube 1.500 $, lo que por sí solo parece correcto. El diario muestra algo más: las operaciones del plan ganaron la mitad de las veces a 2R, claramente por encima de la tasa de equilibrio del 33 % para un objetivo de 2R, mientras que las operaciones fuera del plan devolvieron la mitad del avance. La conclusión tranquila no es «operar más» ni «cambiarlo todo». Es simplemente: mantén el setup del plan y añade una sola regla que filtre las operaciones fuera del plan, por ejemplo ninguna operación nueva en los 15 minutos siguientes a un stop. La revisión de la semana siguiente dirá si esa regla ayuda.</p>
+
+<h2>Una revisión semanal de 20 minutos</h2>
+<p>Elige un momento fijo, por ejemplo el sábado por la mañana, y repasa siempre las mismas preguntas:</p>
+<ul>
+<li>El resultado total en R y el resultado por etiqueta de setup.</li>
+<li>Cuántas operaciones siguieron el plan y cómo fueron las demás.</li>
+<li>El momento en que más te acercaste al límite de pérdida diaria, y por qué.</li>
+<li>Una cosa que mantener y una que ajustar. Solo una, para poder ver su efecto.</li>
+</ul>
+<p>Antes de aplicar un cambio, puedes probarlo con riesgo constante en el <a href="../#sim">simulador de challenge</a>.</p>
+
+<h2>Una lista de control tranquila para tu diario</h2>
+<ul class="check">
+<li>Anoto cada operación el mismo día, también las que preferiría olvidar.</li>
+<li>Cada línea tiene una etiqueta de setup, el riesgo en porcentaje, el resultado en R y «plan seguido: sí o no».</li>
+<li>Al final del día anoto el margen que me quedaba antes del límite de pérdida diaria.</li>
+<li>Reviso la semana a una hora fija y cambio como mucho una cosa.</li>
+<li>Compruebo las reglas actuales de mi prop firm para mi cuenta antes de ajustar mi plan.</li>
+</ul>
+<p>Para construir el plan que tu diario va a medir, empieza por <a href="plan-de-riesgo-challenge.html">un plan de riesgo que respeta las reglas</a>. Si una revisión llega tras una semana difícil, <a href="mantener-la-calma-racha-perdedora.html">mantener la calma en una racha perdedora</a> te ayudará a leerla con perspectiva.</p>
+<p>Un diario es un hábito discreto: unas líneas al día, veinte minutos a la semana. Con el tiempo se convierte en el coach más honesto que tienes, y es completamente tuyo.</p>
+
+<section class="glass cta">
+<h2>¿Listo para empezar un challenge?</h2>
+<p>Usa el código BLYNX al pagar en FundedNext.</p>
+<div class="offer">
+<div class="code"><span>Código promo</span><strong>BLYNX</strong><button id="cp" type="button">Copiar</button></div>
+<a class="btn" href="https://fundednext.com/?fpr=BLYNX" rel="sponsored noopener" target="_blank">Visitar FundedNext</a>
+</div>
+<p class="small">Enlace de afiliado: podemos recibir una comisión sin coste extra para ti.</p>
+</section>
+</div></article></main>
+
+<footer><div class="wrap">
+<p>El trading conlleva riesgo de pérdida. Los challenges de prop firms son evaluaciones de pago. El contenido de PropReady es educativo y no constituye asesoramiento financiero.</p>
+<p>PropReady es un sitio independiente y no pertenece a ninguna prop firm ni broker.</p>
+<p class="copy">© 2026 The Elite Finance Academy · PropReady</p>
+</div></footer>
+<script>
+{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('BLYNX');b.textContent='Copiado';setTimeout(()=>{b.textContent='Copiar'},1500)}catch(e){}});
+}
+</script>
+</body>
+</html>
