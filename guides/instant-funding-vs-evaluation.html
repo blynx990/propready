@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant funding vs evaluation: which prop firm path fits you? | PropReady</title>
+<meta name="description" content="Instant funding or a prop firm evaluation? What each path really costs, how much room it leaves you in R, a worked example in numbers and a calm way to decide.">
+<link rel="canonical" href="https://blynx990.github.io/propready/guides/instant-funding-vs-evaluation.html">
+<link rel="alternate" hreflang="en" href="https://blynx990.github.io/propready/guides/instant-funding-vs-evaluation.html">
+<link rel="alternate" hreflang="fr" href="https://blynx990.github.io/propready/guides/financement-instantane-vs-evaluation.html">
+<link rel="alternate" hreflang="es" href="https://blynx990.github.io/propready/guides/financiacion-instantanea-vs-evaluacion.html">
+<link rel="alternate" hreflang="x-default" href="https://blynx990.github.io/propready/guides/instant-funding-vs-evaluation.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Instant funding vs evaluation: which prop firm path fits you?">
+<meta property="og:description" content="Instant funding or a prop firm evaluation? What each path really costs, how much room it leaves you in R, a worked example in numbers and a calm way to decide.">
+<meta property="og:image" content="https://blynx990.github.io/propready/img/og.jpg">
+<meta property="og:url" content="https://blynx990.github.io/propready/guides/instant-funding-vs-evaluation.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090909'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='none' stroke='%23C9A45C' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--black:#090909;--black-2:#0e0e0d;--graphite:#242424;--gold:#C9A45C;--gold-l:#E6CF9A;--gold-d:#9C7A3C;--goldg:linear-gradient(135deg,#F1DFB2 0%,#C9A45C 48%,#9C7A3C 100%);--ivory:#F4F0E8;--ivory-2:rgba(244,240,232,.78);--mute:rgba(244,240,232,.6);--line:rgba(244,240,232,.10);--line-2:rgba(244,240,232,.16);--line-gold:rgba(201,164,92,.38);--serif:"Cormorant Garamond","Cardo",Georgia,"Times New Roman",serif;--sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--r:4px;--r2:6px;--pad:clamp(20px,4.5vw,56px)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--ivory);font:17px/1.75 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 700px at 78% -12%,rgba(201,164,92,.12),transparent 62%),radial-gradient(900px 700px at -12% 38%,rgba(201,164,92,.05),transparent 60%),var(--black)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.005em;color:var(--ivory)}
+h1{font-size:clamp(40px,5.6vw,64px);margin:0 0 .45em}
+h2{font-size:clamp(28px,3.2vw,38px);margin:1.7em 0 .45em}
+p,li{color:var(--ivory-2)}
+a{color:var(--gold-l);text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--line-gold)}
+a:hover{color:var(--ivory);text-decoration-color:var(--gold)}
+strong{color:var(--ivory);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.glass{position:relative;background:linear-gradient(180deg,rgba(244,240,232,.04),rgba(244,240,232,.012)),var(--black-2);border:1px solid var(--line);border-radius:var(--r2);padding:clamp(22px,3.4vw,38px)}
+.glass::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.btn{min-height:50px;padding:0 26px;border:1px solid transparent;border-radius:var(--r);background:var(--goldg);color:#090909;font:600 12.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:transform .35s ease,box-shadow .35s ease}
+.btn:hover{color:#090909;transform:translateY(-1px);box-shadow:0 18px 40px -18px rgba(201,164,92,.7)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.78);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:80px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:16px;margin-inline-end:auto}
+.logo{display:flex;align-items:center;min-height:44px}
+.logo img{display:block;height:40px;width:auto}
+.sub{display:flex;flex-direction:column;justify-content:center;min-height:36px;padding-left:16px;border-left:1px solid var(--line-gold);font:600 10px/1.45 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);text-decoration:none;white-space:nowrap}
+.sub b{font-weight:600;color:var(--ivory)}
+.sub:hover{color:var(--ivory)}
+.langs{display:flex;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
+.langs a{min-height:40px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--mute);font:600 12px/1 var(--sans);letter-spacing:.12em;text-decoration:none}
+.langs a:hover{color:var(--ivory)}
+.langs a[aria-current]{background:var(--goldg);color:#090909}
+@media(max-width:560px){header .wrap{gap:6px 12px;padding-block:10px}.brand{flex-direction:column;align-items:flex-start;gap:2px}.brand{flex:1 1 0}.langs{flex:none}.sub{display:block;min-height:0;padding:0;border:0;font-size:9px;letter-spacing:.1em;white-space:normal}.sub b{color:var(--gold-l)}.sub span::before{content:" · "}}
+.art{display:grid;gap:clamp(28px,5vw,56px);grid-template-columns:minmax(0,1fr);max-width:780px;margin:0 auto;padding-block:clamp(40px,7vw,88px)}
+.crumb{font:600 11px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.crumb a{color:var(--gold);text-decoration:none}.crumb a:hover{color:var(--ivory)}
+.meta{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line-gold);border-radius:999px;color:var(--gold-l);font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:6px 0 26px}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.65;color:var(--ivory-2)}
+.check{list-style:none;padding:0;margin:1.2em 0 0;display:grid;border-top:1px solid var(--line)}
+.check li{display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}
+.check li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border:1px solid var(--line-gold);border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' stroke='%23E6CF9A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.cta{margin-top:16px;border-color:var(--line-gold);background:radial-gradient(500px 260px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);box-shadow:0 60px 120px -60px rgba(201,164,92,.4)}
+.cta h2{margin-top:0}
+.offer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-block:20px}
+.code{display:flex;align-items:center;gap:14px;border:1px dashed var(--line-gold);border-radius:var(--r);padding:5px 5px 5px 16px;background:rgba(0,0,0,.3);max-width:100%}
+.code span{font:600 10.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.code strong{flex:none;font:600 19px/1 var(--sans);letter-spacing:.14em;color:var(--gold-l)}
+.code button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:3px;background:var(--ivory);color:#090909;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.code button:hover{background:var(--gold-l)}
+.small{font-size:13px;color:var(--mute)}
+.acad{position:relative;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin:6px 0 10px;padding:20px 22px;border-radius:var(--r2);background:radial-gradient(400px 200px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);border:1px solid var(--line-gold)}
+.acad div{flex:1 1 260px}
+.acad b{display:block;font:500 23px/1.2 var(--serif);color:var(--ivory)}
+.acad p{margin:6px 0 0;font-size:15px;line-height:1.6}
+.acad .btn{min-height:44px;padding:0 18px;font-size:11.5px}
+footer{border-top:1px solid var(--line);padding-block:48px;background:linear-gradient(180deg,transparent,rgba(201,164,92,.03))}
+footer p{font-size:13px;max-width:90ch;color:var(--mute)}
+footer .copy{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);max-width:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.art ul:not(.check):not(.rows) li,.art ol li{margin:.45em 0}
+.ex{margin:1.2em 0}
+.ex h3{font-size:clamp(22px,2.4vw,26px);margin:0 0 .5em}
+.ex h3+.rows{margin-bottom:1.6em}
+.rows{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.rows:last-child{margin-bottom:0}
+.rows li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.rows li b{color:var(--ivory);font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><a class="logo" href="../"><img src="../assets/img/logo.svg" alt="The Elite Finance Academy" width="116" height="40"></a><a class="sub" href="../"><b>PropReady</b><span>Free tools</span></a></div>
+<nav class="langs" aria-label="Language"><a href="instant-funding-vs-evaluation.html" hreflang="en" aria-current="page">EN</a><a href="financement-instantane-vs-evaluation.html" hreflang="fr">FR</a><a href="financiacion-instantanea-vs-evaluacion.html" hreflang="es">ES</a></nav>
+</div></header>
+
+<main class="wrap"><article class="art"><div>
+<div class="crumb"><a href="../">Home</a> / <a href="./">Guides</a></div>
+<h1 style="margin-top:18px">Instant funding vs evaluation: which prop firm path fits you?</h1>
+<div class="meta">7 min read</div>
+<p class="lead">Many prop firms offer two doors into a funded account. With an evaluation, you pay a fee, reach a profit target within the rules, and then receive your account. With instant funding, you pay a fee and start on a funded account straight away, with no target to pass first. Neither path is "better" in general: each one trades something for something else. This guide shows what you are really choosing between, with numbers, so you can pick the path that suits your budget, your patience and your trading.</p>
+<aside class="acad"><div><b>The Elite Finance Academy</b><p>Go further: 6 academies, 45 modules and the Challenge Blueprint included. Lifetime access, 100 USDT.</p></div><a class="btn" href="https://elite-finance-academy.elitefinance.workers.dev/register.html">Join the Academy</a></aside>
+
+<h2>How an evaluation works</h2>
+<p>An evaluation (often called a challenge) is a paid test. You trade a demo-style account with a profit target, a daily loss limit and a max loss, sometimes over one phase, sometimes two. Once you reach the target while respecting every rule, the firm gives you a funded account, where payouts become possible under its conditions.</p>
+<p>What you get in exchange for that test: the fee is usually lower for a given account size, and the loss limits are often more generous. Some firms also refund the fee with a first payout; whether yours does is something to check in its current rules.</p>
+
+<h2>How instant funding works</h2>
+<p>Instant funding skips the test. You pay and trade a funded account from day one, so the path to a first payout can be shorter. In return, firms commonly ask for more: a higher fee for the same size, a tighter max loss (frequently a <a href="trailing-vs-static-drawdown.html">trailing drawdown</a>), and sometimes extra conditions such as <a href="consistency-rules-explained.html">consistency rules</a>, a minimum number of trading days or a smaller starting profit share. The details vary a lot from one firm and programme to another, so read the rules of the exact account before you compare.</p>
+
+<h2>Worked example: the same $10,000, two paths</h2>
+<p>The figures below are illustrative only, chosen to make the comparison clear; real fees and limits depend on the firm. The trader risks a fixed percentage per trade and measures everything in R, where 1R is the amount lost when a stop is hit.</p>
+<div class="glass ex">
+<h3>Evaluation, one phase</h3>
+<ul class="rows">
+<li><span>Fee (illustrative)</span><b>$100</b></li>
+<li><span>Profit target (8%) · Max loss (10%, static)</span><b>$800 · $1,000</b></li>
+<li><span>Risk per trade (0.5%)</span><b>$50</b></li>
+<li><span>Room before the max loss</span><b>20R</b></li>
+<li><span>Distance to the target</span><b>16R</b></li>
+</ul>
+<h3>Instant funding</h3>
+<ul class="rows">
+<li><span>Fee (illustrative)</span><b>$250</b></li>
+<li><span>Profit target · Max loss (5%, trailing)</span><b>none · $500</b></li>
+<li><span>Room at 0.5% risk ($50)</span><b>10R</b></li>
+<li><span>Room at 0.25% risk ($25)</span><b>20R</b></li>
+</ul>
+</div>
+<p>Three things stand out. First, at the same 0.5% risk, the instant account gives half the room: ten losing trades in a row instead of twenty. Second, the trader can restore the room by halving the risk to 0.25%: twenty stop-outs of room again, but each winning trade now earns half as many dollars, so profits grow more slowly. Third, the fee matters if things do not go to plan: in this example, a $500 budget covers five evaluation attempts or two instant accounts.</p>
+<p>So the real question is: <strong>would you rather pass a target with generous room, or trade immediately with tighter room?</strong> There is no wrong answer, only the one that fits how you trade.</p>
+
+<h2>Which path suits you?</h2>
+<p>An evaluation often suits you if:</p>
+<ul>
+<li>you want the lowest cost per attempt and the most room to absorb normal losing streaks;</li>
+<li>you are comfortable working towards a clear target at a steady pace;</li>
+<li>you are still building your track record and want a structured test of your plan.</li>
+</ul>
+<p>Instant funding often suits you if:</p>
+<ul>
+<li>your <a href="trading-journal-prop-challenge.html">journal</a> already shows steady, rule-respecting execution over many trades;</li>
+<li>you naturally trade with small risk per trade, so a tighter floor does not force you to change your style;</li>
+<li>a target tends to make you rush, and you feel calmer simply managing risk from the first day.</li>
+</ul>
+
+<h2>A calm way to decide</h2>
+<ol>
+<li><strong>Write down both rule sets</strong> for the size you want: fee, max loss type (static or trailing), daily limit, any target, minimum days and payout conditions, taken from the firm's current rules.</li>
+<li><strong>Convert the limits into R.</strong> Divide each max loss by your usual risk per trade. If the instant account leaves fewer than about ten stop-outs of room, consider lowering your risk per trade, and use the <a href="../#ps">position size calculator</a> to turn the new risk into a lot size.</li>
+<li><strong>Test your plan.</strong> Enter your win rate, reward-to-risk and room in R in the <a href="../#sim">challenge simulator</a>, and check your break-even win rate with the <a href="../#tools">risk/reward calculator</a>.</li>
+<li><strong>Compare the cost of a second try.</strong> Ask how many attempts your budget covers on each path, and which one you could start again calmly.</li>
+</ol>
+
+<h2>Quick checklist</h2>
+<ul class="check">
+<li>I know the fee, max loss type and payout conditions for both options, from the firm's current rules.</li>
+<li>I have converted each max loss into a number of stop-outs at my usual risk.</li>
+<li>My risk per trade leaves me comfortable room on the path I choose.</li>
+<li>My plan has been tested in the simulator with realistic win rate and reward-to-risk.</li>
+<li>The fee fits my budget, including a possible second attempt.</li>
+</ul>
+<p>Going the evaluation route? Compare <a href="1-step-vs-2-step-challenge.html">1-step and 2-step challenges</a> and <a href="choosing-challenge-size.html">choose your account size</a>. Either way, <a href="scaling-plans-and-payouts.html">scaling plans and payouts</a> explains what comes next.</p>
+<p>Whichever door you choose, the same plan carries you through it: a fixed risk per trade, room measured in R and rules you know by heart. Pick the path you can trade calmly, and let your results guide the next step.</p>
+
+<section class="glass cta">
+<h2>Ready to start a challenge?</h2>
+<p>Use code BLYNX at checkout on FundedNext.</p>
+<div class="offer">
+<div class="code"><span>Promo code</span><strong>BLYNX</strong><button id="cp" type="button">Copy</button></div>
+<a class="btn" href="https://fundednext.com/?fpr=BLYNX" rel="sponsored noopener" target="_blank">Visit FundedNext</a>
+</div>
+<p class="small">Affiliate link: we may earn a commission at no extra cost to you.</p>
+</section>
+</div></article></main>
+
+<footer><div class="wrap">
+<p>Trading involves a risk of loss. Prop firm challenges are paid evaluations. Content on PropReady is educational and is not financial advice.</p>
+<p>PropReady is an independent site and is not owned by any prop firm or broker.</p>
+<p class="copy">© 2026 The Elite Finance Academy · PropReady</p>
+</div></footer>
+<script>
+{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('BLYNX');b.textContent='Copied';setTimeout(()=>{b.textContent='Copy'},1500)}catch(e){}});
+}
+</script>
+</body>
+</html>
