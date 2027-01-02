@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Futures vs CFD prop accounts: which one fits your trading? | PropReady</title>
+<meta name="description" content="Futures or CFD prop firm account? How contracts, sizing, costs, hours and platforms differ, a worked Nasdaq sizing example and a calm way to choose.">
+<link rel="canonical" href="https://blynx990.github.io/propready/guides/futures-vs-cfd-prop-accounts.html">
+<link rel="alternate" hreflang="en" href="https://blynx990.github.io/propready/guides/futures-vs-cfd-prop-accounts.html">
+<link rel="alternate" hreflang="fr" href="https://blynx990.github.io/propready/guides/compte-prop-futures-vs-cfd.html">
+<link rel="alternate" hreflang="es" href="https://blynx990.github.io/propready/guides/cuenta-prop-futuros-vs-cfd.html">
+<link rel="alternate" hreflang="x-default" href="https://blynx990.github.io/propready/guides/futures-vs-cfd-prop-accounts.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Futures vs CFD prop accounts: which one fits your trading?">
+<meta property="og:description" content="Futures or CFD prop firm account? How contracts, sizing, costs, hours and platforms differ, a worked Nasdaq sizing example and a calm way to choose.">
+<meta property="og:image" content="https://blynx990.github.io/propready/img/og.jpg">
+<meta property="og:url" content="https://blynx990.github.io/propready/guides/futures-vs-cfd-prop-accounts.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090909'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='none' stroke='%23C9A45C' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--black:#090909;--black-2:#0e0e0d;--graphite:#242424;--gold:#C9A45C;--gold-l:#E6CF9A;--gold-d:#9C7A3C;--goldg:linear-gradient(135deg,#F1DFB2 0%,#C9A45C 48%,#9C7A3C 100%);--ivory:#F4F0E8;--ivory-2:rgba(244,240,232,.78);--mute:rgba(244,240,232,.6);--line:rgba(244,240,232,.10);--line-2:rgba(244,240,232,.16);--line-gold:rgba(201,164,92,.38);--serif:"Cormorant Garamond","Cardo",Georgia,"Times New Roman",serif;--sans:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--r:4px;--r2:6px;--pad:clamp(20px,4.5vw,56px)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--ivory);font:17px/1.75 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 700px at 78% -12%,rgba(201,164,92,.12),transparent 62%),radial-gradient(900px 700px at -12% 38%,rgba(201,164,92,.05),transparent 60%),var(--black)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.005em;color:var(--ivory)}
+h1{font-size:clamp(40px,5.6vw,64px);margin:0 0 .45em}
+h2{font-size:clamp(28px,3.2vw,38px);margin:1.7em 0 .45em}
+p,li{color:var(--ivory-2)}
+a{color:var(--gold-l);text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--line-gold)}
+a:hover{color:var(--ivory);text-decoration-color:var(--gold)}
+strong{color:var(--ivory);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.glass{position:relative;background:linear-gradient(180deg,rgba(244,240,232,.04),rgba(244,240,232,.012)),var(--black-2);border:1px solid var(--line);border-radius:var(--r2);padding:clamp(22px,3.4vw,38px)}
+.glass::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.btn{min-height:50px;padding:0 26px;border:1px solid transparent;border-radius:var(--r);background:var(--goldg);color:#090909;font:600 12.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:transform .35s ease,box-shadow .35s ease}
+.btn:hover{color:#090909;transform:translateY(-1px);box-shadow:0 18px 40px -18px rgba(201,164,92,.7)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.78);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:80px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:16px;margin-inline-end:auto}
+.logo{display:flex;align-items:center;min-height:44px}
+.logo img{display:block;height:40px;width:auto}
+.sub{display:flex;flex-direction:column;justify-content:center;min-height:36px;padding-left:16px;border-left:1px solid var(--line-gold);font:600 10px/1.45 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);text-decoration:none;white-space:nowrap}
+.sub b{font-weight:600;color:var(--ivory)}
+.sub:hover{color:var(--ivory)}
+.langs{display:flex;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
+.langs a{min-height:40px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--mute);font:600 12px/1 var(--sans);letter-spacing:.12em;text-decoration:none}
+.langs a:hover{color:var(--ivory)}
+.langs a[aria-current]{background:var(--goldg);color:#090909}
+@media(max-width:560px){header .wrap{gap:6px 12px;padding-block:10px}.brand{flex-direction:column;align-items:flex-start;gap:2px}.brand{flex:1 1 0}.langs{flex:none}.sub{display:block;min-height:0;padding:0;border:0;font-size:9px;letter-spacing:.1em;white-space:normal}.sub b{color:var(--gold-l)}.sub span::before{content:" · "}}
+.art{display:grid;gap:clamp(28px,5vw,56px);grid-template-columns:minmax(0,1fr);max-width:780px;margin:0 auto;padding-block:clamp(40px,7vw,88px)}
+.crumb{font:600 11px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.crumb a{color:var(--gold);text-decoration:none}.crumb a:hover{color:var(--ivory)}
+.meta{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line-gold);border-radius:999px;color:var(--gold-l);font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:6px 0 26px}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.65;color:var(--ivory-2)}
+.check{list-style:none;padding:0;margin:1.2em 0 0;display:grid;border-top:1px solid var(--line)}
+.check li{display:flex;gap:16px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}
+.check li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border:1px solid var(--line-gold);border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' stroke='%23E6CF9A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.cta{margin-top:16px;border-color:var(--line-gold);background:radial-gradient(500px 260px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);box-shadow:0 60px 120px -60px rgba(201,164,92,.4)}
+.cta h2{margin-top:0}
+.offer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-block:20px}
+.code{display:flex;align-items:center;gap:14px;border:1px dashed var(--line-gold);border-radius:var(--r);padding:5px 5px 5px 16px;background:rgba(0,0,0,.3);max-width:100%}
+.code span{font:600 10.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.code strong{flex:none;font:600 19px/1 var(--sans);letter-spacing:.14em;color:var(--gold-l)}
+.code button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:3px;background:var(--ivory);color:#090909;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.code button:hover{background:var(--gold-l)}
+.small{font-size:13px;color:var(--mute)}
+.acad{position:relative;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin:6px 0 10px;padding:20px 22px;border-radius:var(--r2);background:radial-gradient(400px 200px at 100% 0%,rgba(201,164,92,.14),transparent 70%),linear-gradient(180deg,#141412,#0b0b0a);border:1px solid var(--line-gold)}
+.acad div{flex:1 1 260px}
+.acad b{display:block;font:500 23px/1.2 var(--serif);color:var(--ivory)}
+.acad p{margin:6px 0 0;font-size:15px;line-height:1.6}
+.acad .btn{min-height:44px;padding:0 18px;font-size:11.5px}
+footer{border-top:1px solid var(--line);padding-block:48px;background:linear-gradient(180deg,transparent,rgba(201,164,92,.03))}
+footer p{font-size:13px;max-width:90ch;color:var(--mute)}
+footer .copy{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);max-width:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.art ul:not(.check):not(.rows) li,.art ol li{margin:.45em 0}
+.ex{margin:1.2em 0}
+.ex h3{font-size:clamp(22px,2.4vw,26px);margin:0 0 .5em}
+.ex h3+.rows{margin-bottom:1.6em}
+.rows{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.rows:last-child{margin-bottom:0}
+.rows li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.5}
+.rows li b{color:var(--ivory);font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><a class="logo" href="../"><img src="../assets/img/logo.svg" alt="The Elite Finance Academy" width="116" height="40"></a><a class="sub" href="../"><b>PropReady</b><span>Free tools</span></a></div>
+<nav class="langs" aria-label="Language"><a href="futures-vs-cfd-prop-accounts.html" hreflang="en" aria-current="page">EN</a><a href="compte-prop-futures-vs-cfd.html" hreflang="fr">FR</a><a href="cuenta-prop-futuros-vs-cfd.html" hreflang="es">ES</a></nav>
+</div></header>
+
+<main class="wrap"><article class="art"><div>
+<div class="crumb"><a href="../">Home</a> / <a href="./">Guides</a></div>
+<h1 style="margin-top:18px">Futures vs CFD prop accounts: which one fits your trading?</h1>
+<div class="meta">7 min read</div>
+<p class="lead">Prop firms mostly offer two kinds of accounts. CFD accounts usually run on MetaTrader-style platforms and cover forex, gold and index CFDs. Futures accounts trade standardised contracts listed on an exchange, such as the E-mini and Micro E-mini index futures. Both can lead to a funded account; they simply work differently under the hood. Knowing those differences before you pay a fee helps you choose the account that fits the way you already trade, instead of changing your trading to fit the account.</p>
+<aside class="acad"><div><b>The Elite Finance Academy</b><p>Go further: 6 academies, 45 modules and the Challenge Blueprint included. Lifetime access, 100 USDT.</p></div><a class="btn" href="https://elite-finance-academy.elitefinance.workers.dev/register.html">Join the Academy</a></aside>
+<h2>What you are actually trading</h2>
+<p>A <strong>CFD</strong> (contract for difference) is an agreement with a broker or liquidity provider that tracks the price of a market. The broker defines the contract: how much one lot is worth per point, the minimum size (often 0.01 lot), the spread and the overnight fee. These specifications vary between brokers, and CFD accounts usually run on platforms such as MT5 or cTrader.</p>
+<p>A <strong>futures contract</strong> is standardised by the exchange. Its value per point is the same for everyone who trades it. On the CME, for example, the E-mini Nasdaq-100 (NQ) is worth $20 per index point and the Micro E-mini Nasdaq-100 (MNQ) $2 per point; the E-mini S&amp;P 500 (ES) is worth $50 per point and its micro (MES) $5. You trade whole contracts, usually on dedicated futures platforms.</p>
+
+<h2>Four differences that shape your day</h2>
+<ol>
+<li><strong>Sizing precision.</strong> CFDs let you fine-tune size in small steps, so your risk can match your plan almost to the dollar. Futures move in whole contracts, so your real risk is rounded, usually down.</li>
+<li><strong>Costs.</strong> On CFDs, the main cost is usually the spread, sometimes with a commission, plus a swap if you hold overnight. On futures, you typically pay a commission per contract plus exchange and platform fees; there is no swap, but index contracts expire each quarter and are rolled to the next month. Check the exact fees on the account you are considering.</li>
+<li><strong>Trading hours.</strong> CFD hours are set by the broker. Futures follow the exchange session, which for major index futures runs almost around the clock from Sunday evening to Friday, with a short daily break. Firms can add their own time rules, such as being flat before a set hour.</li>
+<li><strong>Rule style.</strong> Drawdown and news rules differ between programmes. Some use a <a href="trailing-vs-static-drawdown.html">trailing drawdown</a> measured at the end of the day or in real time, others a daily limit plus a static max loss. Read the rules of the exact account rather than assuming one market means one rule set.</li>
+</ol>
+
+<h2>Worked example: risking $150 on the Nasdaq</h2>
+<p>A trader on a $50,000 account risks 0.3% per trade, which is $150, and places the stop 30 points away based on the chart. The CFD figures assume a broker where 1 lot of NAS100 is worth $1 per point; this is illustrative, so check your own contract specifications.</p>
+<div class="glass ex">
+<h3>CFD account (NAS100)</h3>
+<ul class="rows">
+<li><span>Risk per lot (30 points × $1)</span><b>$30</b></li>
+<li><span>Size ($150 ÷ $30)</span><b>5.00 lots</b></li>
+<li><span>Real risk at the stop</span><b>$150 · 1.0R as planned</b></li>
+</ul>
+<h3>Futures account (MNQ, then NQ)</h3>
+<ul class="rows">
+<li><span>Risk per MNQ contract (30 points × $2)</span><b>$60</b></li>
+<li><span>Exact size ($150 ÷ $60)</span><b>2.5 contracts</b></li>
+<li><span>Rounded down · real risk</span><b>2 contracts · $120</b></li>
+<li><span>Risk for one NQ contract (30 points × $20)</span><b>$600 · 4× the budget</b></li>
+</ul>
+</div>
+<p>The CFD account matches the plan exactly. On futures, the trader uses two micro contracts and risks $120, a little less than planned, which is perfectly fine. What the trader does <strong>not</strong> do is move the stop closer to squeeze in a full NQ contract: a 7.5-point stop would be chosen for the size, not for the chart. For small risk amounts, micro contracts are usually the natural tool. On both accounts, remember to add trading costs (spread or commissions) to the risk you have planned.</p>
+
+<h2>A calm way to choose</h2>
+<ol>
+<li><strong>Start from what you trade.</strong> If most of your journal is EUR/USD and gold, a CFD account keeps everything familiar. If it is mostly the Nasdaq or the S&amp;P 500, both options are worth comparing.</li>
+<li><strong>Read both rule sets</strong> for the size you want: daily limit, max loss type, time and news rules, and costs, from the firm's current rules.</li>
+<li><strong>Size your usual trade on both.</strong> In the <a href="../#ps">position size calculator</a>, a CFD uses your broker's contract size. For futures, choose "Custom contract", enter the value per point as the contract size and your stop in points, then round the result down to whole contracts.</li>
+<li><strong>Check the maths in R.</strong> Use the <a href="../#tools">risk/reward calculator</a> for your break-even win rate and the <a href="../#sim">challenge simulator</a> to see how much room each account gives your plan.</li>
+</ol>
+
+<h2>Quick checklist</h2>
+<ul class="check">
+<li>I know the value per point of what I will trade, from the contract specifications.</li>
+<li>My usual stop fits my risk budget without moving it closer.</li>
+<li>I have added spread or commissions to my planned risk.</li>
+<li>I know the account's trading hours, time rules and drawdown type, from the firm's current rules.</li>
+<li>I have tested my plan in the simulator with realistic numbers.</li>
+</ul>
+<p>Trading indices? <a href="index-position-sizing-us30-nas100.html">Position sizing on US30 and NAS100</a> goes deeper, and <a href="weekend-overnight-holding-rules.html">weekend and overnight holding rules</a> helps if you hold trades. Still deciding how to enter? Compare <a href="instant-funding-vs-evaluation.html">instant funding and evaluations</a>.</p>
+<p>Whichever market you choose, the plan stays the same: a stop set by the chart, a size set by your risk, and rules you know before the first trade. Pick the account where your normal trade fits naturally, and you will spend your energy on trading well rather than on adapting.</p>
+
+<section class="glass cta">
+<h2>Ready to start a challenge?</h2>
+<p>CFD or futures, use code BLYNX at checkout on FundedNext.</p>
+<div class="offer">
+<div class="code"><span>Promo code</span><strong>BLYNX</strong><button id="cp" type="button">Copy</button></div>
+<a class="btn" href="https://fundednext.com/?fpr=BLYNX" rel="sponsored noopener" target="_blank">Visit FundedNext</a>
+</div>
+<p class="small">Affiliate link: we may earn a commission at no extra cost to you.</p>
+</section>
+</div></article></main>
+
+<footer><div class="wrap">
+<p>Trading involves a risk of loss. Prop firm challenges are paid evaluations. Content on PropReady is educational and is not financial advice.</p>
+<p>PropReady is an independent site and is not owned by any prop firm or broker.</p>
+<p class="copy">© 2026 The Elite Finance Academy · PropReady</p>
+</div></footer>
+<script>
+{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('BLYNX');b.textContent='Copied';setTimeout(()=>{b.textContent='Copy'},1500)}catch(e){}});
+}
+</script>
+</body>
+</html>
